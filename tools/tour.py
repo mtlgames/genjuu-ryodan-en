@@ -31,6 +31,7 @@ import pool
 
 QA = ROOT / "work" / "qa"
 WARP, PROBE = "tools/debug/warp.lua", "tools/debug/tour.lua"
+ENGINE = r"ENGINE clip (\d+) overflow (\d+) letters over graphics (\d+) cells reused (\d+)"  # tour.lua's last line
 COVER = str(Path(SCRIPTS, "lua", "probes", "textcover.lua"))
 # scenes that move: a shot every N frames from frame A on, not only the last one
 FILMS = {"demo_battle": (400, 120), "ending": (900, 100), "ending_text": (100, 200), "staff_roll": (500, 200), "the_end": (2200, 100),
@@ -154,10 +155,10 @@ def tour_scene(group, rows, jp, rom, tiles, notes):
         if failed:
             notes.append(f"{row[0]}: not reached, see {out / 'emu.log'}")
         elif not jp:
-            clip, overflow, over = map(int, re.search(r"ENGINE clip (\d+) overflow (\d+) letters over graphics (\d+)", log).groups())
+            clip, overflow, over, reused = map(int, re.search(ENGINE, log).groups())
             left = [f"{p.name} {at}" for p in shots(out, row[0]) for at in japanese(p, tiles)]
-            if clip or overflow or over or left:
-                notes.append(f"{row[0]}: cut {clip}, out of cells {overflow}, letters over graphics {over}, Japanese letters {len(left)} {left[:4]}")
+            if clip or overflow or over or reused or left:
+                notes.append(f"{row[0]}: cut {clip}, out of cells {overflow}, letters over graphics {over}, cells reused {reused}, Japanese letters {len(left)} {left[:4]}")
         pictures += shots(out, row[0])
     if not jp:
         shutil.copy(ROOT / "build" / "strings.tsv", runs)

@@ -262,7 +262,7 @@
    32
   ],
   "jp": "きろくします\\nよろしいですか？\\n{choice}は い  いいえ",
-  "en": "Saving the game.\\nAre you sure?\\n{choice}{goto:01}~~Yes{goto:09}~No"
+  "en": "Do you want to\\nsave the game?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85C948",
@@ -302,7 +302,7 @@
    37
   ],
   "jp": "このユニットと\\nわかれますか？\\n{choice}は い  いいえ",
-  "en": "Part with\\nthis unit?\\n{choice}{goto:01}~~Yes{goto:09}~No"
+  "en": "Part with\\nthe rest?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85C9B8",

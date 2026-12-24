@@ -5,7 +5,7 @@
    0
   ],
   "jp": "宿敵ベロボルグとの戦いで\\n深傷を負い\\nながい間床に臥していた\\nアースリングの王は\\nわずかな手勢とともに\\n南海の孤島に追いつめられたまま\\nまだ若い王子に後を託して\\n悲運の生涯をとじた‥‥\\n \\n \\nしかしその若い王子こそ\\nのちに伝説的な英雄として\\n語り継がれることになる\\nアースリングの救世主\\n{player}王だった‥‥！\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "Gravely wounded in battle\\nwith his sworn enemy Beloborg,\\nthe king of Earthling\\nhad long been confined to his bed.\\nWith only a handful of men,\\ncornered on a lonely isle\\nin the southern sea,\\nhe left everything\\nto his still young prince\\nand his ill-fated life\\ncame to its end...\\n \\n \\nBut that young prince\\nwas the one who would later\\nlive on in tales\\nas a legendary hero,\\nthe savior of Earthling:\\nKing {player}...!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "Gravely wounded in battle\\nwith his sworn enemy Beloborg,\\nthe king of Earthling\\nhad long been confined to his bed.\\nWith only a handful of men,\\ncornered on a lonely isle\\nin the southern sea,\\nhe left everything\\nto his still young prince,\\nand his ill-fated life\\ncame to its end...\\n \\n \\nBut that young prince\\nwas the one who would later\\nlive on in tales\\nas a legendary hero,\\nthe savior of Earthling:\\nKing {player}...!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A213",
@@ -77,7 +77,7 @@
    9
   ],
   "jp": "アースリング遠征軍は\\nついに密林地帯の\\n奥深くへと分け入った。\\n \\nだがそこは\\n森の王ダイジュが支配する\\n魔性の森であった。\\n \\nダイジュの根から\\nぞくぞくと生み出される\\nルートマンは\\n森への侵入者を\\n決して許そうとはしない。\\n \\n森に踏み込んでしまったいま\\n戦わずに森をぬけることは\\nもはや不可能であった‥‥ \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The Earthling\\nexpeditionary force\\nhad at last made its way\\ninto the depths of the jungle.\\n \\nBut this was\\nan enchanted forest,\\nruled by Daiju,\\nking of the forest.\\n \\nThe Rootmen,\\nborn without end\\nfrom the roots of Daiju,\\nnever forgive those\\nwho trespass in their woods.\\n \\nNow that they had set foot\\nin the forest,\\nthere was no way through\\nwithout a fight...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The Earthling\\nexpeditionary force\\nhad at last made its way\\ninto the depths of the jungle.\\n \\nBut this was\\nan enchanted forest,\\nruled by Daiju,\\nking of the forest.\\n \\nThe Rootmen,\\nborn without end\\nfrom the roots of Daiju,\\nnever forgave those\\nwho trespassed in their woods.\\n \\nNow that they had set foot\\nin the forest,\\nthere was no way through\\nwithout a fight...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A9ED",
@@ -181,7 +181,7 @@
    22
   ],
   "jp": "ベロボルグの中央部に広がる\\n大平原‥‥\\n戦時でなければ\\nいちめんに作物が実り\\n家畜は悠然と\\n草をはんでいただろう。\\n \\nだがいまその平原では\\n広大な射程距離をほこる\\nカタパルト雷撃隊を従えた\\n雷神騎士団が\\n{player}王討伐のため\\n出撃の準備を\\n整えようとしている。\\n \\nかつて故郷を\\n踏みにじられた者と\\n踏みにじった者との戦いは\\n期せずして復讐の戦いに\\nなっていくのだった‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "In the center of Beloborg\\nspread the Great Plains...\\nIf not for the war,\\ncrops would be ripening\\nas far as the eye could see,\\nand cattle would be\\ngrazing at their leisure.\\n \\nBut now, on those plains,\\nthe Knights of the Thunder God\\nand their lightning\\nCatapult corps\\nwith its enormous range\\nwere making ready\\nto ride out\\nand slay King {player}.\\n \\nThose whose homeland\\nhad once been trampled\\nand those who had trampled it...\\nBefore anyone knew it,\\ntheir battle was becoming\\na battle of revenge...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "In the center of Beloborg\\nspread the Great Plains...\\nIf not for the war,\\ncrops would be ripening\\nas far as the eye could see,\\nand cattle would be\\ngrazing at their leisure.\\n \\nBut now, on those plains,\\nthe Knights of the Thunder God\\nand their lightning\\nCatapult Corps\\nwith its enormous range\\nwere making ready\\nto ride out\\nand slay King {player}.\\n \\nThose whose homeland\\nhad once been trampled\\nand those who had trampled it...\\nBefore anyone knew it,\\ntheir battle was becoming\\na battle of revenge...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B59B",
@@ -197,7 +197,7 @@
    24
   ],
   "jp": "山脈のふもとに横たわる\\n白く巨大な\\n石造りの竜‥‥\\nこれこそが\\n宿敵ベロボルグの帝都\\nドラーヒェンシュタイン城の\\n偉容であった。\\n \\nもしこの壮麗な城に\\n弱点があるとすれば\\nそれは あまりにも\\n巨大すぎることのみである。\\n \\n{player}王は\\n敵を城の正面に引きつけ\\n守りの薄い右手から\\n占領部隊を潜入させて\\nマナの供給を絶つ\\n作戦をとった‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "Stretched out at the foot\\nof the mountains\\nlay a dragon of stone,\\nwhite and gigantic...\\nThis was the majestic sight\\nof Drachenstein Castle,\\nthe imperial capital\\nof the sworn enemy Beloborg.\\n \\nIf this magnificent castle\\nhad a weakness,\\nit lay only\\nin its overwhelming size.\\n \\nKing {player} planned\\nto draw the enemy\\nto the front of the castle\\nwhile his capturing units\\nslipped in from the right,\\nwhere the guard was thin,\\nand cut off\\nthe supply of mana...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "Stretched out at the foot\\nof the mountains\\nlay a dragon of stone,\\nwhite and gigantic...\\nThis was the majestic sight\\nof Drachenstein Castle,\\nthe imperial capital\\nof the sworn enemy Beloborg.\\n \\nIf this magnificent castle\\nhad a weakness,\\nit lay only\\nin its overwhelming size.\\n \\nKing {player} planned\\nto draw the enemy\\nto the front of the castle\\nwhile a capture force\\nslipped in from the right,\\nwhere the guard was thin,\\nand cut off\\nthe supply of mana...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B753",

@@ -34,6 +34,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   left), the original beside them (`--jp`); every sheet has a verdict of the review agent (`vqa.py`, D8), `textcover.py` counts every
   string as shown, the stress saves and full lists (`sav_`, `full_`) are in the tour. Found and fixed: Japanese font in the save
   slots, unit lists of 20, prompts off-centre, the Mana label under numbers of five digits, attack names against their numbers.
+- **Done:** phase 9, playtest of the release candidate: seven sessions (new game and tutorial, five stretches of the story, the side
+  modes). Their findings are at the end of `docs/polish.md`; the main one, letters of other texts on the screen, was the engine
+  giving out font cells that a map still showed (`docs/re/english-engine.md`). `tools/debug/replays.py` plays the seven button logs
+  (`tools/routes/play_*.txt`) again with the tour's checks, `tools/debug/ring.py` the tour with the cells used up in another order.
 - **Next QA round (after any change):** `tour.py [NAME..]`; `qa_gate.py init work/qa/manifest.tsv work/qa/tour --glob "*sheet*.png"
   --build build/genjuu-ryodan_en.sfc`; `qa_gate.py todo work/qa/manifest.tsv work/qa/verdicts --size 21 --out-dir work/qa/chunks`;
   `vqa.py claude:claude-opus-5-6:high CHUNK.. --verdicts work/qa/verdicts --jp work/qa/tour_jp --jobs 8`; `qa_gate.py check`. Unchanged

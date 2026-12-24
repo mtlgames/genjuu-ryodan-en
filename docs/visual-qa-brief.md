@@ -30,10 +30,13 @@ Standing non-bugs, `ok`:
   centre (its sprites start there in the original);
 - `map_card`: a long title crosses the crescent, and its letters turn dark on it, as the original's 死都ガルガムン (MAP 32) does;
   each letter must still be readable;
-- `map_info`, `map_`: the bottom tip of the map picture lies behind a long map name;
+- `map_info`, `map_`: the bottom tip of the map picture lies behind a long map name, and on MAP 32 the white tip hides the top of the
+  "C" of "City";
+- command menu: "All" under "Resupply" stands left of the button's centre, to leave room for the AUTO tag beside it;
+- sound test (`music_`): an apostrophe stands high, close under the BGM bar or the M of "BGM", whole and readable;
 - `test_map`: a leftover map that no player can reach; its katakana terrain names stay (ruling D10);
 - the string viewer shows windows out of their context: over the first battle map, at a place of its own, with numbers and
-  names that are 0, blank or of another unit; `window_` boxes may be wider than their text; a list of names in two columns
+  names that are 0, blank or of another unit (`mode_`: "King :" lacks the player's name, there is no save); `window_` boxes may be wider than their text; a list of names in two columns
   (`name_`) stands in the box of a unit description on the stats screen of the Archer, `effect_` and `move_` too;
 - `name_`: "Yes"/"No"-like single words, blanks, and names repeated in the list are the tables as the game has them;
 - `story_` texts scroll: lines at the top and bottom edge are faded or cut;

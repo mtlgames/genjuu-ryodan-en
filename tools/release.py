@@ -17,7 +17,7 @@ PY = [sys.executable, "-X", "utf8"]
 GAME = "Genjuu_Ryodan_EN"     # release/Genjuu_Ryodan_EN_v1.0.bps, .zip
 ORIGINAL = "rom/Genjuu Ryodan (Japan) (NP).sfc"  # the clean dump; rom.sha1 pins it
 BUILT = "build/genjuu-ryodan_en.sfc"  # the playable patched image; stays in build/ for the user
-ZIP_README = "docs/release/README.md"  # the README that goes in the zip; {VERSION}, {BASE},
+ZIP_README = "docs/zip/README.md"  # the README that goes in the zip; {VERSION}, {BASE},
                               # {PATCHED} in it become the version and the original's and the build's size, CRC32, SHA-1
 XDELTA = "xdelta3"            # for discs, NDS and images over 16 MiB: path from the repo root, or on PATH;
                               # "xdelta3" also finds fetch_emu.py's tools/xdelta3/xdelta3-<version>.exe
@@ -32,7 +32,7 @@ STEPS = {
     # The strings the build wipes: scenario and openings, then descriptions, tutorial, movement types and windows. The other
     # tables stay in the ROM unread (test_no_reader_of_a_moved_text); what a screen draws is checked by tour.py.
     "jp_left": PY + ["{scripts}/jp_left.py", BUILT, "--orig", ORIGINAL, "--tbl", "tbl/jp.tbl", "--min", "3", "--kanji-runs",
-                     "--range", "120F3-1467B", "--range", "29968-2CBFB"],
+                     "--range", "120F3-1467B", "--range", "29968-2C098", "--range", "2C76B-2CBFB"],  # code between them
     "textcover": PY + ["{scripts}/textcover.py", "work/qa/cover", "build/strings.tsv"],
     "boxes": PY + ["tools/fit.py"],  # reads docs/boxes.tsv in pixels: every group is proportional
     "debug_off": [],    # the debug tool is Lua outside the ROM

@@ -8,7 +8,15 @@ incsrc "../build/gen/layout.asm"
 !WINMAP = $7F0000               ; + $F800: the text layer's VRAM words as the window lists left them ($400 words)
 !OWNER = $7EFD00                ; per cell: address of the tilemap word that shows it, 0 = never used
 !COVER = !OWNER                 ; rows of the font under the screen's own graphics, as bits; cell 0 is never in the pool
-!SCENE = $7EFF00               ; 4 names of the battle scene, $20 each: !NAME, then the tilemap words that show it
+!PEND_S = !OWNER+$1E0           ; the last tile map sent from bank 7E: source, bytes (0 = none), VRAM word (cells F0-FF don't exist)
+!PEND_N = !OWNER+$1E2
+!PEND_V = !OWNER+$1E4
+!WINLAYER = !OWNER+$1E6         ; VRAM word of the map that holds the texts of the windows
+!BLANKED = !OWNER+$1E8          ; 1 = the screen is blank and a load of the new one was seen
+!LEAVING = !OWNER+$1EA          ; byte: 1+ = some !SHOWN is 2
+!SHOWN = $7EFF00                ; byte per cell: page of the VRAM map that shows it; 2 = replaced in a window, the list is not sent
+                                ; yet; 1 = from an older screen; 0 = not sent yet, or in a window
+!SCENE = $7EFC80              ; 4 names of the battle scene, $20 each: !NAME, then the tilemap words that show it
 !V = $1850                    ; 46 free bytes in low RAM, also used as a direct page
 !PX = !V+$00                    ; pen: pixel inside the current cell
 !GW = !V+$02
@@ -83,6 +91,11 @@ boot:
     DEX
     DEX
     BPL -
+    LDX #$00FE
+-   STA.l !SHOWN,x
+    DEX
+    DEX
+    BPL -
     LDA #$FFFF
     STA.l !SCENE+$00
     STA.l !SCENE+$20
@@ -120,9 +133,41 @@ font_load:
     PHK
     PLB
     REP #$30
+    JSR sent                    ; the one before is in VRAM by now
+    LDA.w $005C                 ; the first load since the screen went blank: a new screen, and whatever is older has only a
+    AND #$00FF                  ; weak claim to its cell (see purge)
+    BEQ ++
+    LDA.l !BLANKED
+    BNE ++
+    SEP #$20
+    LDX #$00EF
+-   LDA.l !SHOWN,x
+    BEQ +
+    LDA #$01
+    STA.l !SHOWN,x
++   DEX
+    BNE -
+    LDA #$01
+    STA.l !BLANKED
+    REP #$20
+++
     LDA.w $006A                 ; $69-$6B source, $6C size
     AND #$FF00
-    CMP #$7F00
+    CMP #$7E00
+    BNE +
+    LDA.w $0069
+    STA.l !PEND_S
+    LDA.w $006C
+    STA.l !PEND_N
+    LDA $04,s                   ; page in the high byte
+    AND #$FF00
+    STA.l !PEND_V
+    LDA.w $005C                 ; blank: the load follows at once
+    AND #$00FF
+    BEQ .graphics
+    JSR sent
+    BRA .graphics
++   CMP #$7F00
     BNE .graphics
     LDA $05,s
     AND #$00FF
@@ -176,19 +221,162 @@ font_load:
     PLA
     RTL
 
+; --- the tile map !PEND_* is in VRAM: note the page on the cells it shows, release the cells it replaced (M16 X16) ---
+; A cell's word in WRAM alone doesn't tell: the game fills one buffer for several maps, and leaves old texts in others.
+sent:
+    LDA.l !PEND_N
+    BNE +
+    RTS
++   STA.w !T2
+    LDA.l !PEND_S
+    STA.w !T1
+    LDA.l !PEND_V
+    STA.w !CODE
+    LDA.w !T2                   ; pages it replaces: first and after the last
+    LSR
+    CLC
+    ADC.w !CODE
+    XBA
+    AND #$00FF
+    STA.w !NC
+    LDA.w !CODE
+    XBA
+    AND #$00FF
+    STA.w !S
+    LDX #$01DE                  ; cell EF * 2
+.cell
+    LDA.l !OWNER,x
+    BEQ .next
+    SEC
+    SBC.w !T1
+    CMP.w !T2
+    BCS .other
+    LSR
+    CLC
+    ADC.w !CODE
+    PHA                         ; its place in VRAM
+    PHX
+    LDA.l !OWNER,x
+    TAX
+    LDA.l $7E0000,x
+    PLX
+    EOR.w !TILES,x
+    AND #$03FF
+    BNE .gone
+    PHX
+    TXA
+    LSR
+    TAX
+    LDA $03,s
+    XBA
+    SEP #$20
+    STA.l !SHOWN,x
+    REP #$20
+    PLX
+    PLA
+    BRA .next
+.gone
+    PLA
+.other
+    PHX
+    TXA
+    LSR
+    TAX
+    LDA.l !SHOWN,x
+    AND #$00FF
+    CMP.w !S
+    BCC +
+    CMP.w !NC
+    BCS +
+    SEP #$20
+    LDA #$00
+    STA.l !SHOWN,x
+    REP #$20
++   PLX
+.next
+    DEX
+    DEX
+    BNE .cell
+    LDA.w !CODE                 ; the map of the windows: the mirror gets the words that were sent
+    AND #$FC00
+    CMP.l !WINLAYER
+    BNE +
+    LDA.w !CODE
+    AND #$03FF
+    ASL
+    ORA #$F800
+    TAY
+    EOR #$FFFF                  ; bytes up to the end of the map, less one
+    CMP.w !T2
+    BCC ++
+    LDA.w !T2
+    DEC
+++  LDX.w !T1
+    PHB
+    MVN $7F,$7E
+    PLB
++   LDA #$0000
+    STA.l !PEND_N
+    RTS
+
+; --- before each screen handler (A = screen, M16 X16): it may fill the buffer again that the NMI just sent ---
+before_handler:
+    AND #$00FF                  ; displaced
+    ASL
+    PHA
+    LDA $65                     ; 0 = the queued transfer was sent
+    AND #$00FF
+    BNE +
+    PHB
+    PHK
+    PLB
+    JSR sent
+    PLB
++   LDA $70                     ; 0 = the window list was sent: the letters it replaced are gone
+    BNE +
+    LDA.l !LEAVING
+    AND #$00FF
+    BEQ +
+    SEP #$20
+    LDX #$00EF
+-   LDA.l !SHOWN,x
+    CMP #$02
+    BNE ++
+    LDA #$00
+    STA.l !SHOWN,x
+++  DEX
+    BNE -
+    LDA #$00
+    STA.l !LEAVING
+    REP #$20
++   PLA
+    RTL
+
 ; --- after each screen handler: the window list goes to VRAM next, mirror its text layer ---
 main_loop:
-    LDX $72                     ; displaced
+    LDA $5C
+    BNE +
+    STA.l !BLANKED
++   LDX $72                     ; displaced
     STX $70
-    BEQ .done
-    PHP
+    BNE +
+    RTL
++   PHP
     REP #$30
 -   DEX
     DEX
-    BMI .end
-    LDA $7E2D10,x
+    BPL +
+    PLP
+    RTL
++   LDA $7E2D10,x
     BIT #$0400
     BEQ -
+    BIT #$0800
+    BNE .second
+    PHA
+    AND #$FC00
+    STA.l !WINLAYER
+    PLA
     AND #$03FF
     ASL
     PHX
@@ -196,12 +384,56 @@ main_loop:
     LDA $7E2F10,x
     PLX
     STA.l !WINMAP+$F800,x
+    BIT #$0210                  ; the game shows a text again at another place: its cells belong there now (upper halves)
+    BNE +
+    PHX
+    PHA
+    AND #$01E0                  ; tile -> cell * 2
+    PHA
+    LDA $03,s
+    AND #$000F
+    ASL
+    ORA $01,s
     PLX
-    BRA -
-.end
-    PLP
-.done
-    RTL
+    PLX
+    PLX                         ; its place in the mirror
+    PHX
+    TAX
+    BEQ ++                      ; !OWNER of cell 0 and of F0-FF: other variables
+    CMP #$01E0
+    BCS ++
+    LDA $01,s
+    ORA #$F800
+    STA.l !OWNER,x
+++  PLX
++   PLX
+    BRL -
+.second                         ; the summon list has a map of its own ($6C00): no mirror, note the page
+    PHX
+    PHA
+    LDA $7E2F10,x
+    BIT #$0210
+    BNE +
+    PHA
+    AND #$01E0                  ; tile -> cell
+    LSR
+    PHA
+    LDA $03,s
+    AND #$000F
+    ORA $01,s
+    PLX
+    PLX
+    TAX
+    BEQ +
+    CMP #$00F0
+    BCS +
+    SEP #$20
+    LDA $02,s
+    STA.l !SHOWN,x
+    REP #$20
++   PLA
+    PLX
+    BRL -
 
 ; --- NMI (M8 X16, D 0, bank 80) ---
 ; The game queues the transfer of a map before it draws the text into it, and its own drawing took less than a frame: while
@@ -400,7 +632,14 @@ put_code:
     STA.w !CELL
     LDA.w !PX
     BEQ .rts
-    PHY
+    DEC                         ; one pixel is the gap after the letter, only signs 8 wide fill it: in a full field nothing is cut
+    BNE +
+    LDA.w !GW
+    CMP #$0008
+    BEQ +
+    LDA.w !MAXC
+    BEQ .rts
++   PHY
     JSR newcell
     PLA
     LDX.w !CELL
@@ -506,10 +745,15 @@ newcell:
     BCS +
     TAX
     LDA.l $7DFE00,x             ; its address, from the list at $7E:2D10
+    PHA
     AND #$03FF
     ASL
     ORA #$F800
     STA.w !OWN
+    PLA
+    AND #$0800
+    BEQ +
+    INC.w !OWN                  ; odd: the map without a mirror
 +   JSR alloc                   ; X = cell * 2
     LDA.w !OWN
     STA.l !OWNER,x
@@ -538,11 +782,52 @@ newcell:
     JSR dirty
     PLA
     ORA.w !ATTR
-    LDX.w !OWN
-    CPX #$F800
+    PHA
+    LDA.w !OWN
+    CMP #$F800
     BCC +
+    LSR
+    BCS ++
+    LDX.w !OWN                  ; the letter it replaces stays on the screen until the NMI sends the list
+    LDA.l !WINMAP,x
+    BIT #$0210
+    BNE .new
+    PHA
+    AND #$01E0                  ; tile -> cell * 2
+    PHA
+    LDA $03,s
+    AND #$000F
+    ASL
+    ORA $01,s
+    PLX
+    PLX
+    TAX
+    BEQ .new
+    LDA.l !OWNER,x
+    CMP.w !OWN
+    BNE .new
+    TXA
+    LSR
+    TAX
+    SEP #$20
+    LDA #$02
+    STA.l !SHOWN,x
+    STA.l !LEAVING
+    REP #$20
+.new
+    LDX.w !OWN
+    LDA $01,s
     STA.l !WINMAP,x
-+   JSR word
+    BRA +
+++  LDX.w !DEST
+    LDA.l $7DFE00,x
+    LDX.w !RING                 ; the cell alloc gave
+    SEP #$20
+    XBA
+    STA.l !SHOWN,x
+    REP #$20
++   PLA
+    JSR word
     LDA.w !DEST
     CLC
     ADC.w !STEP
@@ -563,7 +848,32 @@ word:
     STA.l $7E0000,x
     RTS
 
+; A cell is taken while a map in VRAM shows it (!SHOWN) or its word in WRAM still names it (drawn, not sent yet - or left over
+; from an old screen: when no other cell is free, purge gives those back).
 alloc:
+    JSR .search
+    BCC +
+    JSR purge
+    JSR .search
+    BCC +
+    JSR replaced
+    JSR .search
+    BCS ++
++   RTS
+++  INC.w !OVF
+-   LDA.w !RING                 ; all on screen: reuse the oldest
+    INC
+    AND #$00FF
+    STA.w !RING
+    TAX
+    LDA.w !POOL,x
+    AND #$00FF
+    BEQ -
+    TXA
+    ASL
+    TAX
+    BRA .take
+.search
     LDY #$0100
 .next
     LDA.w !RING
@@ -581,11 +891,15 @@ alloc:
     LDA.l !COVER
     AND.w bits,x
     BNE .skip
+    LDX.w !RING
+    LDA.l !SHOWN,x
+    AND #$00FE
+    BNE .skip
     LDA.w !RING
     ASL
     TAX
     LDA.l !OWNER,x
-    BEQ .rts
+    BEQ .take
     PHX
     TAX
     CMP #$F800
@@ -596,23 +910,84 @@ alloc:
 ++  PLX
     EOR.w !TILES,x
     AND #$03FF
-    BNE .rts                    ; the word shows something else by now
+    BNE .take                   ; the word shows something else by now
 .skip
     DEY
     BNE .next
-    INC.w !OVF
--   LDA.w !RING                 ; all on screen: reuse the oldest
-    INC
-    AND #$00FF
-    STA.w !RING
+    SEC
+    RTS
+.take                           ; X = cell * 2
+    PHX
+    TXA
+    LSR
     TAX
-    LDA.w !POOL,x
+    SEP #$20
+    LDA #$00
+    STA.l !SHOWN,x
+    REP #$20
+    PLX
+    CLC
+    RTS
+
+; Give back the cells of old screens (!SHOWN = 1), but not the 64 before the ring: a text may be drawn before its screen's font.
+purge:
+    LDX #$00EF
+-   LDA.l !SHOWN,x
     AND #$00FF
-    BEQ -
+    CMP #$0001
+    BNE +
+    TXA                         ; !RING - X
+    EOR #$FFFF
+    SEC
+    ADC.w !RING
+    AND #$00FF
+    CMP #$0040
+    BCC +
+    PHX
     TXA
     ASL
     TAX
-.rts
+    LDA #$0000
+    STA.l !OWNER,x
+    PLX
+    SEP #$20
+    STA.l !SHOWN,x
+    REP #$20
++   DEX
+    BNE -
+    RTS
+
+; Still none: a long text is being replaced, and VRAM shows the old one until the new map is sent. Give back the cells whose word
+; in WRAM shows something else by now (the old text may flicker, no text that stays is touched).
+replaced:
+    LDX #$01DE
+-   LDA.l !OWNER,x
+    BEQ +
+    BIT #$0001                  ; the map without a mirror: no word to look at
+    BNE +
+    PHX
+    TAX
+    CMP #$F800
+    BCS ++
+    LDA.l $7E0000,x
+    BRA +++
+++  LDA.l !WINMAP,x
++++ PLX
+    EOR.w !TILES,x
+    AND #$03FF
+    BEQ +
+    PHX
+    TXA
+    LSR
+    TAX
+    SEP #$20
+    LDA #$00
+    STA.l !SHOWN,x
+    REP #$20
+    PLX
++   DEX
+    DEX
+    BNE -
     RTS
 
 ; New cell for the next letter.
@@ -765,6 +1140,8 @@ org $818A1D
     JSL boot
 org $80840D                    ; copied to WRAM with the main loop
     JSL font_load
+org $808199                    ; so is this
+    JSL before_handler
 org $8081CD
     JSL main_loop
 org $8085E1

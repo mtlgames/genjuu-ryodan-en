@@ -20,8 +20,6 @@ import build
 import tour
 from tour import QA, pool
 
-ENGINE = re.compile(r"ENGINE clip (\d+) overflow (\d+) letters over graphics (\d+)")
-
 
 def picture(path):
     return np.asarray(Image.open(path).convert("RGB")).astype(int)
@@ -37,7 +35,7 @@ def main():
         start, group, row = rows[name]
         out = QA / "ring" / name
         failed, log = tour.emulate(build.OUT, out, *row, False, ["--var", f"RING={start}"])
-        counters = ENGINE.search(log)
+        counters = re.search(tour.ENGINE, log)
         if failed or not counters or set(counters.groups()) != {"0"}:
             notes.append(f"{name}: {'not reached' if failed else counters and counters[0]}")
             return 1

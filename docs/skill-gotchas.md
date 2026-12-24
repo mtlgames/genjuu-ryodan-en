@@ -24,6 +24,12 @@ One line each: the reference file it belongs in, then the fact.
   `tools/tour.py`). No tilemap needed, so mid-frame splits don't matter; 0 false alarms on 154 scenes, 91 of 113 original
   scenes found. It would have caught the save-slot name five phases earlier.
 - emulator-qa.md §Stress saves: boot the load screen with a real save early: warps with an empty save never draw a used slot.
+- platform-snes.md §Engine patching: a VWF that hands out font cells from a ring looks right in every warp from boot, and breaks when a
+  player arrives with the ring elsewhere (screens lay graphics over font rows). Repeat the tour with other ring starts and compare
+  the pictures (`tools/debug/ring.py` here), and count row uploads over graphics in a DMA probe (`tools/debug/tour.lua`).
+- emulator-qa.md §Visual QA: a warp whose proof byte is a loading step gives a shot in mid-fade, and the reviewer passes it as a fade:
+  the proof has to be the screen's idle step.
+- pipeline.md §Release: `docs/release/` is ignored by the template's `release/` rule; the zip's README needs another folder.
 - platform-snes.md §Engine patching: after hooking the letter loops, list every "code to tile" loop of the ROM again and tick each one off.
 - pipeline.md §Extract: `tbl.py` escapes a kanji the font has twice (one-byte and two-byte) as `[XX][YY]`, which hides Japanese
   from the lint: list the code the game's text uses first, and test that no `[XX]` is left in the script.

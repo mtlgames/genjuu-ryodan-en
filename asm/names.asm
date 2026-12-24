@@ -31,9 +31,16 @@ unit_card:
 +   STX.w !DEST
     PHY                         ; the caller's unit
     %setup(!UNIT_PTRS_SHORT, !W_UNIT_PANEL, $2400)
+    JSR measure
+    PHA
     LDA #$0000
     JSR field
-    PLY
+    PLA
+    DEC                         ; without the gap after the last letter: no piece of frame for a cell that holds only that
+    AND #$0007
+    BNE +
+    DEC.w !NC
++   PLY
     %ret_m8()
 
 ; Summon list: name, then dots up to the price (M16, A = id, $17 = line). Returns Y = where the dots start.
@@ -610,8 +617,19 @@ label_journey:
     BRA label_draw
 label_the_end:
     %enter()
-    LDX #$0020                  ; this screen loads the font without a transfer record
-    STX.w !BASE
+    LDX #$0020                  ; this screen loads the font without a transfer record: font_load never saw it, and the cells
+    STX.w !BASE                 ; and covered rows (!COVER, !PEND_N) of the screens before would leave none for its only text
+    LDA #$0000
+    LDX #$01FE
+-   STA.l !OWNER,x
+    DEX
+    DEX
+    BPL -
+    LDX #$00FE
+-   STA.l !SHOWN,x
+    DEX
+    DEX
+    BPL -
     LDX #$6436
     STX.w !DEST
     LDA #$0002
@@ -698,6 +716,8 @@ org $80B1B2
     CPX.w #!W_UNIT_PANEL*2
 org $80B1DD                     ; clears what a wider name left
     CPX.w #!W_UNIT_PANEL*2+2
+org $80AFAB                     ; clears the frame and both of its sides when the cursor leaves the unit
+    CPX.w #!W_UNIT_PANEL*2+4
 
 org $81CFE0
     JSL unit_card
@@ -843,8 +863,9 @@ org $81AA30
     dw $F400, $F400
 org $81AC0F
     db $C9, $07                 ; CMP #7, M8
-org $81AC94                     ; button FD, katakana: start over
-    dw $AA34
+org $81AC67                     ; button FD, katakana: start over, then send the name and beep as for a letter
+    JSR $AA34
+    JMP $ABBB
 org $81AD40
     db $C9, $20                 ; a name of spaces is no name
 org $81EF39

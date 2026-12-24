@@ -37,8 +37,19 @@ build (`build.py --marker`) through `view.py --all`, the scenes of `scenes.tsv` 
 - Drawing shifts the letters into free pool cells and writes the tilemap words. Each cell remembers the WRAM address of the
   word that shows it: when that word no longer names the cell, the cell is free. Windows use a mirror of the text layer in
   VRAM instead (`!WINMAP`), because their word list is reused.
+- The word in WRAM alone is not enough: the game fills one buffer for several maps, and VRAM shows the old text until the next
+  transfer. `!SHOWN` has a byte per cell, the page of the VRAM map that shows it: `font_load` notes a tile map queued from bank 7E,
+  `sent` (before the next screen handler, `$80:8199`) marks its cells and releases those it replaced; a letter replaced in a window
+  is kept until the word list is sent (2). `alloc` takes a free cell, else one of an older screen (1, `purge`), else one of a text
+  that is being replaced (`replaced`: the old text of a unit's info sheet may flicker), else the oldest (`!OVF`, never seen).
+  Playtesters found the lack of this, no warp did: `tools/debug/replays.py` plays their button logs again on the current build.
 - Changed rows of the shadow (16 cells = $200 bytes) go to VRAM at the **end** of the NMI, each only while the scanline counter
   leaves room for it. Sending them first pushed the game's register writes past the vblank.
+- Some screens lay their own tiles over rows of the font (`tools/debug/transfers.py` lists the records of $81:80ED): the world map
+  puts MAP and the big digits ($B7:FBE0) on codes 60-7F. `!COVER` holds those rows as bits: `font_load` sets a bit for every
+  record that lands on the font, the allocator skips such rows and none of them is sent. The world map draws its labels before
+  that record comes, so screen 05 with the font at $7000 keeps off rows 6, 7, E and F from the start. Without this a
+  player who came through other screens saw letters instead of MAP and the digits; a warp from boot never did.
 - While a text is half drawn (`!BUSY`) the NMI holds back the queued tile maps, but not the palette and not the split: without
   them the status bar's palette stays on the map for a frame.
 - The window list is sent by an unrolled loop: the game's own loop manages about 210 of the 256 entries in a vblank, and the
@@ -74,7 +85,8 @@ The line buffer at $7E:B000 stays; the line is measured and drawn proportionally
 
 ## How to check it
 
-`view.py --all --rom build/marker.sfc` (every string shown), `demo.py --rom build/marker.sfc` (frames that flash), `fit.py`
+`tour.py` (counters, letters that meet graphics), then `tools/debug/ring.py` (every scene again with the cells starting elsewhere:
+same picture), `view.py --all --rom build/marker.sfc` (every string shown), `demo.py --rom build/marker.sfc` (frames that flash), `fit.py`
 (every text group has a measured box and every English line fits it). `tests/test_insert.py`: nothing is written outside
 `tools/allowed.txt` and the hooks, every pointer slot names its English, no original code branches into a hook or reads a moved
 string. A new hook or graphics block means a new line there, with its reason.

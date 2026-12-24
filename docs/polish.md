@@ -55,3 +55,28 @@ Suggested lines are not measured: run `fit.py` after each. A changed text re-ope
 - [x] `bubble_*`, JOIN on two lines, "JO" / "IN" - waived: the bubble holds one 16-pixel kanji, four letters in a row do not fit
 - [x] `title`, "Genjuu Ryodan" a few pixels right of the centre - waived: its sprites start there in the original, their place was not found
 - [x] terrain panel, "Manalith" from edge to edge - waived: 45 px in a panel of 46, the name of the thing the game is about
+
+## Phase 9, playtest of the release candidate
+- [x] unit panel, a piece of a long name's frame stays over the Mana and Magic numbers when the cursor leaves the unit - fixed: the game
+  cleared 10 columns (`$80:AFAB`), the frame has up to 12
+- [x] unit panel, the frame of "Falcon Knight" is a cell wider than the name - fixed. A frame of 9 or 10 cells still covers the first
+  digits of the numbers while the cursor is on the unit - waived: the original's 8-letter names cut the first digit too
+- [x] letters of other texts in the summon list, info sheets, terrain and unit names, the tutorial and the name entry - fixed: a font cell
+  is not given out while a map on the screen shows it (`docs/re/english-engine.md`)
+- [x] `85C99E` - "Part with this unit?" also stands for two units - fixed: "the rest"
+- [x] `85C92E` - "Saving the game. Are you sure?" reads like a warning - fixed: "Do you want to save the game?"
+- [x] `82A13B` - "to his still young prince / and his ill-fated life" joins the wrong words - fixed: a comma
+- [x] `82A917` - present tense in the narration - fixed: "never forgave those who trespassed"
+- [x] `82B497` - "Catapult corps" - fixed: "Corps", as in the unit names
+- [x] `85C980` - "Birdman / and others want to" has no article - waived: the name is a variable, "a" or "the" is wrong for half of them
+- [x] battle scene, the marks of a status cover the first letters of a 10-cell name (Dragon Knight) - waived: three marks and their counts
+  are one block of the original, 8 pixels wider than the heart they replace; only the longest names reach it
+- [x] map info, "Manaliths" is 2 pixels from a number of two digits - waived: 36 px between the flag and the number, the word takes all of them
+- [x] tutorial, a wide gap after a yellow word - waived: a colour change starts a new cell, up to 7 pixels
+- [x] `85A9E9`, `85AE3D`, `82B669` - an unclear "It", a sentence hard to follow, a manual's word in the story - fixed
+- [x] `82BF6A` - the stub of map 26 has another name than the map - waived: the Japanese has both, and it is never drawn
+- [x] `859BD7` - "guardian angels ... a fast ground unit" mixes one and many - waived: every corps is both in the manual
+- [x] `82BE37`, `82B497`, `82CA1A`, `85AB3A`, `848D80`, `85A54C` - other wordings from the last story review - waived: taste, no error; the
+  earlier rounds passed these lines, and "City of the Dead" and "Forest Spanking" do not fit their fields
+- [x] The End, the board after a whole game said "ats Fly D" instead of "Days Out" (found by `replays.py`, no warp shows it) - fixed: the
+  screen loads its font by itself, so its label now clears the cells of the screens before; `tools/debug/used.lua` repeats the state
