@@ -32,6 +32,10 @@ tour; "warp" = found by the sweep, then seen on the named scene of `tools/debug/
 | $A9:DEE0 | 2000, 4bpp | 未行動, 状態, ユニット, 眠 ゆ 石 | unit list, battle scene | seen | `list_*`: map_units_status; `mark_*` as above |
 | $B3:8000 | 4800, 4bpp | 操作方法, all button captions, きろく, カスタマ, settings (アニメ, ヘックス, ミュージック, ステレオ, モノラル, スピード, はやい...), きろくして中断します | controls and settings | seen | `controls`, `key_*`, `button_*`, `set_*`, `value_*`, `stop_*`: controls, settings, controls_save |
 | $C9:8000 | 1000, 4bpp | 勝ち!!, 引き分け, 負け... | battle result | warp: win, draw | `win`, `draw`, `lose`: win, draw |
+| $FB:A340, B640, BFC0, C940, D2C0 | 380 each, 4bpp sprites | speech bubbles 説 and 得 (persuade), large and small | a unit takes a Manalith or stronghold; the title's demo | seen, found by the phase 6 review | `bubble_*`, JOIN, US!: capture_soldier, capture_warrior, capture_mermaid, capture_elf, capture_corps |
+| $F6:FC40, $FB:99C0, ACC0 | 380 each, 4bpp sprites | speech bubbles マナ and クレ (give me mana) | the same scene | warp: capture_* | `bubble_*`, MANA, GIVE: capture_orc, capture_birdman, capture_fishman |
+| $A9:DEE0 | same block as the unit list, tiles 76-77 | フルヤ above a crystal | none known: no screen map has the two tiles | second sweep | `list_unused`: cleared |
+| $AA:DEC0 | 2000, 4bpp | about 30 terrain names in katakana on map cells (ミチ, ヤマ, ヌマ ...) | leftover test map, transfer record 06 | second sweep; warp: test_map | **kept Japanese**: loaded only at $80:A8E2, by step 01 of screen 06, and no code found that goes to that step |
 
 Not in need of work, already English: AXELA and Crea-Tech logos, SOUND TEST ($CE:F580), GAME OVER ($A8:E000),
 CONGRATULATIONS / YOU ARE PERFECT ($C7:F400), The End ($C8:9000 area), staff roll ($A1:8000).
@@ -46,7 +50,12 @@ CONGRATULATIONS / YOU ARE PERFECT ($C7:F400), The End ($C8:9000 area), staff rol
 - Menu labels and the font share VRAM on most screens, so check `vramfind.py --others` before reusing a tile.
 - Banks $80-$9F hold no tiles in the sweep: code, tables, screen maps and what looks like sound samples (**guess**).
 - Chapter openings, map names and scenario text are drawn from strings with the story font (text.md), not from tiles.
-- Unit sprites, battle backgrounds and map tiles ($A2-$B8, $C0-$C8, $E0-$FE) carry no lettering in the sweep.
+- Second sweep, after the phase 6 review found the bubbles that the first one missed (greyscale hides colours 1 and 4 side by
+  side): all banks $A0-$FF as 4bpp in 15 contrasting colours, plus 2bpp for the banks that looked like noise, read by eye.
+  Beyond the table, unit sprites, battle backgrounds and map tiles carry no Japanese; the badge on the small unit icons is a
+  Latin E. A search for the tiles of the bubbles finds the eight copies and no other.
+- Capture scene: screen 04 step 03. $82:FCD3 lists the 12 units with a capture animation; Ghost and Skeleton (Shatter) have no
+  bubbles, Balloon Corps and Canoe Corps share a copy.
 - The screens the first tour missed (army, battle result, unlocked modes, world map, game over, ending, staff roll, sound
   test, BATTLE TEST) were reached by warp in phase 2 (`work/states/<scene>.png`): no Japanese tiles beyond the table.
 - The transfer table is not the only way in: `JSR $1E26` copies straight from ROM ($82:D539-$82:D5D3 for the board after The

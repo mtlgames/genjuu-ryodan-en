@@ -22,6 +22,13 @@ Suggested lines are not measured: run `fit.py` after each. A changed text re-ope
 - [ ] `85CB5F` - "Story Mode", but the board reads Genjuu Ryodan - `Play the maps you have cleared in\nGenjuu Ryodan in many ways.`
 - [ ] `85B6FA` - "a magic power called Mana" one page before "Magic" is defined - `To summon a unit, you need a\nmystic power called {hi}Mana{normal}.`
 - [ ] `85C7F9`, `85C92E`, `85CB29` - an order, then a doubt - first lines `Ending your turn.` / `Saving the game.` / `Erasing Save {numpad:00FA08}.`
+- [ ] `85C964` - "wants" clashes with plural-looking unit names ("Tentacles wants to fight") - `{name:05A00A}\nwould like to fight\nat your side!`
 - [x] `848AEB` - "Hellgate" and the map "The Gate of Death" are one place - waived: "Death Gate" is 57 px, the panel has 47
 - [x] `85C886` - "Already supplied!" beside "Resupply" - waived: "Already resupplied!" needs a second line, window_10 has one
 - [x] `81EF88` - "Best Days" for the fewest days to clear - waived: "Fewest Days" is 66 px, the field has 56
+
+## Graphics and engine (Minors of the phase 6 review)
+- [ ] unit panel on the battle map - the name frame hides the start of "Mana:" and "Magic:" even for short names ("Soldier" leaves "na:"); the Japanese へいし hid nothing - move the labels or the frame
+- [ ] `mark_*` in `tools/gfx.py` - SL / CH / ST are abbreviations (D4) in cells one tile wide that no known scene shows - icons, or an exception in `docs/decisions.md`
+- [ ] stats screen, unit name in the large font - uneven gaps, "Kni ght", "Sol di er" (scenes unit_stats, map_summon_stats) - check how `tools/engine.py` advances narrow letters
+- [ ] `info_stones` in `tools/gfx.py` - "Manaliths" has no colon, "Units:", "Mana:" and "Magic:" beside it do - add it if it fits, else drop all four

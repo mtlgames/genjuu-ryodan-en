@@ -10,6 +10,10 @@ One line each: the reference file it belongs in, then the fact.
 - emulator-qa.md §Debug tool: the computer's turn runs through the same screen states as the player's, so a warp step keyed on the
   state alone fires in the wrong turn; key it on the day or the side too.
 - graphics.md §Survey: a transfer table doesn't list copies made by a direct call to the copy routine; list those callers too.
+- graphics.md §Survey: a greyscale sweep hides lettering drawn in neighbouring colour numbers (speech bubbles in the sprite banks);
+  sweep in 15 contrasting colours, and look at the sprite banks too, not only at the ones that look like text.
+- translation.md §Review: `qa_gate.py verdict` turns an `ok` report into `issue` when the reviewer writes anything after "None." under
+  Critical or Important; ask for "None." alone, and read the report when verdict and assessment differ.
 - pipeline.md §Recon: short labels can be ready-made tilemap words in the code banks; scan for font tile numbers with one
   attribute as well as for character codes.
 - pipeline.md §Extract: `tbl.py` escapes a kanji the font has twice (one-byte and two-byte) as `[XX][YY]`, which hides Japanese

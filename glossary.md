@@ -129,6 +129,8 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | マナリス神官 | Manalith Priest | | the 神官 guard a building in the capture scene | |
 | 外伝 | Side Story | | mode board (tiles) | |
 | フリープレイ | Free Play | | mode board (tiles) | |
+| 説得 | JOIN / US! | 11x11 px a bubble | speech bubbles of the capture scene (tiles): 説, then 得; the small second one is US | |
+| マナ クレ | MANA / GIVE | 11x11 px a bubble | the same for Orc, Birdman and Fishman, who demand mana | |
 
 ## Terms
 | JP | EN | max | notes | Avoid |

@@ -55,5 +55,5 @@ def test_surveyed_blocks_are_in_the_transfer_table(rom):
     sources = {rom[table + i * 6 + 2] << 16 | word(rom, table + i * 6) for i in range(113)}
     survey = (ROOT / "docs" / "re" / "graphics.md").read_text("utf-8")
     blocks = {int(a + b, 16) for a, b in re.findall(r"^\| \$(\w\w):(\w{4}) \|", survey, re.M)}
-    assert len(blocks) == 15
+    assert len(blocks) == 16
     assert blocks - sources == {0xBE8000}  # the logo is turned into mode 7 tiles by code

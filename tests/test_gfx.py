@@ -42,10 +42,23 @@ def test_name_grid_types_what_it_shows(roms):
     assert list(codes[:4]) == [0x20, 0xFD, 0xFE, 0xFF]
 
 
+def test_no_japanese_bubble_left(roms):
+    """The lettered tiles of the capture scene's bubbles: every copy in the ROM is redrawn, not only the listed ones."""
+    rom, out = roms
+    specs = [s for name, s in gfx.LABELS.items() if name.startswith("bubble_")]
+    assert len(specs) == 32
+    for spec in specs:
+        block = gfx.BLOCKS[spec["block"]]
+        for number in (t for line in spec["tiles"] for t in line):
+            old = block.tile(rom, number)
+            if old != block.tile(out, number):
+                assert old not in out, f"{spec['block']} tile {number:02X}"
+
+
 def test_survey_has_no_open_row():
     survey = (ROOT / "docs/re/graphics.md").read_text("utf-8").split("## Survey")[1].split("Not in need of work")[0]
     rows = [re.split(r"(?<!\\)\|", line)[1:-1] for line in survey.splitlines() if line.startswith("| $")]
-    assert len(rows) == 17
+    assert len(rows) == 21
     for row in rows:
         assert len(row) == 6 and row[5].strip(), row[0]
         for name in re.findall(r"`(\w+?)(?:_?\*)?`", row[5]):

@@ -45,6 +45,7 @@ S.settings = then_play(S.controls, { 0x0531, 40, "a" })
 S.controls_save = then_play(S.controls, { 0x0531, 40, "left" }, { 0x0531, 20, "a" })
 S.sound_test = { go = 0x0800 }
 S.battle_test = { go = 0x0900 }  -- leftover debug menu: any two units, attacks and terrains
+S.test_map = { go = 0x0601, poke = STORY }  -- leftover map 37 with a name on each kind of terrain; no code goes there
 S.battle_scene = then_play(S.battle_test, { 0x0901, 30, "a" })
 S.battle_scene_wide =then_play(S.battle_test, { 0x0901, 30, "1518=3D,4B 151A=65,67 151C=0A,0A" }, { 0x0901, 10, "a" })  -- the widest names
 
@@ -56,6 +57,8 @@ S.army = { go = 0x0516, poke = STORY .. " 0A85=01" }
 S.army_join = then_play(S.army, { 0x0517, 40, "a" })
 S.army_save = then_play(S.army, { 0x0517, 40, "down" }, { 0x0517, 20, "down" }, { 0x0517, 20, "a" })
 S.army_pick = then_play(S.army, { 0x0517, 40, "a" }, { 0x0519, 60, "up" })
+S.recruit_one = { go = 0x0521, poke = STORY .. " 0AA0=10,00,00" }  -- the units that join: one kind, or up to three
+S.recruits = { go = 0x0521, poke = STORY .. " 0AA0=10,12,0E" }
 S.unit_stats = { go = 0x0529, poke = "0930=05 08F8=05,2A 45=05,3D" }
 S.unit_stats_move = then_play(S.unit_stats, { 0x052A, 40, "down" })  -- the cursor on the movement type, then on an attack
 S.unit_stats_attack = then_play(S.unit_stats, { 0x052A, 40, "down" }, { 0x052A, 40, "down" })
@@ -113,6 +116,11 @@ S.win_gaiden = then_play({ go = 0x0604, poke = STORY .. " 0A82=01" }, { 0x060C, 
 S.draw = then_play({ go = 0x0604, poke = STORY .. " 0A82=02" }, { 0x060C, 60, "a" }, { 0x0605, 30, "0997=03 44=5A" })
 S.all_clear = { go = 0x055A, poke = STORY }  -- CONGRATULATIONS, after the last map of the other two modes
 S.demo_battle = { go = 0x0604, poke = STORY .. " 0ADD=0B 0A82=01 0AEB=03,03 0AE2=01 098F=50,46" }  -- the title's demo: both sides computer
+-- the demo's first capture with every unit on the map ($0D25) of one kind: the ten capture animations of the table at $82:FCD3
+for name, id in pairs({ soldier = 0x01, warrior = 0x02, mermaid = 0x18, elf = 0x15, orc = 0x22, corps = 0x0E, birdman = 0x26,
+  fishman = 0x2E, ghost = 0x33, skeleton = 0x34 }) do
+  S["capture_" .. name] = then_play(S.demo_battle, { 0x0660, 0, "0D25=" .. string.format("%02X,", id):rep(80) })
+end
 S.tutorial = then_play(S.map_ready, { 0x0605, 30, "4A=99 08EB=00 08F6=06,05" })  -- view.py tutorial shows all 26
 
 -- ending

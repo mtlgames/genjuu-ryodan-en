@@ -32,12 +32,23 @@ TINY = {k: v.split("/") for k, v in {
     "M": "#..#/####/####/#..#/#..#/#..#", "a": "//.##/#.#/#.#/.##", "n": "//##./#.#/#.#/#.#", "S": ".##/#../#../.#./..#/##.",
     "L": "#../#../#../#../#../###", "C": ".##/#../#../#../#../.##", "H": "#.#/#.#/###/#.#/#.#/#.#", "T": "###/.#./.#./.#./.#./.#.",
 }.items()}
+# capitals 5 and 4 pixels high, for the speech bubbles of the capture scene
+CAPS5 = {k: v.split("/") for k, v in {
+    "A": ".#./#.#/###/#.#/#.#", "I": "#/#/#/#/#", "J": "..#/..#/..#/#.#/.#.", "M": "#...#/##.##/#.#.#/#...#/#...#",
+    "N": "#..#/##.#/#.##/#..#/#..#", "O": "###/#.#/#.#/#.#/###", "S": "###/#../###/..#/###", "U": "#.#/#.#/#.#/#.#/###",
+    "!": "#/#/#/./#",
+}.items()}
+CAPS4 = {k: v.split("/") for k, v in {
+    "A": ".#./#.#/###/#.#", "E": "###/##./#../###", "G": "###/#../#.#/###", "I": "#/#/#/#", "J": "..#/..#/#.#/.#.",
+    "M": "#..#/####/####/#..#", "N": "#..#/##.#/#.##/#..#", "O": "###/#.#/#.#/###", "V": "#.#/#.#/#.#/.#.",
+}.items()}
+PIXEL = {"small": SMALL, "tiny": TINY, "caps5": CAPS5, "caps4": CAPS4}
 
 
 def glyph(font, char):
     """(advance, [(x, y)]) with y = 0 at the top of the 16-pixel line, or of the capitals in the small fonts."""
-    if font in ("small", "tiny"):
-        rows = (SMALL if font == "small" else TINY)[char]
+    if font in PIXEL:
+        rows = PIXEL[font][char]
         return max(map(len, rows)) + 1, [(x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "#"]
     if font not in FONTS:
         import engine  # engine imports this module too
@@ -136,6 +147,11 @@ BLOCKS = {
     "days_out": Block(0xB5DCC0, 0x11, 2),  # menu font, 日
     "name": Block(0xCFAAA0, 0x40, 2, 0xC0, spare=(*range(0xE3, 0xE8), *range(0xF3, 0xF8))),
 }
+# speech bubbles of the capture scene, one copy for every unit that can capture: 16x16 sprites side by side, two puffs
+# without text in the middle
+JOIN_US = 0xFBA340, 0xFBB640, 0xFBBFC0, 0xFBC940, 0xFBD2C0  # 説 得, large and small
+GIVE_MANA = 0xF6FC40, 0xFB99C0, 0xFBACC0  # マナ クレ
+BLOCKS |= {f"bubbles_{at:06X}": Block(at, 0x1C, 4) for at in JOIN_US + GIVE_MANA}
 
 
 def cells(base, row, column, width, height=2):
@@ -149,7 +165,7 @@ def label(block, base, row, column, width, text, height=2, **how):
 
 # how: font, bold, track, ink (colours of the Japanese), color (of the English, default ink[0]), paper (colour under the ink;
 # "diagonal" = a gradient that runs along x + y, "row" = a painted background), x (default: centred; negative: from the right edge), y, keep (rows from
-# here down stay as they are), only (x range that is cleared), line (y, colour, from, to: an underline to draw),
+# here down stay as they are), top (rows above it too), only (x range that is cleared), line (y, colour, from, to: an underline to draw),
 # copies (other maps with the same cells: only cells equal to the original's change), page (the game lights the button up by
 # writing the high bytes of its cells: bit 8 of the tile numbers has to stay), limit (from this tile on the map shows another
 # block), look (attributes for cells that were blank)
@@ -262,6 +278,15 @@ LABELS = {
     "list_units": label("units", 0xCCB800, 2, 15, 8, "Units:", x=-1, ink=(15,)),
     "list_ready": label("units", 0xCCB800, 4, 15, 8, "Yet to Act:", x=-1, ink=(15,)),
     "list_status": label("units", 0xCCB800, 6, 26, 5, "Status", x=0, ink=(15,)),
+    "list_unused": {"block": "units", "tiles": [[0x76, 0x77]], "text": "", "ink": (7,)},  # フルヤ, on no known screen
+    # capture scene: sprite 0 and 1 are the large bubbles, 4 and 5 the small ones
+    **{f"bubble_{at:06X}_{i}": {"block": f"bubbles_{at:06X}", "tiles": tiles(2 * i, 2, 2), "text": text, "font": font, "x": x, "y": y,
+                                "top": 3 + i // 4, "keep": 13, "only": (3 + i // 5, 12 - (i > 0)), "ink": (4, 3), "paper": 1, **how}
+       for sets, texts in ((JOIN_US, ((0, "JO\nIN", "caps5", 4, 2, {"pitch": 6}), (1, "US!", "caps5", 3, 5, {}),
+                                      (4, "JO\nIN", "caps4", 4, 4, {"pitch": 5}), (5, "US", "caps5", 4, 6, {}))),
+                           (GIVE_MANA, ((0, "MA\nNA", "caps5", 3, 2, {"pitch": 6}), (1, "GI\nVE", "caps4", 4, 3, {"pitch": 5}),
+                                        (4, "MA\nNA", "caps4", 3, 4, {"pitch": 5}), (5, "GI\nVE", "caps4", 4, 4, {"pitch": 5}))))
+       for at in sets for i, text, font, x, y, how in texts},
 }
 
 
@@ -311,7 +336,7 @@ def redraw(old, spec):
     x0, x1 = spec.get("only", (0, width))
     floor = spec.get("keep", height)
     new = [row[:] for row in old]
-    for y in range(floor):
+    for y in range(spec.get("top", 0), floor):
         for x in range(x0, x1):
             if old[y][x] in ink:
                 new[y][x] = near(old, ink, x, y, paper == "diagonal") if isinstance(paper, str) else paper

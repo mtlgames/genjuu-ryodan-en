@@ -8,8 +8,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   blocks the in-session canary, and Enter = Start works in the Mesen window (keys in `tools/emu-config/`).
 - **Done:** phase 1 (recon): no earlier patch found; encoding, control codes, pointer and name tables, free-space candidates in
   `docs/re/text.md`; tile-drawn Japanese (15 blocks) in `docs/re/graphics.md`; `tests/test_recon.py` proves the tables.
-- **Done:** phase 2 (debug tool), `tools/debug/`: `warp.lua` + `scenes.lua` reach any screen from a cold boot; `scenes.tsv` proves 107
-  scenes (all 37 battle maps, every menu, results, both boards after The End); `view.py` shows every string id in the game's own
+- **Done:** phase 2 (debug tool), `tools/debug/`: `warp.lua` + `scenes.lua` reach any screen from a cold boot; `scenes.tsv` proves 123
+  scenes (all 37 battle maps, every menu, every capture animation, results, both boards after The End); `view.py` shows every string id in the game's own
   box; `save.py` edits saves. `check.py` runs all of it (about 4 minutes). How the game's screens work: `docs/re/screens.md`.
 - **Done:** phase 3 (identity build): `tools/textrom.py` takes out every string, name field, tilemap label and the name-entry prompt
   as raw bytes keyed by CPU address, and packs them back with new pointers; `build.py` runs on it, plus `bps.py`'s checksum.
@@ -23,12 +23,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `docs/boxes.tsv` has pixels, lines and a shot for all 87 text groups; `tools/fit.py` checks `en` against it.
 - **Done:** phase 6 (translate): all 752 entries (`batches.py lint`: 0 problems), reviewed per batch and per chapter
   (`work/qa/story/`); rulings in `glossary.md`, plot in `docs/synopsis.md`. All graphics text is redrawn by `tools/gfx.py` during
-  the build (survey and scenes: `docs/re/graphics.md`); the kanji logo on the title stays (D5).
+  the build (survey and scenes: `docs/re/graphics.md`); the kanji logo on the title stays (D5). The phase review's two Important
+  findings are fixed: the speech bubbles of the capture scene (scenes `capture_*`) and the line for several recruits
+  (`recruits`); all banks were swept again. Its Minors are in `docs/polish.md`.
 - **Changing a text:** write JP/EN pairs through `tools/batches.py fix`, then `batches.py lint`, `fit.py`, build. `{goto:nn}` puts the
   pen on cell nn. `label_name_entry_bottom` stays empty.
 - **Next:** phase 7: tick `docs/polish.md`, write the one-command check (lint, control codes, `romdiff.py` ranges), then phase 8.
-- **For phase 8:** look at the unit panel on the battle map: the name frame covers the start of "Mana:" and "Magic:" (the longest
-  Japanese names did too). The `demo_battle` scene is a capture. Still to play: a battle between two pads.
+- **For phase 8:** the `demo_battle` scene is a capture. Still to play: a battle between two pads.
 - **Speed:** a text takes longer to draw than in Japanese; with the oversized markers the demo battle runs about 4% longer.
 - **Not covered by the debug tool:** the scenario stubs of maps 33-35 (the game never draws them), battles between two pads.
 - **Still guesses:** the free WRAM of the engine (seeded and toured, not proven for battles between two pads), the code that reads the ending string at $82:D979, the meaning of the map
