@@ -4,6 +4,8 @@ Nothing is compressed. All Japanese text sits in banks $82, $84 and $85 as one-b
 File offset = `(bank & 7F) * 8000 + (addr & 7FFF)`. `tools/textscan.py` decodes all of it; `tests/test_recon.py` proves
 that the strings of every pointer table fill their range with no gap and no unknown code, which also proves the argument
 counts below (**verified**). `tools/textrom.py` holds the layout of all of it and packs it back (`tests/test_identity.py`).
+`tools/script.py` turns it into `script/*.json` and back (`tests/test_script.py`: byte-exact, no gap, no unit, attack,
+command, kingdom, movement or terrain name of 4 letters or more stored anywhere else).
 
 ## Two engines, two fonts
 
@@ -75,7 +77,8 @@ patching the readers.
 | 0 | $84:8BF7 | 5 x 13 | commands |
 | 1 | $84:8C38 | 8 x 118 | attacks |
 | 2 | $84:8587 | 4 x 6 | status |
-| 3 | $84:83BE | 4 x 44 | movement types: two fields join into one label (りゅうほ + こう) |
+| 3 | $84:83BE | 4 x 12 | attack ranges "(1)", "(2-3)" in tiles the screen loads over F0-F8 ($81:DA3D); index from $83:C263; no Japanese |
+| - | $84:83EE | 8 x 16 | movement types ($81:DA50) |
 | 5 | $84:859F | 8 x 82 | units, then the priests |
 | 6 | $84:84AA | 8 x 6 | kingdoms |
 | - | $84:846E | 5 x 12 | special skills, stats screen ($81:D980) |
@@ -83,7 +86,7 @@ patching the readers.
 | - | $84:8A8F | 4 x 90 | terrain ($80:AD9B, $81:BA48) |
 
 - The three copies of the unit names (short, stats screen, descriptions) must agree.
-- The name-entry prompt "なまえをいれてください。" is a ready-made tilemap at $CF:A7B4; the kana grid under it is a mode 7 map
+- The name-entry prompt "なまえをいれてください。" is a ready-made tilemap at $CF:A7B4 (upper halves) and $CF:A7F4 (lower halves); the kana grid under it is a mode 7 map
   at $82:DE36 (rows of $20 bytes).
 - Player name: WRAM $0ACB, 6 letters on the entry screen.
 

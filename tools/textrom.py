@@ -14,8 +14,8 @@ TABLES = [
 ]
 # address, width in bytes, count
 FIELDS = [
-    (0x848BF7, 5, 13), (0x848C38, 8, 118), (0x848587, 4, 6), (0x8483BE, 4, 44), (0x84859F, 8, 82), (0x8484AA, 8, 6),
-    (0x84846E, 5, 12), (0x84882F, 8, 76), (0x848A8F, 4, 90),
+    (0x848BF7, 5, 13), (0x848C38, 8, 118), (0x848587, 4, 6), (0x8483BE, 4, 12), (0x8483EE, 8, 16), (0x84859F, 8, 82),
+    (0x8484AA, 8, 6), (0x84846E, 5, 12), (0x84882F, 8, 76), (0x848A8F, 4, 90),
     (0x81EF88, 14, 1), (0x81EF96, 14, 1), (0x82D74D, 14, 1),  # labels stored as tilemap words
     (0xCFA7B4, 22, 1), (0xCFA7F4, 24, 1),  # name-entry prompt, top and bottom row
 ]
@@ -34,7 +34,8 @@ def unpack(rom):
             texts[start] = rom[off(start):decode(rom, off(start), font)[1] - 1]
     for first, width, count in FIELDS:
         for at in range(first, first + width * count, width):
-            texts[at] = rom[off(at):off(at) + width].rstrip(b"\0")
+            raw = rom[off(at):off(at) + width]
+            texts[at] = raw if count == 1 else raw.rstrip(b"\0")  # a lone label is tilemap words: 00 is half a word
     return texts
 
 

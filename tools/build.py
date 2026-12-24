@@ -2,12 +2,13 @@
 
     python -X utf8 tools/build.py
 
-All text is taken out and packed again, then the header checksum is rewritten. Nothing is edited yet: the output is the
-original ROM."""
+The text of script/*.json is packed into the ROM (English where there is some, else Japanese), then the header checksum
+is rewritten. Without any English the output is the original ROM."""
 from pathlib import Path
 
 import bps
 import check_rom
+import script
 import textrom
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ OUT = ROOT / "build" / "genjuu-ryodan_en.sfc"
 
 def build():
     rom = ROM.read_bytes()
-    return bps.snes_checksum(textrom.pack(rom, textrom.unpack(rom)))[0]
+    return bps.snes_checksum(textrom.pack(rom, script.load(rom)))[0]
 
 
 if __name__ == "__main__":

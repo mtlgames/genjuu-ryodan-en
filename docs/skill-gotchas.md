@@ -12,3 +12,5 @@ One line each: the reference file it belongs in, then the fact.
 - graphics.md §Survey: a transfer table doesn't list copies made by a direct call to the copy routine; list those callers too.
 - pipeline.md §Recon: short labels can be ready-made tilemap words in the code banks; scan for font tile numbers with one
   attribute as well as for character codes.
+- pipeline.md §Extract: `tbl.py` escapes a kanji the font has twice (one-byte and two-byte) as `[XX][YY]`, which hides Japanese
+  from the lint: list the code the game's text uses first, and test that no `[XX]` is left in the script.
