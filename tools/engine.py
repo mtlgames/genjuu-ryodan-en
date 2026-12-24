@@ -64,7 +64,7 @@ FRAME_COUNT = 0x3C  # 35-37 are empty
 START = {0x0C: 1}  # windows whose text starts in another cell than the Japanese
 
 # --- where things go
-FONT, STORY_FONT, TABLES_AT, CODE_AT, CODE_END = 0xA08000, 0xA09000, 0xA0A000, 0xA0AE00, 0xA0C800  # the last $100 stay free for viewer.lua
+FONT, STORY_FONT, TABLES_AT, CODE_AT, CODE_END = 0xA08000, 0xA09000, 0xA0A000, 0xA0AE00, 0xA0C900 # the last $100 stay free for viewer.lua
 SPACE = [(CODE_END, 0xA10000), (0xAE8000, 0xAECD00), (0xC4F040, 0xC50000),  # C4F040: the result block that gfx.py moved to B5E000-B5FFFF
          (0x82A0F3, 0x82C67C), (0x85A800, 0x85C099), (0x85C76B, 0x85CBFC),
          (0x99E800, 0x9A0000)]  # zeros, not proven free: only the long texts of the marker build get this far

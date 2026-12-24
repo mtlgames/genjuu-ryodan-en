@@ -6,7 +6,7 @@
 
 Names: the scenes of tools/debug/scenes.tsv and tour.tsv (battle_maps and map_cards hold one scene per map), and the blocks of the string
 viewer (window_000 ..). Each run also checks what no picture shows: a letter of the original menu font still on the screen,
-an engine that ran out of cells or cut a name. Exit 1 on any of them, or when a scene is not reached."""
+an engine that ran out of cells, cut a name or sent letters over a screen's graphics. Exit 1 on any of them, or when a scene is not reached."""
 import argparse
 import os
 import re
@@ -111,8 +111,8 @@ def japanese(shot, letters):
     return found
 
 
-def emulate(rom, out, scene, address, value, frames, jp):
-    args = ["--script", WARP, "--var", f"SCENE='{scene}'", "--var", f"SCENE_FLAG=0x{address}", "--var", f"SCENE_VAL=0x{value}",
+def emulate(rom, out, scene, address, value, frames, jp, extra=()):
+    args = [*extra,"--script", WARP, "--var", f"SCENE='{scene}'", "--var", f"SCENE_FLAG=0x{address}", "--var", f"SCENE_VAL=0x{value}",
             "--frames", str(frames)]
     if scene.startswith("sav_"):
         args += ["--sav", f"work/saves/{'base' if scene == 'sav_battle' else 'stress_full'}.srm"]
@@ -154,10 +154,10 @@ def tour_scene(group, rows, jp, rom, tiles, notes):
         if failed:
             notes.append(f"{row[0]}: not reached, see {out / 'emu.log'}")
         elif not jp:
-            clip, overflow = map(int, re.search(r"ENGINE clip (\d+) overflow (\d+)", log).groups())
+            clip, overflow, over = map(int, re.search(r"ENGINE clip (\d+) overflow (\d+) letters over graphics (\d+)", log).groups())
             left = [f"{p.name} {at}" for p in shots(out, row[0]) for at in japanese(p, tiles)]
-            if clip or overflow or left:
-                notes.append(f"{row[0]}: cut {clip}, out of cells {overflow}, Japanese letters {len(left)} {left[:4]}")
+            if clip or overflow or over or left:
+                notes.append(f"{row[0]}: cut {clip}, out of cells {overflow}, letters over graphics {over}, Japanese letters {len(left)} {left[:4]}")
         pictures += shots(out, row[0])
     if not jp:
         shutil.copy(ROOT / "build" / "strings.tsv", runs)

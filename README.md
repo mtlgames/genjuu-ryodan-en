@@ -13,13 +13,14 @@ helps most.
 
 | Part | Status |
 |---|---|
-| <Dialogue / story> | <Translated> |
-| <Menus, items, skills, system messages> | <Translated> |
-| <Title screen, logos, graphics with text> | <Translated / Left in Japanese> |
-| <Name entry> | <Translated / Japanese kana only> |
-| <Songs, voiced lines, credits roll> | <Left in Japanese> |
+| Story: openings, map introductions, ending | Translated |
+| Menus, units, attacks, terrain, descriptions, tutorial, messages | Translated |
+| Text drawn as graphics: boards, buttons, banners, speech bubbles | Translated |
+| Title logo | Japanese logo kept, with the English name over it |
+| Name entry | Latin letters |
+| Staff roll | English (the game has no voiced lines) |
 
-Known issues: <none known / see [Issues](../../issues)>.
+Known issues: none known; see [Issues](../../issues).
 
 ## What's here
 

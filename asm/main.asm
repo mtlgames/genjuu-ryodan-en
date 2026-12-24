@@ -7,7 +7,8 @@ incsrc "../build/gen/layout.asm"
 !SHADOW = $7F0000               ; page 1 of the menu font, uploaded whole by the game's own font transfers
 !WINMAP = $7F0000               ; + $F800: the text layer's VRAM words as the window lists left them ($400 words)
 !OWNER = $7EFD00                ; per cell: address of the tilemap word that shows it, 0 = never used
-!SCENE = $7EFF00                ; 4 names of the battle scene, $20 each: !NAME, then the tilemap words that show it
+!COVER = !OWNER                 ; rows of the font under the screen's own graphics, as bits; cell 0 is never in the pool
+!SCENE = $7EFF00               ; 4 names of the battle scene, $20 each: !NAME, then the tilemap words that show it
 !V = $1850                    ; 46 free bytes in low RAM, also used as a direct page
 !PX = !V+$00                    ; pen: pixel inside the current cell
 !GW = !V+$02
@@ -113,24 +114,66 @@ clear_winmap:
 font_load:
     LDA $8180F0,x               ; displaced
     PHA
-    LDA $006B
-    CMP #$7F
-    BNE +
-    LDA $01,s
     PHP
     PHX
-    REP #$30
-    AND #$00FF
     PHB
     PHK
     PLB
+    REP #$30
+    LDA.w $006A                 ; $69-$6B source, $6C size
+    AND #$FF00
+    CMP #$7F00
+    BNE .graphics
+    LDA $05,s
+    AND #$00FF
     STA.w !BASE
     STZ.w !DIRTY                ; the whole shadow goes now
+    LDY #$0000
+    CMP #$0070                  ; screen 05 with the font at $7000 (world map, results, name entry): its graphics for codes
+    BNE +                       ; 60-7F and E0-FF are loaded after the first texts are drawn, so keep off from the start
+    LDA.w $0043
+    AND #$00FF
+    CMP #$0005
+    BNE +
+    LDY #$C0C0
++   TYA
+    STA.l !COVER
     JSR clear_winmap
+    BRA .done
+; Graphics over rows of the font (the world map puts MAP and its digits on codes 60-7F): no letters there until the next font.
+.graphics
+    LDA.w !BASE
+    CMP #$00FF
+    BEQ .done
+    LDA.w $006C
+    CLC
+    ADC #$01FF
+    XBA
+    AND #$00FF
+    LSR
+    TAY                         ; rows of 16 cells, $200 bytes each
+    LDA $05,s
+    AND #$00FF
+    SEC
+    SBC.w !BASE
+    ASL
+    TAX                         ; first row * 2, below 0 = far above $20
+-   CPX #$0020
+    BCS +
+    LDA.l !COVER
+    ORA.w bits,x
+    STA.l !COVER
+    LDA.w bits,x
+    TRB.w !DIRTY
++   INX
+    INX
+    DEY
+    BNE -
+.done
     PLB
     PLX
     PLP
-+   PLA
+    PLA
     RTL
 
 ; --- after each screen handler: the window list goes to VRAM next, mirror its text layer ---
@@ -439,7 +482,9 @@ dirty:
     XBA
     AND #$001E
     TAX
-    LDA.w bits,x
+    LDA.l !COVER
+    EOR #$FFFF
+    AND.w bits,x
     TSB.w !DIRTY
     RTS
 
@@ -530,6 +575,13 @@ alloc:
     AND #$00FF
     BEQ .skip
     TXA
+    LSR #3
+    AND #$001E
+    TAX
+    LDA.l !COVER
+    AND.w bits,x
+    BNE .skip
+    LDA.w !RING
     ASL
     TAX
     LDA.l !OWNER,x
