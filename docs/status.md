@@ -3,7 +3,8 @@
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
 - **Phase:** 1. Research and recon, not started. Last build: the unedited original (2026-12-25).
-- **Done:** phase 0 (setup): wiring, Mesen (MesenCE qa-3) and asar 1.91, smoke route to the save-slot menu.
+- **Done:** phase 0 (setup): wiring, Mesen (MesenCE qa-3) and asar 1.91, smoke route to the save-slot menu. Doctor passes, the guard
+  blocks the in-session canary, and Enter = Start works in the Mesen window (keys in `tools/emu-config/`).
 - **Next:** phase 1: look for earlier patches, then encoding, pointers, compression, graphics-text survey into `docs/re/`.
 - **Open bugs:** none.
 - **Waiting on the user:** nothing.
