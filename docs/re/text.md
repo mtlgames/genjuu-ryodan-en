@@ -87,6 +87,20 @@ patching the readers.
   at $82:DE36 (rows of $20 bytes).
 - Player name: WRAM $0ACB, 6 letters on the entry screen.
 
+### Tilemap labels
+
+Three labels are stored as menu-font tilemap words (top tile + attribute; the code adds $10 for the bottom row), so no string
+scan sees them. Each is 7 words, copied by its own loop (`CPX #$000E`), found on screen by warping:
+
+| Address | Label | Screen (scene) |
+|---|---|---|
+| $81:EF88 | 最短クリア日数 | world map header (world_map_won) |
+| $81:EF96 | たびだちから | world map, day count ($81:EF34 loop; seen in a loaded save) |
+| $82:D74D | たびだちから | the board after The End (the_end_board1) |
+
+A sweep of banks $80-$87 and $CF for runs of 4 or more kana in this form gives no other readable label. It can't see labels
+made of kanji only, or in the data banks: `jp_left.py` and the phase-8 screenshots have to catch those.
+
 ## Free space (candidates, not proven)
 
 The ROM is already 4 MB. Runs of 00 or FF at bank ends of $200 bytes or more add up to about 55 KB: the largest are

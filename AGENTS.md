@@ -8,7 +8,10 @@ Subagents: dispatch the agent types (translator, reviewer, visual-qa, playtester
 - Build:    `python -X utf8 tools/build.py` -> build/genjuu-ryodan_en.sfc (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py` (tests; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/genjuu-ryodan_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
-- Warp:     not written yet (phase 2: `tools/debug/warp.lua`, `tools/debug/scenes.tsv`); never ask the user to play to a scene
+- Warp:     `python -X utf8 tools/skill.py emu.py build/genjuu-ryodan_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='win'" --frames 1300 --sheet` (scenes: `tools/debug/scenes.lua`, proof and frames: `scenes.tsv`); never ask the user to play to a scene
+- Strings:  `python -X utf8 tools/debug/view.py window 13 --to 19` shows string ids in the game's own boxes; `--all` for every id
+- Saves:    `python -X utf8 tools/debug/save.py --help` (edit a battery save)
+- States:   `python -X utf8 tools/debug/check.py` rebuilds `work/states/`, boots the edited saves, shows every string (after engine, font or graphics changes)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
