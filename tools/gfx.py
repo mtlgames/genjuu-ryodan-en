@@ -8,6 +8,7 @@ cleared, the English is drawn, and the result is cut into tiles again. Those go 
 the map cells point to them. Labels without a map (`tiles`) are drawn by code from fixed tile numbers: they change in place."""
 import sys
 from collections import Counter
+from pathlib import Path
 
 FONTS = {}
 
@@ -26,8 +27,11 @@ SMALL = {k: v.split("/") for k, v in {
     "t": ".#./.#./###/.#./.#./..#", "u": "/.../#..#/#..#/#..#/.###", "y": "/.../#..#/#..#/#..#/.###/...#/###.",
     ":": "././#/././#", " ": "..",
 }.items()}
-# "Mana" in the 16 pixels of the original マナ
-TINY = {"M": "#..#/####/####/#..#/#..#/#..#".split("/"), "a": "//.##/#.#/#.#/.##".split("/"), "n": "//##./#.#/#.#/#.#".split("/")}
+# "Mana" in the 16 pixels of the original マナ, two letters in the 8 of a status mark
+TINY = {k: v.split("/") for k, v in {
+    "M": "#..#/####/####/#..#/#..#/#..#", "a": "//.##/#.#/#.#/.##", "n": "//##./#.#/#.#/#.#", "S": ".##/#../#../.#./..#/##.",
+    "L": "#../#../#../#../#../###", "C": ".##/#../#../#../#../.##", "H": "#.#/#.#/###/#.#/#.#/#.#", "T": "###/.#./.#./.#./.#./.#.",
+}.items()}
 
 
 def glyph(font, char):
@@ -44,10 +48,26 @@ def glyph(font, char):
     return advance, [(x, y) for y, row in enumerate(rows) for x in range(8) if row << x & 0x80]
 
 
+def words():
+    """{(size, words): rows} of fonts/display.txt."""
+    if "display" not in FONTS:
+        found = FONTS["display"] = {}
+        for line in (Path(__file__).resolve().parents[1] / "fonts/display.txt").read_text("utf-8").splitlines():
+            if line[0].isdigit():
+                size, text = line.split(" ", 1)
+                rows = found[int(size), text] = []
+            else:
+                rows.append(line)
+    return FONTS["display"]
+
+
 def lettering(text, font, bold=0, track=0, thin=()):
     """(width, {(x, y)}) of one line; `bold` repeats every stroke that many pixels to the right, the letters at the places
-    `thin` lose their middle column."""
+    `thin` lose their middle column. A number as font = that size of the display words."""
     pen, ink = 0, set()
+    if isinstance(font, int):
+        rows = words()[font, text]
+        return len(rows[0]), {(x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "#"}
     for i, char in enumerate(text):
         advance, dots = glyph(font, char)
         if i in thin:
@@ -94,7 +114,8 @@ class Block:
 
 
 BLOCKS = {
-    "army": Block(0xB98000, 0x1E0, 4),
+    "army": Block(0xB98000, 0x1E0, 4, spare=(0x29, 0x5A, 0x6A, 0xA7, *range(0xB4, 0xB8), *range(0x155, 0x15C), 0x161, 0x165,
+                                             *range(0x168, 0x16C), 0x171, *range(0x177, 0x17C))),
     "settings": Block(0xB38000, 0x240, 4, spare=(0x81, 0x8E, 0x8F, 0x91, 0x9E, 0x9F, 0xAE, 0xAF, 0xB5, 0xC5, 0xE1,
                                                      *range(0xF3, 0xF6), *range(0x103, 0x106), *range(0x114, 0x11B),
                                                      0x12C, 0x12E, 0x12F, 0x177, 0x17F, 0x181, 0x18B, *range(0x1A7, 0x1AA),
@@ -107,6 +128,11 @@ BLOCKS = {
     "units": Block(0xA9DEE0, 0x100, 4, spare=(*range(0x62, 0x68), 0x72, 0x73, *range(0x81, 0x84), 0x9B, 0x9F, 0xAB, 0xAF, 0xBE, 0xBF)),
     "info": Block(0xCF91E0, 0x50, 2, 0x280),
     "clear": Block(0xB7FBE0, 0x40, 2, 0xC0),
+    "banners": Block(0xC98000, 0x80, 4),
+    "title": Block(0xCF8C20, 0x80, 4),
+    "boards": Block(0xBDBFA0, 0x100, 4, 0x100),
+    "price": Block(0xC2D200, 0x12, 2),  # beside the digits of the unit-name font
+    "price_list": Block(0xB5C6E0, 0x12, 2),  # menu font
 }
 
 
@@ -123,7 +149,8 @@ def label(block, base, row, column, width, text, height=2, **how):
 # "diagonal" = a gradient that runs along x + y, "row" = a painted background), x (default: centred; negative: from the right edge), y, keep (rows from
 # here down stay as they are), only (x range that is cleared), line (y, colour, from, to: an underline to draw),
 # copies (other maps with the same cells: only cells equal to the original's change), page (the game lights the button up by
-# writing the high bytes of its cells: bit 8 of the tile numbers has to stay)
+# writing the high bytes of its cells: bit 8 of the tile numbers has to stay), limit (from this tile on the map shows another
+# block), look (attributes for cells that were blank)
 MENU = {"ink": (6,), "paper": 2, "x": 0}
 SLOT = {"ink": (3, 4), "bold": 1, "page": 0}
 CAPTION = {"copies": (0xCCE000, 0xCF8620), "keep": 14}
@@ -132,6 +159,17 @@ BUTTON = {"ink": (3, 4), "font": "story", "bold": 2, "track": -1, "paper": "diag
 COMMAND = {"ink": (7,)}
 HUD = {"ink": (15,), "font": "small", "y": 0, "paper": "row"}
 INFO = {"ink": (3,), "font": "small", "x": 3}
+RING = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)]
+WOOD = {"paper": 2, "face": (0xC, 0xC, 0xD, 0xE, 0xF), "rim": (0xA, ((1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (2, 2)))}
+BOARD = {"block": "boards", **WOOD}
+RESULT = {"block": "banners", "paper": 0}
+BROWN = {"face": (0xB, 0xA, 9), "rim": (6, RING)}
+
+
+def tiles(first, width, height):
+    return [[first + 16 * y + x for x in range(width)] for y in range(height)]
+
+
 LABELS = {
     # army screen and save slots
     "army_title": label("army", 0xCDA000, 2, 8, 11, "Summon List", bold=1, ink=(1,), paper="diagonal"),
@@ -174,6 +212,14 @@ LABELS = {
     "end": label("commands", 0xCFA2A0, 4, 14, 6, "End", **COMMAND),
     "mana": label("battle", 0xCFA4E0, 4, 23, 3, "Mana:", 1, x=1, **HUD),
     "magic": label("battle", 0xCFA4E0, 5, 23, 3, "Magic:", 1, x=1, **HUD),
+    # 1日 = "Day 1"; the second map is the one with the unit panel
+    "day": label("commands", 0xCFA2A0, 2, 26, 2, "Day", 1, ink=(15,), font="small", x=0, y=0, look=0x2800, copies=(0xCF9EA0,)),
+    "day_after": label("commands", 0xCFA2A0, 2, 30, 1, "", 1, ink=(15,), copies=(0xCF9EA0,)),
+    **{block: {"block": block, "tiles": tiles(0, 2, 2), "text": "Mana", "font": "tiny", "ink": ink, "x": 0, "y": 9}
+       for block, ink in (("price", (1,)), ("price_list", (3,)))},
+    # marks on a unit: asleep, charmed, turned to stone
+    **{f"mark_{block}_{text}": {"block": block, "tiles": [[first + i]], "text": text, "font": "tiny", "ink": (15,), "x": 0}
+       for block, first in (("battle", 0x162), ("units", 0x0A)) for i, text in enumerate(("SL", "CH", "ST"))},
     # map info
     "info_left": label("info", 0xCCC000, 4, 14, 4, "Left", ink=(3,)),
     **{f"info_{name}{side}": label("info", 0xCCC000, row, column, width, text, height, y=y, **INFO)
@@ -192,6 +238,21 @@ LABELS = {
     "spent": label("result", 0xCD8800, 12, 12, 8, "Mana Spent", ink=(5,), y=-3),
     "days": {"block": "clear", "tiles": [[0xEB, 0xEC, 0xED, 0xEE, 0xEF], [0xFB, 0xFC, 0xFD, 0xFE, 0xFF]], "text": "Days", "x": 0,
              "ink": (1,)},
+    "win": {"tiles": tiles(0, 9, 3), "text": "WIN!!", "font": 26, "face": (2, 3, 4, 5), "rim": (1, RING), **RESULT},
+    "draw": {"tiles": [[*range(r + 9, r + 16), *side] for r, side in ((0, (0x30, 0x31)), (16, (0x40, 0x41)), (32, (0x32, 0x33)))],
+             "text": "Draw", "font": 26, **BROWN, **RESULT},
+    "draw_rest": {"tiles": [[0x42, 0x43]], "text": "", **BROWN, **RESULT},
+    "lose": {"tiles": tiles(0x34, 4, 2), "text": "Lose", "font": "menu", "bold": 1, **BROWN, **RESULT},
+    # title: the kana between the kanji of the logo; mode select
+    "title": {"block": "title", "tiles": tiles(0, 14, 2), "text": "Genjuu Ryodan", "font": 16, "paper": 0, "face": (1, 1, 2),
+              "rim": (3, ((1, 0),))},
+    "board_story_1": {"tiles": tiles(0x1A0, 12, 5), "text": "Genjuu", "font": 28, "y": 10, **BOARD},
+    "board_story_2": {"tiles": [[*range(0x10C + r, 0x110 + r), *range(0x15C + r, 0x160 + r), *range(0x1AC + r, 0x1B0 + r)]
+                                for r in range(0, 0x50, 0x10)], "text": "Ryodan", "font": 28, "y": 1, "x": 1, **BOARD},
+    "board_story_rest": {"tiles": [[*range(0x1F0, 0x1FD)]], "text": "", **BOARD},
+    "board_free": {"tiles": tiles(0x160, 12, 4), "text": "Free Play", "font": 22, **BOARD},
+    "board_side": {"tiles": tiles(0x110, 12, 5), "text": "Side Story", "font": 20, **BOARD},
+    "board_rules": label("army", 0xCCF000, 10, 17, 12, "Tutorial", 5, font=22, page=0, limit=0x100, **WOOD),
     # unit list
     "list_units": label("units", 0xCCB800, 2, 15, 8, "Units:", x=-1, ink=(15,)),
     "list_ready": label("units", 0xCCB800, 4, 15, 8, "Yet to Act:", x=-1, ink=(15,)),
@@ -216,7 +277,30 @@ def picture(rom, block, spec, maps=True):
     return rows
 
 
+def poster(old, spec):
+    """Display lettering on plain `paper`: `face` = its colours from top to bottom, `rim` = (colour, places it is drawn at)."""
+    height, width = len(old), len(old[0])
+    new = [[spec["paper"]] * width for _ in range(height)]
+    if not spec["text"]:
+        return new
+    w, dots = lettering(spec["text"], spec["font"], spec.get("bold", 0))
+    top, bottom = min(y for _, y in dots), max(y for _, y in dots)
+    x0, y0 = spec.get("x", (width - w) // 2), spec.get("y", (height - bottom + top - 1) // 2) - top
+    color, places = spec["rim"]
+    for x, y in dots:
+        for dx, dy in places:
+            assert 0 <= x0 + x + dx < width and 0 <= y0 + y + dy < height, f"{spec['text']!r} does not fit"
+            new[y0 + y + dy][x0 + x + dx] = color
+    face = spec["face"]
+    for x, y in dots:
+        step = 2 * (y - top) * len(face) // (bottom - top + 1)  # every second band mixes two colours
+        new[y0 + y][x0 + x] = face[min(len(face) - 1, (step + (step & (x + y) & 1)) // 2)]
+    return new
+
+
 def redraw(old, spec):
+    if "face" in spec:
+        return poster(old, spec)
     height, width = len(old), len(old[0])
     ink, paper = spec["ink"], spec.get("paper", 0)
     x0, x1 = spec.get("only", (0, width))
@@ -286,7 +370,7 @@ def apply(rom, out):
         # one-coloured tiles serve the rest of the screen too, and so do the tiles that a map shows beside its labels
         inside = {c - s["base"] + base for s in mapped for line in s["cells"] for c in line for base in (s["base"], *s.get("copies", ()))}
         beside = {word(base + i) & 0x3FF for s in mapped for base in (s["base"], *s.get("copies", ()))
-                  for i in range(0, 0x600, 2) if base + i not in inside}
+                  for i in range(0, 0x600, 2) if base + i not in inside and word(base + i) & 0x3FF < s.get("limit", 0x400)}
         used = {t for t in used - beside if len(set(block.tile(rom, t))) > 1} | set(block.spare)
         pool = sorted(used - held)
         known = {block.tile(rom, block.base + i): block.base + i for i in reversed(range(block.count))
@@ -324,7 +408,7 @@ def apply(rom, out):
                         at = block.at(known[data])
                         out[at:at + len(data)] = data
                     # flips belong to the old tile; a blank cell takes the attributes of its neighbours' text
-                    look = word(cell) & 0x3C00 or max(word(c) & 0x3C00 for c in line)
+                    look = s.get("look") or word(cell) & 0x3C00 or max(word(c) & 0x3C00 for c in line)
                     new = (known[data] | look).to_bytes(2, "little")
                     base = s.get("base")
                     for at in [cell, *(cell - base + copy for copy in s.get("copies", ()))]:
