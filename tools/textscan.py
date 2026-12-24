@@ -10,8 +10,6 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from build import ROM
-
 TBL_DIR = Path(__file__).resolve().parents[1] / "tbl"
 # \s: the space notation of the skill's tbl.py
 TBL = {int(a, 16): " " if b == r"\s" else b for a, b in
@@ -83,6 +81,7 @@ def sweep(data, least):
 
 
 if __name__ == "__main__":
+    from build import ROM  # here only: build.py imports this module through textrom.py
     rom = ROM.read_bytes()
     if sys.argv[1:2] == ["dump"] and len(sys.argv) == 4:
         dump(rom, int(sys.argv[2], 16), int(sys.argv[3], 16))

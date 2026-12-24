@@ -9,17 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
 
 import build
+from textrom import TABLES
 from textscan import TBL, cpu, decode, off
 
 pytestmark = pytest.mark.skipif(not build.ROM.is_file(), reason="no dump in rom/")
 
-# table, count, record size, engine, end of the strings (docs/re/text.md)
-TABLES = [
-    (0x82A0F3, 36, 2, "story", 0x82BF80), (0x82BF80, 5, 2, "story", 0x82C67C), (0x82C8CE, 37, 2, "story", 0x82CA50),
-    (0x82CAA4, 31, 2, "story", 0x82CBEA), (0x82D979, 1, 2, "story", 0x82DB74), (0x859968, 76, 2, "menu", 0x85B2A4),
-    (0x85B2A4, 35, 2, "menu", 0x85B654), (0x85B654, 26, 2, "menu", 0x85BCEA), (0x85BCEA, 16, 2, "menu", 0x85C099),
-    (0x85C5F1, 63, 6, "menu", 0x85CBFC),
-]
 KNOWN_ODD = re.compile(r"\[C[0-4]\]")  # the tiny ユニットすう label, ♯ in the story font
 
 

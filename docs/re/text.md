@@ -3,7 +3,7 @@
 Nothing is compressed. All Japanese text sits in banks $82, $84 and $85 as one-byte codes, ended by `00`.
 File offset = `(bank & 7F) * 8000 + (addr & 7FFF)`. `tools/textscan.py` decodes all of it; `tests/test_recon.py` proves
 that the strings of every pointer table fill their range with no gap and no unknown code, which also proves the argument
-counts below (**verified**).
+counts below (**verified**). `tools/textrom.py` holds the layout of all of it and packs it back (`tests/test_identity.py`).
 
 ## Two engines, two fonts
 
