@@ -21,6 +21,12 @@ end
 S.title = { go = 0x0101, steps = { { 0x0202, 30, "start" } } }  -- Start ends the logo's slow zoom
 S.save_slots = then_play(S.title, { 0x020A, 60, "a" })
 S.name_entry = then_play(S.save_slots, { 0x0505, 40, "a" }, { 0x0506, 40, "a" }, { 0x0509, 60, "a" })
+S.name_typed = then_play(S.name_entry, { 0x0509, 60, "right" }, { 0x0509, 30, "a" }, { 0x0509, 30, "down" }, { 0x0509, 40, "a" },
+  { 0x0509, 30, "down" }, { 0x0509, 40, "down" }, { 0x0509, 40, "right" }, { 0x0509, 30, "a" }, { 0x0509, 30, "C7=07" }, { 0x0509, 30, "a" })
+-- its buttons: Back, Space, a letter, Clear, a letter, and the B button
+S.name_buttons = then_play(S.name_typed, { 0x0509, 40, "C7=02 091F=00" }, { 0x0509, 30, "a" }, { 0x0509, 40, "C7=00" }, { 0x0509, 30, "a" },
+  { 0x0509, 40, "C7=09 091F=06" }, { 0x0509, 30, "a" }, { 0x0509, 40, "C7=01 091F=00" }, { 0x0509, 30, "a" },
+  { 0x0509, 40, "C7=09 091F=07" }, { 0x0509, 30, "a" }, { 0x0509, 30, "a" }, { 0x0509, 30, "b" }, { 0x0509, 30, "down" })
 S.map_confirm = then_play(S.name_entry, { 0x0509, 60, "C7=03 091F=00" }, { 0x0509, 10, "a" }, { 0x0501, 60, "a" },
   { 0x0503, 60, "right" }, { 0x0503, 30, "a" }, { 0x0A02, 60, "a" }, { 0x0537, 60, "a" }, { 0x0640, 60, "a" })
 S.new_game_save = then_play(S.map_confirm, { 0x0641, 30, "a" }, { 0x0A02, 60, "a" }, { 0x060C, 60, "a" }, { 0x0605, 30, "x" }, { 0x0621, 20, "down" },
@@ -40,7 +46,8 @@ S.controls_save = then_play(S.controls, { 0x0531, 40, "left" }, { 0x0531, 20, "a
 S.sound_test = { go = 0x0800 }
 S.battle_test = { go = 0x0900 }  -- leftover debug menu: any two units, attacks and terrains
 S.battle_scene = then_play(S.battle_test, { 0x0901, 30, "a" })
-S.battle_scene_wide = then_play(S.battle_test, { 0x0901, 30, "1518=3D,4B 151A=65,67 151C=0A,0A" }, { 0x0901, 10, "a" })  -- the widest names
+S.battle_scene_priest = then_play(S.battle_test, { 0x0901, 30, "1518=4D,4F 151A=00,00 151C=0A,0A" }, { 0x0901, 10, "a" })
+S.battle_scene_wide =then_play(S.battle_test, { 0x0901, 30, "1518=3D,4B 151A=65,67 151C=0A,0A" }, { 0x0901, 10, "a" })  -- the widest names
 
 -- between battles
 S.world_map = { go = 0x0536, poke = STORY }
@@ -96,6 +103,8 @@ S.map_save = menu("down right")
 -- the second day, with the unit summoned on the first: its move range, then its command list
 S.map_day2 = then_play(S.map_summoned, { 0x0605, 40, "x" }, { 0x0621, 20, "down" }, { 0x0621, 20, "right" }, { 0x0621, 20, "right" },
   { 0x0621, 20, "a" }, { 0x0631, 40, "a" }, { 0x060C, 60, "a", 0x7E0ADE, 2 })
+S.map_marks = then_play(S.map_day2, { 0x0605, 40, "0E3B=01 0E61=03 0E63=02" }, { 0x0605, 40, "x" }, { 0x0621, 20, "down" }, { 0x0621, 20, "a" },
+  { 0, 90, "b" }, { 0x0605, 90, "r" })  -- charmed, stone, asleep: the map is drawn again after the unit list
 S.map_unit = then_play(S.map_day2, { 0x0605, 40, "r" }, { 0x0605, 40, "a" })
 S.map_unit_commands = then_play(S.map_unit, { 0x0608, 60, "a" })
 S.win = then_play(S.map_ready, { 0x0605, 30, "0997=02 44=5A" })

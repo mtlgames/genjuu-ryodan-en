@@ -133,6 +133,8 @@ BLOCKS = {
     "boards": Block(0xBDBFA0, 0x100, 4, 0x100),
     "price": Block(0xC2D200, 0x12, 2),  # beside the digits of the unit-name font
     "price_list": Block(0xB5C6E0, 0x12, 2),  # menu font
+    "days_out": Block(0xB5DCC0, 0x11, 2),  # menu font, 日
+    "name": Block(0xCFAAA0, 0x40, 2, 0xC0, spare=(*range(0xE3, 0xE8), *range(0xF3, 0xF8))),
 }
 
 
@@ -217,6 +219,7 @@ LABELS = {
     "day_after": label("commands", 0xCFA2A0, 2, 30, 1, "", 1, ink=(15,), copies=(0xCF9EA0,)),
     **{block: {"block": block, "tiles": tiles(0, 2, 2), "text": "Mana", "font": "tiny", "ink": ink, "x": 0, "y": 9}
        for block, ink in (("price", (1,)), ("price_list", (3,)))},
+    "days_out": {"block": "days_out", "tiles": [[0], [0x10]], "text": "", "ink": (1, 2, 3)},  # after "Days Out 99"
     # marks on a unit: asleep, charmed, turned to stone
     **{f"mark_{block}_{text}": {"block": block, "tiles": [[first + i]], "text": text, "font": "tiny", "ink": (15,), "x": 0}
        for block, first in (("battle", 0x162), ("units", 0x0A)) for i, text in enumerate(("SL", "CH", "ST"))},
@@ -252,6 +255,8 @@ LABELS = {
     "board_story_rest": {"tiles": [[*range(0x1F0, 0x1FD)]], "text": "", **BOARD},
     "board_free": {"tiles": tiles(0x160, 12, 4), "text": "Free Play", "font": 22, **BOARD},
     "board_side": {"tiles": tiles(0x110, 12, 5), "text": "Side Story", "font": 20, **BOARD},
+    "name_a": label("name", 0xCFA6A0, 5, 24, 3, "OK", ink=(3,), x=-1),
+    "name_b": label("name", 0xCFA6A0, 7, 24, 3, "Back", ink=(3,), x=-1),
     "board_rules": label("army", 0xCCF000, 10, 17, 12, "Tutorial", 5, font=22, page=0, limit=0x100, **WOOD),
     # unit list
     "list_units": label("units", 0xCCB800, 2, 15, 8, "Units:", x=-1, ink=(15,)),
@@ -359,6 +364,7 @@ def apply(rom, out):
         if block.source:
             start, end, record = block.at(block.base), block.at(block.base + block.count), off(block.source[2])
             out[start:end], out[record:record + 3] = rom[start:end], block.address.to_bytes(3, "little")
+    name_entry(out)
     word = lambda at: int.from_bytes(rom[off(at):off(at) + 2], "little")
     for name, block in BLOCKS.items():
         mapped = sorted((s for s in LABELS.values() if s["block"] == name and "cells" in s), key=lambda s: "page" not in s)
@@ -416,6 +422,42 @@ def apply(rom, out):
                             out[off(at):off(at) + 2] = new
         for t in pool:  # nothing of the Japanese stays behind
             out[block.at(t):block.at(t) + 8 * block.bpp] = bytes(8 * block.bpp)
+
+
+# --- name entry: a mode 7 map of 8x16 cells under a cursor of 10 columns
+GRID = ["ABCDEabcde", "FGHIJfghij", "KLMNOklmno", "PQRSTpqrst", "UVWXYuvwxy", "Z-.'&z!?,:", "0123456789"]
+GRID_COLUMNS = (5, 7, 9, 11, 13, 18, 20, 22, 24, 26)
+GRID_BUTTONS = ((5, 4, "Space", 0x20), (10, 4, "Clear", 0xFD), (18, 3, "Back", 0xFE), (24, 3, "End", 0xFF))  # column, cells, code
+GRID_TILES, GRID_MAP, GRID_CODES = 0xB5F400, 0x82DE36, 0x82E316  # names.asm sends the game to the tiles, and names FD
+
+
+def name_entry(out):
+    from engine import CODES
+    page, free = bytearray(0xC00), iter([t for row in range(0, 0xC0, 0x20) for t in range(row, row + 16)][1:])
+
+    def draw(text, column, row, width):
+        w, dots = lettering(text, "menu")
+        image = [[0] * 8 * width for _ in range(16)]
+        for x, y in dots:  # taller and two rows thick: the perspective leaves out up to every second row
+            for row_y in (max(0, y - 3) * 4 // 3, max(0, y - 3) * 4 // 3 + 1):
+                if row_y < 16:
+                    image[row_y][x + (8 * width - w) // 2] = 3
+        for i, pair in enumerate(zip(*cut(image, 2))):
+            tile = next(free)
+            for low, data in enumerate(pair):
+                page[(tile + 16 * low) * 16:(tile + 16 * low) * 16 + 16] = data
+                out[off(GRID_MAP) + 32 * (row + low) + column + i] = tile + 16 * low
+
+    out[off(GRID_MAP) + 32 * 10:off(GRID_MAP) + 32 * 39] = bytes(32 * 29)
+    codes = [code for *_, code in GRID_BUTTONS] + [0] * 6
+    for column, width, text, _ in GRID_BUTTONS:
+        draw(text, column, 10, width)
+    for i, line in enumerate(GRID):
+        for column, char in zip(GRID_COLUMNS, line):
+            draw(char, column, 13 + 3 * i, 1)
+            codes.append(CODES[char])
+    out[off(GRID_CODES):off(GRID_CODES) + 100] = bytes(codes).ljust(100, b"\0")
+    out[off(GRID_TILES):off(GRID_TILES) + len(page)] = page
 
 
 def main(command, *args):

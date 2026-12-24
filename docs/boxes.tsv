@@ -22,7 +22,7 @@ terrain	px	47x1	work/qa/shots/terrain.png	panel of the battle map, inside its fr
 tutorial	px	192x4	work/qa/shots/tutorial.png	4 lines on screen, {page} waits for a button
 unit_descriptions	px	192x5	work/qa/shots/unit_descriptions.png	stats screen, description box
 label_units_gained	px	80x1	work/qa/shots/label_units_gained.png	map info before a battle, over the units that joined there
-units_priests	px	88x1	work/qa/shots/units_priests.png	battle scene of a capture, 11 cells
+units_priests	px	72x1	work/qa/shots/units_priests.png	battle scene of a capture, up to the heart
 units	px	77x1	work/qa/shots/units.png	map panel, cards, unit list 10 cells; battle scene 9 and the edge of the heart; battle test 9
 units_stats_screen	px	144x1	work/qa/shots/units_stats_screen.png	18 letters of 8 pixels, up to the price
 window_00	px	56x5	work/qa/shots/window_00.png	
@@ -75,7 +75,7 @@ window_2E	px	192x2	work/qa/shots/window_2E.png
 window_2F	px	112x1	work/qa/shots/window_2F.png	
 window_30	px	104x2	work/qa/shots/window_30.png	
 window_31	px	192x3	work/qa/shots/window_31.png	
-window_32	px	128x2	work/qa/shots/window_32.png	
+window_32	px	88x2	work/qa/shots/window_32.png	
 window_33	px	104x3	work/qa/shots/window_33.png	
 window_34	px	104x3	work/qa/shots/window_34.png	
 window_35	px	104x3	work/qa/shots/window_35.png	

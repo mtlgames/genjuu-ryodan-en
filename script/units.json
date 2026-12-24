@@ -613,7 +613,7 @@
    76
   ],
   "jp": "マナリス神官",
-  "en": "Manalith Priest"
+  "en": "Mana Cleric"
  },
  {
   "id": "848807",
@@ -621,7 +621,7 @@
    77
   ],
   "jp": "アースリング神官",
-  "en": "Earthling Priest"
+  "en": "Cleric"
  },
  {
   "id": "84880F",
@@ -629,7 +629,7 @@
    78
   ],
   "jp": "ベロボルグ神官",
-  "en": "Beloborg Priest"
+  "en": "Cleric"
  },
  {
   "id": "848817",
@@ -637,7 +637,7 @@
    79
   ],
   "jp": "ノアトゥーン神官",
-  "en": "Noatun Priest"
+  "en": "Cleric"
  },
  {
   "id": "84881F",
@@ -645,7 +645,7 @@
    80
   ],
   "jp": "ダゴン神官",
-  "en": "Dagon Priest"
+  "en": "Cleric"
  },
  {
   "id": "848827",
@@ -653,6 +653,6 @@
    81
   ],
   "jp": "ガルガムン神官",
-  "en": "Gargamun Priest"
+  "en": "Cleric"
  }
 ]

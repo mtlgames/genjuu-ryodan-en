@@ -416,6 +416,7 @@ side:
 ; Name entry: one letter per cell over the six dashes ($7E:5E62 + $01DA), then the prompt
 entry_name:                     ; M8
     %enter()
+    STZ.w !RING                 ; always the same cells: those from 60 on are the buttons' tiles on this screen
     LDA #$2400
     STA.w !ATTR
     LDA #$0040
@@ -433,7 +434,9 @@ entry_name:                     ; M8
     CMP #$0007                  ; the default name is a kingdom code
     BCC +
     PHY
+    PHA
     JSR break
+    PLA
     JSR put
     PLY
     INY
@@ -630,6 +633,17 @@ org $81AA55
     JSL entry_name
     REP #$20
     JMP $AA89
+; The letter grid of gfx.py (name_entry): its tiles, 7 rows instead of 9
+org $81AA10
+    LDA #$0BFF                  ; M16
+org $81AA30
+    dw $F400, $F400
+org $81AC0F
+    db $C9, $07                 ; CMP #7, M8
+org $81AC94                     ; button FD, katakana: start over
+    dw $AA34
+org $81AD40
+    db $C9, $20                 ; a name of spaces is no name
 org $81EF39
     JSL label_best_days
     JMP $EF4F

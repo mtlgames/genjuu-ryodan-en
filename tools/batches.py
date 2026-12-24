@@ -267,8 +267,14 @@ def problems(entry, en, terms):
         out.append('ordinal suffix after a variable (write "No. [var]")')
     jp_plain = TOKEN.sub("", jp)
     en_terms = " ".join(TOKEN.sub(lambda m: " " if free(m[0]) else m[0], en).replace(NEWLINE, " ").split()).lower()
+    present = [j for jps, *_ in terms for j in jps if j in jp_plain]
     for jps, ens, avoid in terms:
-        hit = any(has_term(jp_plain, j) for j in jps)
+        hit = False
+        for j in jps:  # inside a longer term that has its own row, only that row counts
+            rest = jp_plain
+            for longer in present:
+                rest = rest.replace(longer, "\n") if j in longer and j != longer else rest
+            hit = hit or has_term(rest, j)
         if hit and not any(" ".join(e.split()).lower() in en_terms for e in ens):
             out.append(f"glossary: {jps[0]} -> {ens[0]}")
         # only where the JP names the term: "Gang" the English word is no misspelt Gangr (gloria-union-en)
