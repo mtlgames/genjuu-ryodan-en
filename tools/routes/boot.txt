@@ -1,0 +1,6 @@
+# Cold boot: Axela and Cyber-Tech logos, zooming logo; Start finishes the title, Start again opens the save-slot menu
+900 -
+6 start
+300 -
+6 start
+300 -

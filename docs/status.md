@@ -2,8 +2,14 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** <1-9 from the skill's phase table>. Last build: <commit> (<date>).
-- **Done:** <...>
-- **Next:** <...>
-- **Open bugs:** <id - savestate or warp scene - note>
-- **Waiting on the user:** <question, see docs/decisions.md>
+- **Phase:** 1. Research and recon, not started. Last build: the unedited original (2026-12-25).
+- **Done:** phase 0 (setup): wiring, Mesen (MesenCE qa-3) and asar 1.91, smoke route to the save-slot menu.
+- **Next:** phase 1: look for earlier patches, then encoding, pointers, compression, graphics-text survey into `docs/re/`.
+- **Open bugs:** none.
+- **Waiting on the user:** nothing.
+
+## Known so far
+
+- LoROM, 4 MB, SlowROM, 32 KB SRAM, header title ゲンジュウリョダン. Axela, 1998 (Nintendo Power).
+- Boot: Axela and Cyber-Tech logos, zooming logo, title. Start at frame 900 finishes the title, a second Start opens the
+  save-slot menu (つづきをする, きろくをうつす, あたらしくはじめる, きろくをけす). A new game goes on to a kana name entry.

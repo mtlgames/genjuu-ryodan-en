@@ -1,2 +1,2 @@
 # SHA-1 of the supported dump, in sha1sum format (`sha1sum -c rom.sha1` works too). One line per file for discs.
-<sha1>  rom/<file>
+ea5c8080945d6923e40e4ac7bd37526e64df30a1  rom/Genjuu Ryodan (Japan) (NP).sfc
