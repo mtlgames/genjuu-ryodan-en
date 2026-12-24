@@ -1,0 +1,58 @@
+# English text engine
+
+Built in phase 5 by `tools/engine.py` (fonts, tables, text, window frames) and `asm/` (code). **Verified** = seen in the marker
+build (`build.py --marker`) through `view.py --all`, the scenes of `scenes.tsv` and the demo battle.
+
+## What the original does (verified by disassembly)
+
+- The main loop waits for `$5D` to change (one NMI), runs the screen handler, copies `$72` to `$70` and loops. A slow handler
+  only makes the game lag: the NMI keeps running and keeps sending queued transfers. `$5C` not 0 = forced blank, no NMI work.
+- NMI $80:85A7. One queued transfer in `$65` (source `$69`-`$6B`, size `$6C`, VRAM page `$6F`), one in `$06B2`, a pair in
+  `$06A6`, the window word list, the palette (`$66`, JSR $86CD), then the status bar's split (`$8618`) and all PPU registers.
+- Window = a list of VRAM words. `$80:E068` writes the frame: for each cell two entries (frame layer, then text layer at
+  VRAM address + $400): addresses at $7E:2D10, words at $7E:2F10, length in `$72`. Text goes into the second entry, hence
+  "step 4" in the window records. The two lists are $200 bytes long, so **a window has at most 128 cells, borders included**.
+- Frame tables: first column $81:973B, VRAM address $81:97B3, rows $81:982B, 60 entries each. 38-3B are window 3C in the four
+  corners of the map; 35-37 are empty.
+- All menu text is BG3, 2bpp, no sprites. Most screens load only page 1 of the menu font (512 tiles); both pages are present
+  only on the save, mode select and stats screens. The font's VRAM page differs per screen: 1000, 2000, 5000, 6000 or 7000.
+- Names outside `$85:C289` are drawn by inline loops that turn a code into a tilemap word: `(c & F0) * 2 + (c & 0F)`, + $10 for the
+  lower half. Real readers:
+
+| Table | Readers |
+|---|---|
+| units | $80:B149, $80:DE44, $80:EC59, $81:BA91, $81:CFE3, $81:E572, $82:ED39, $82:FD6F |
+| attacks | $81:BAC1, $81:DA67, $82:ED7D |
+| terrain | $80:AD9B, $81:BA48 |
+| status | $81:E6B5 |
+| movement types, skills, ranges, 16x16 unit names | $81:DA5A, $81:D97F, $81:DA44, $81:D9F9 |
+| kingdoms | $80:A0B0, $81:EF78, $81:AD4A (default player name) |
+| commands | only through `$85:C289` |
+
+## Menu engine (`main.asm`, `windows.asm`, `names.asm`; verified)
+
+- The page-1 font lives in a WRAM shadow ($7F:0000). The transfer records that load $B5:C000 read the shadow instead, so a
+  screen load brings the current glyphs with it. Codes the game draws directly (digits, `/`, `:`, range tiles) keep their
+  cells; the kana cells (`POOL` in `engine.py`) are a pool of 8x16 cells.
+- Drawing shifts the letters into free pool cells and writes the tilemap words. Each cell remembers the WRAM address of the
+  word that shows it: when that word no longer names the cell, the cell is free. Windows use a mirror of the text layer in
+  VRAM instead (`!WINMAP`), because their word list is reused.
+- Changed rows of the shadow (16 cells = $200 bytes) go to VRAM at the **end** of the NMI, each only while the scanline counter
+  leaves room for it. Sending them first pushed the game's register writes past the vblank.
+- While a text is half drawn (`!BUSY`) the NMI holds back the queued tile maps, but not the palette and not the split: without
+  them the status bar's palette stays on the map for a frame.
+- The window list is sent by an unrolled loop: the game's own loop manages about 210 of the 256 entries in a vblank, and the
+  widened windows lost their first cells.
+- The battle scene draws its names at every step of the bars. A name that still owns its cells is only shown again
+  (`scene_kept`): drawing the letters each time let the NMI send a half-built palette.
+- `F3 nn` = go to cell nn of the line (`{goto:nn}`), for columns. F2 and F4 (kanji) are gone.
+- A kingdom's name is one code (01-06) that the engine draws as the whole name, so it fits the game's 8-byte name fields.
+
+## Story engine (`story.asm`; verified)
+
+The line buffer at $7E:B000 stays; the line is measured and drawn proportionally, centred in 256 pixels.
+
+## How to check it
+
+`view.py --all --rom build/marker.sfc` (every string shown), `demo.py --rom build/marker.sfc` (frames that flash), `fit.py`
+(every text group has a measured box and every English line fits it).

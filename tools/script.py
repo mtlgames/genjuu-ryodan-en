@@ -7,6 +7,7 @@ One file per table of textrom.py. An entry is id (CPU address in the original), 
 jp, en, and notes where the text is not what it seems. \\n is a line break, {name:ARGS} a control code (docs/re/text.md),
 [XX] a byte without a letter."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -22,7 +23,7 @@ NAMES = {
     0x848BF7: "commands", 0x848C38: "attacks", 0x848587: "status", 0x8483BE: "attack_ranges", 0x8483EE: "movement_types",
     0x84859F: "units", 0x8484AA: "kingdoms", 0x84846E: "skills", 0x84882F: "units_stats_screen", 0x848A8F: "terrain",
     0x81EF88: "label_best_days", 0x81EF96: "label_days_world_map", 0x82D74D: "label_days_the_end",
-    0xCFA7B4: "label_name_entry", 0xCFA7F4: "label_name_entry_bottom",
+    0xCFA7B4: "label_name_entry", 0xCFA7F4: "label_name_entry_bottom", 0x81DAA7: "label_skill",
 }
 CONTROLS = {
     "menu": {0xF0: "hi", 0xF1: "page", 0xF5: "str", 0xF6: "name", 0xF7: "choice", 0xF8: "normal", 0xF9: "usable",
@@ -88,6 +89,37 @@ def load(rom):
                 texts[int(entry["id"], 16)] = codec.encode(entry["en"] or entry["jp"])
             except ValueError as error:
                 raise ValueError(f"script/{name}.json {entry['id']}: {error}") from None
+    return texts
+
+
+FOX = "The quick brown fox jumps over the lazy dog"
+
+
+def marker(slot, jp, limit):
+    """English for a text that has none yet: its table slot and a filler, line by line, with the codes that move or wait."""
+    lines = []
+    for i, line in enumerate(jp.split("\\n")):
+        codes = "".join(re.findall(r"\{(?:choice|page|usable|normal|hi)\}", line))
+        lines.append(codes + (f"({slot:02X}) {FOX}" if i == 0 else f"{i + 1}. {FOX[:20]}")[:limit])  # [25] would be a raw byte
+    return "\\n".join(lines) if jp else ""
+
+
+def english(rom, marked=False):
+    """{file name: [bytes per table slot]} for engine.apply; marked: markers instead of all English."""
+    from engine import CODEC, STORY  # engine.py takes its names from here
+    texts = {}
+    for name, _, _ in groups(rom):
+        entries = json.loads((SCRIPT / f"{name}.json").read_text("utf-8"))
+        font = "story" if name in STORY else "menu"
+        slots = {}
+        for entry in entries:
+            for slot in entry["slots"]:
+                en = entry["en"] if not marked else ""
+                try:
+                    slots[slot] = CODEC[font].encode(en or marker(entry["slots"][0], entry["jp"], 34 if font == "story" else 48))
+                except ValueError as error:
+                    raise ValueError(f"script/{name}.json {entry['id']}: {error}") from None
+        texts[name] = [slots[i] for i in range(len(slots))]
     return texts
 
 

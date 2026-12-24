@@ -1,7 +1,7 @@
 """save.py: edit a game-written battery save, and build the edited saves that scene_states.py boots.
 
     python -X utf8 tools/debug/save.py show SAVE.srm
-    python -X utf8 tools/debug/save.py edit BASE.srm OUT.srm [--slot 1] [--name あいうえおか] [--won 12] [--unlock 3]
+    python -X utf8 tools/debug/save.py edit BASE.srm OUT.srm [--slot 1] [--name Heroes] [--won 12] [--unlock 3]
                                        [--units 1,6,12 | --units all] [--days 99] [--total-days 999] [--no-battle]
     python -X utf8 tools/debug/save.py cases      work/saves/base.srm (written by the game, scene new_game_save) and
                                                   work/saves/stress_*.srm
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "tools"))
 import build
-from textscan import TBL
+from engine import CODES
 
 SAVES = ROOT / "work" / "saves"
 SIGNATURE = bytes.fromhex("b9deddbcdeadb32028b8dab1c3afb829")
@@ -50,10 +50,9 @@ def edit(data, slot=1, name=None, won=None, unlock=None, units=None, days=None, 
     if not get(data, slot, "used")[0]:
         raise SystemExit(f"slot {slot} is empty: start from a slot the game wrote")
     if name is not None:
-        codes = {v: k for k, v in TBL.items()}
         if len(name) > 6:
             raise SystemExit("name: 6 letters at most")
-        put(data, slot, "name", [codes[c] for c in name])
+        put(data, slot, "name", [CODES[c] for c in name])
     if won is not None:
         maps = bytearray(get(data, slot, "maps"))
         maps[:STORY_MAPS] = [0x83 if i < won else 0x05 if i == won else 0x04 for i in range(STORY_MAPS)]
@@ -84,8 +83,8 @@ def cases():
         base.write_bytes((out / (build.OUT.stem + ".srm")).read_bytes())
     all_units = list(range(1, 21))
     for name, fields in {
-        "stress_mid": dict(won=12, units=all_units[:10], name="あいう", total_days=40),
-        "stress_full": dict(won=STORY_MAPS - 1, unlock=3, units=all_units, name="あいうえおか", days=99, total_days=999),
+        "stress_mid": dict(won=12, units=all_units[:10], name="Ann", total_days=40),
+        "stress_full": dict(won=STORY_MAPS - 1, unlock=3, units=all_units, name="WWWWWW", days=99, total_days=999),
     }.items():
         out = SAVES / f"{name}.srm"
         out.write_bytes(edit(load(base), no_battle=True, **fields))

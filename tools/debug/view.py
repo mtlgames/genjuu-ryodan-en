@@ -9,6 +9,7 @@ unit ($85:9968), effect ($85:B2A4), move ($85:BCEA), map ($82:C8CE), music ($82:
 (scene ending_text), window 62 (every unit view), the scenario stubs of maps 33-35 (one line each: the game's own screen
 ends before it draws them). Shots: work/qa/viewer/<kind>_<first id>/."""
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -18,13 +19,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "tools"))
 import build
+import engine
 from textscan import off
 
 OUT = ROOT / "work" / "qa" / "viewer"
 MODE_BOX = 0x5AEA
 # kind: number of ids, ids per emulator run
-KINDS = {"window": (62, 16), "mode": (62, 62), "tutorial": (26, 7), "unit": (76, 38), "effect": (35, 35), "move": (16, 16),
-         "map": (37, 19), "music": (31, 31), "story": (38, 3), "name": (41, 41)}
+KINDS = {"window": (62, 8), "mode": (62, 62), "tutorial": (26, 4), "unit": (76, 19), "effect": (35, 18), "move": (16, 16),
+         "map": (37, 10), "music": (31, 16), "story": (38, 2), "name": (41, 21)}
 
 
 def ids(kind, first, last):
@@ -36,6 +38,15 @@ def ids(kind, first, last):
     return {i for i in range(first, last + 1) if (cell(i) == MODE_BOX) == (kind == "mode")}
 
 
+def addresses():
+    """The engine's tables in the last build, for viewer.lua (marker and English build share them: only the text differs)."""
+    layout = dict(re.findall(r"^!(\w+) = \$(\w+)$", (engine.GEN / "layout.asm").read_text("utf-8"), re.M))
+    names = {"DESC": "UNIT_PTRS", "EFFECT": "EFFECT_PTRS", "MOVE": "MOVE_PTRS", "TERRAIN": "TERRAIN_PTRS", "SKILL": "SKILL_PTRS",
+             "NAMES_AT": "NAME_TABLES"}
+    found = {k: engine.TABLES_AT & 0xFF0000 | int(layout[v], 16) for k, v in names.items()} | {"SCRATCH": engine.CODE_END - 0x100}
+    return [a for k, v in found.items() for a in ("--var", f"{k}=0x{v:X}")]
+
+
 def run(rom, kind, first, last):
     out = OUT / f"{kind}_{first:03d}"
     if out.is_dir():
@@ -43,7 +54,7 @@ def run(rom, kind, first, last):
             old.unlink()
     done = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "skill.py"), "emu.py", str(rom), "--out", str(out),
                            "--script", str(ROOT / "tools" / "debug" / "viewer.lua"), "--var", f"KIND='{kind}'",
-                           "--var", f"FROM={first}", "--var", f"TO={last}", "--frames", "40000"],
+                           "--var", f"FROM={first}", "--var", f"TO={last}", *addresses(), "--frames", "40000"],
                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     log = (out / "log.txt").read_text("utf-8", "replace") if (out / "log.txt").is_file() else ""
     shown = {int(i) for i in re.findall(rf"^SHOWN {kind} (\d+)", log, re.M)}
@@ -59,7 +70,7 @@ def main():
     ap.add_argument("--to", type=int)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--rom", default=str(build.OUT))
-    ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 4) * 3 // 4))
     a = ap.parse_args()
     if a.all:
         jobs = [(k, i, min(i + step, n) - 1) for k, (n, step) in KINDS.items() for i in range(0, n, step)]

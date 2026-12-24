@@ -1,0 +1,88 @@
+# group	wrap	pixels x lines (x0 = any)	shot (marker build)	note. Checked by tools/fit.py; wrap px = proportional font
+attack_effects	px	192x2	work/qa/shots/attack_effects.png	stats screen, above the attack's values (window_3E)
+attack_ranges	px	24x1	work/qa/shots/attack_ranges.png	stats screen; three glyphs, not text
+attacks	px	64x1	work/qa/shots/attacks.png	battle scene and stats screen 8 cells; battle test 10
+commands	px	56x1	work/qa/shots/commands.png	unit command window (window_00, _08, _1A)
+ending	px	248x0	work/qa/shots/ending.png	story font, centred, scrolls
+kingdoms	px	56x1	work/qa/shots/kingdoms.png	map info 7 cells; results 8
+label_best_days	px	56x1	work/qa/shots/label_best_days.png	world map header
+label_days_the_end	px	56x1	work/qa/shots/label_days_the_end.png	board under The End
+label_days_world_map	px	56x1	work/qa/shots/label_days_world_map.png	bottom left of the world map
+label_name_entry	px	120x1	work/qa/shots/label_name_entry.png	above the letters
+label_skill	px	32x1	work/qa/shots/label_skill.png	stats screen, before the colon
+map_names	px	148x1	work/qa/shots/map_names.png	result screen, up to the days; title card and map info are wider
+movement_descriptions	px	192x5	work/qa/shots/movement_descriptions.png	stats screen, description box
+movement_types	px	64x1	work/qa/shots/movement_types.png	stats screen
+music_names	px	248x1	work/qa/shots/music_names.png	story font, centred
+openings	px	248x0	work/qa/shots/openings.png	story font, centred, scrolls
+scenario	px	248x0	work/qa/shots/scenario.png	story font, centred, scrolls
+skills	px	96x1	work/qa/shots/skills.png	stats screen
+status	px	40x1	work/qa/shots/status.png	last column of the unit list
+terrain	px	40x1	work/qa/shots/terrain.png	panel of the battle map; battle test 12 cells
+tutorial	px	192x4	work/qa/shots/tutorial.png	4 lines on screen, {page} waits for a button
+unit_descriptions	px	192x5	work/qa/shots/unit_descriptions.png	stats screen, description box
+units	px	64x1	work/qa/shots/units.png	map panel, cards, battle scene 8 cells; lists 9, summon list 13
+units_stats_screen	px	144x1	work/qa/shots/units_stats_screen.png	18 letters of 8 pixels, up to the price
+window_00	px	56x5	work/qa/shots/window_00.png	
+window_01	px	96x2	work/qa/shots/window_01.png	
+window_02	px	96x2	work/qa/shots/window_02.png	
+window_03	px	104x3	work/qa/shots/window_03.png	
+window_04	px	88x2	work/qa/shots/window_04.png	
+window_05	px	96x1	work/qa/shots/window_05.png	
+window_06	px	72x1	work/qa/shots/window_06.png	
+window_07	px	72x1	work/qa/shots/window_07.png	
+window_08	px	56x4	work/qa/shots/window_08.png	
+window_09	px	88x1	work/qa/shots/window_09.png	
+window_0A	px	88x1	work/qa/shots/window_0A.png	
+window_0B	px	96x2	work/qa/shots/window_0B.png	
+window_0C	px	96x1	work/qa/shots/window_0C.png	
+window_0D	px	112x1	work/qa/shots/window_0D.png	
+window_0E	px	144x1	work/qa/shots/window_0E.png	
+window_0F	px	160x1	work/qa/shots/window_0F.png	
+window_10	px	96x1	work/qa/shots/window_10.png	
+window_11	px	176x1	work/qa/shots/window_11.png	
+window_12	px	192x1	work/qa/shots/window_12.png	
+window_13	px	192x1	work/qa/shots/window_13.png	
+window_14	px	104x2	work/qa/shots/window_14.png	
+window_15	px	168x1	work/qa/shots/window_15.png	
+window_16	px	96x1	work/qa/shots/window_16.png	
+window_17	px	120x1	work/qa/shots/window_17.png	
+window_18	px	112x1	work/qa/shots/window_18.png	
+window_19	px	112x1	work/qa/shots/window_19.png	
+window_1A	px	48x6	work/qa/shots/window_1A.png	
+window_1B	px	56x1	work/qa/shots/window_1B.png	
+window_1C	px	96x1	work/qa/shots/window_1C.png	
+window_1D	px	144x1	work/qa/shots/window_1D.png	
+window_1E	px	168x1	work/qa/shots/window_1E.png	
+window_1F	px	120x1	work/qa/shots/window_1F.png	
+window_20	px	104x3	work/qa/shots/window_20.png	
+window_21	px	120x1	work/qa/shots/window_21.png	
+window_22	px	128x2	work/qa/shots/window_22.png	
+window_23	px	112x3	work/qa/shots/window_23.png	
+window_24	px	112x3	work/qa/shots/window_24.png	
+window_25	px	104x3	work/qa/shots/window_25.png	
+window_26	px	104x3	work/qa/shots/window_26.png	
+window_27	px	192x3	work/qa/shots/window_27.png	
+window_28	px	192x1	work/qa/shots/window_28.png	
+window_29	px	192x2	work/qa/shots/window_29.png	
+window_2A	px	192x3	work/qa/shots/window_2A.png	
+window_2B	px	192x2	work/qa/shots/window_2B.png	
+window_2C	px	192x3	work/qa/shots/window_2C.png	
+window_2D	px	192x1	work/qa/shots/window_2D.png	
+window_2E	px	192x2	work/qa/shots/window_2E.png	
+window_2F	px	112x1	work/qa/shots/window_2F.png	
+window_30	px	104x2	work/qa/shots/window_30.png	
+window_31	px	192x3	work/qa/shots/window_31.png	
+window_32	px	128x2	work/qa/shots/window_32.png	
+window_33	px	104x3	work/qa/shots/window_33.png	
+window_34	px	104x3	work/qa/shots/window_34.png	
+window_35	px	104x3	work/qa/shots/window_35.png	
+window_36	px	72x1	work/qa/shots/window_36.png	
+window_37	px	72x1	work/qa/shots/window_37.png	
+window_38	px	104x3	work/qa/shots/window_38.png	
+window_39	px	104x3	work/qa/shots/window_39.png	
+window_3A	px	192x3	work/qa/shots/window_3A.png	
+window_3B	px	72x1	work/qa/shots/window_3B.png	
+window_3C	px	56x3	work/qa/shots/window_3C.png	
+window_3D	px	192x2	work/qa/shots/window_3D.png	
+window_3E	px	192x2	work/qa/shots/window_3E.png	stats screen, under an attack's effect

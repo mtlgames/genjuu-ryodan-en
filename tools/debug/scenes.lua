@@ -4,7 +4,7 @@
 -- 0A8A units owned, 08EA scenario id (bit 7: before a map, else a chapter opening), 0930 unit, 0997 sides beaten.
 -- scenes.tsv lists the ones check.py keeps states of, with the byte that proves each; the other scenarioNN, map_cardNN
 -- and map_infoNN run by name (the viewer shows their strings).
-local NAME = " 0ACB=01,02,03,04,05,06,00,00 700657=01,02,03,04,05,06,00,00"  -- WRAM and slot 1: screens read either
+local NAME = " 0ACB=48,74,81,7E,74,82,00,00 700657=48,74,81,7E,74,82,00,00" -- WRAM and slot 1: screens read either
 local UNITS = " 0A8A=01,06,0C,02,03,04,05,07,08,09"
 local SIDES = " 0AEB=00,01 0ADF=01 0AE2=00 0AE0=00"
 local STORY = "0A82=00 0ADD=00" .. NAME .. UNITS .. SIDES
@@ -43,12 +43,15 @@ S.battle_scene = then_play(S.battle_test, { 0x0901, 30, "a" })
 
 -- between battles
 S.world_map = { go = 0x0536, poke = STORY }
+S.world_map_days = { go = 0x0536, poke = STORY .. " 0A87=2C,01" }  -- 300 days on the road
 S.world_map_won = { go = 0x0536, poke = STORY .. " 0A85=05 0AA3=83,83,83,83,83,02" }
 S.army = { go = 0x0516, poke = STORY .. " 0A85=01" }
 S.army_join = then_play(S.army, { 0x0517, 40, "a" })
 S.army_save = then_play(S.army, { 0x0517, 40, "down" }, { 0x0517, 20, "down" }, { 0x0517, 20, "a" })
 S.army_pick = then_play(S.army, { 0x0517, 40, "a" }, { 0x0519, 60, "up" })
 S.unit_stats = { go = 0x0529, poke = "0930=05 08F8=05,2A 45=05,3D" }
+S.unit_stats_move = then_play(S.unit_stats, { 0x052A, 40, "down" })  -- the cursor on the movement type, then on an attack
+S.unit_stats_attack = then_play(S.unit_stats, { 0x052A, 40, "down" }, { 0x052A, 40, "down" })
 
 -- story texts; tools/debug/view.py story shows all of them
 for i = 0, 4 do S["chapter" .. i] = { go = 0x0A01, poke = string.format("08EA=%02X 45=05,36%s", i, NAME) } end
@@ -78,6 +81,8 @@ S.map_summon = menu("")
 S.map_summon_stats = menu("", { 0x0627, 60, "select" })
 S.map_summon_place = menu("", { 0x0627, 60, "a" })
 S.map_summoned = menu("", { 0x0627, 60, "a" }, { 0, 60, "a" })
+S.map_units_status = menu("", { 0x0627, 60, "a" }, { 0, 60, "a" }, { 0x0605, 60, "x" }, { 0x0621, 20, "down" }, { 0x0621, 20, "0E3B=02" },
+  { 0x0621, 20, "a" })  -- the unit is asleep: the list's last column
 S.map_supply = menu("right")
 S.map_info_menu = menu("right right")
 S.map_units = menu("down")

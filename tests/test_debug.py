@@ -18,8 +18,8 @@ def test_save_edit_touches_only_its_slot():
     data[0x600:0x610] = save.SIGNATURE
     data[save.SLOTS[1]] = 1
     before = bytes(data)
-    save.edit(data, name="あいう", won=12, unlock=3, units=[1, 6, 12], days=9, total_days=300, no_battle=True)
-    assert save.get(data, 1, "name") == bytes([1, 2, 3, 0, 0, 0, 0, 0])
+    save.edit(data, name="Ann", won=12, unlock=3, units=[1, 6, 12], days=9, total_days=300, no_battle=True)
+    assert save.get(data, 1, "name") == bytes([0x41, 0x7D, 0x7D, 0, 0, 0, 0, 0])
     assert save.get(data, 1, "total_days") == bytes([0x2C, 1])
     assert save.get(data, 1, "maps")[:14] == bytes([0x83] * 12 + [5, 4])
     assert data[:0x610] == before[:0x610] and data[0x4000:] == before[0x4000:]

@@ -18,6 +18,7 @@ FIELDS = [
     (0x8484AA, 8, 6), (0x84846E, 5, 12), (0x84882F, 8, 76), (0x848A8F, 4, 90),
     (0x81EF88, 14, 1), (0x81EF96, 14, 1), (0x82D74D, 14, 1),  # labels stored as tilemap words
     (0xCFA7B4, 22, 1), (0xCFA7F4, 24, 1),  # name-entry prompt, top and bottom row
+    (0x81DAA7, 4, 1),  # inside the code: the word before the special skill
 ]
 
 
