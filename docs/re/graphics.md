@@ -28,7 +28,7 @@ tour; "warp" = found by the sweep, then seen on the named scene of `tools/debug/
 | $C3:E600 | 1800, 4bpp | しょうかん, ぜんほきゅう, インフォ, ユニット, きろく, おわり | battle map commands | seen | `summon` .. `end`, `day` (日 is here): map_menu, map_day2 |
 | $C4:8000 | 1800, 4bpp | マナ, マリョク, 日; status letters 眠 ゆ 石 | battle map | seen | `mana`, `magic`: map_menu; `mark_*`: no scene shows them, a charmed unit gets a heart instead (map_marks) |
 | $C4:F040 | 1400, 4bpp | 召喚ユニット, 消費マナ, 生存 | battle result | warp: win | `summoned`, `survivors`, `spent`: win, draw |
-| $C2:B960 | 1C00, 2bpp | 16x16 glyphs of the unit names | stats screen | seen | `engine.py` (big font), `price`: unit_stats |
+| $C2:B960 | 1C00, 2bpp | 16x16 glyphs of the unit names | stats screen | seen | drawn by `asm/names.asm`, `price`: unit_stats |
 | $A9:DEE0 | 2000, 4bpp | 未行動, 状態, ユニット, 眠 ゆ 石 | unit list, battle scene | seen | `list_*`: map_units_status; `mark_*` as above |
 | $B3:8000 | 4800, 4bpp | 操作方法, all button captions, きろく, カスタマ, settings (アニメ, ヘックス, ミュージック, ステレオ, モノラル, スピード, はやい...), きろくして中断します | controls and settings | seen | `controls`, `key_*`, `button_*`, `set_*`, `value_*`, `stop_*`: controls, settings, controls_save |
 | $C9:8000 | 1000, 4bpp | 勝ち!!, 引き分け, 負け... | battle result | warp: win, draw | `win`, `draw`, `lose`: win, draw |
@@ -47,6 +47,8 @@ CONGRATULATIONS / YOU ARE PERFECT ($C7:F400), The End ($C8:9000 area), staff rol
 - Name entry: mode 7 map $82:DE36 (32 bytes a row), codes of its cells $82:E316 (10 a row; FC-FF = buttons, jump table
   $81:AC92), tiles from $B5:C000 (now $B5:F400), typed letters $81:AA43.
 - On the stats screen, とくしゅ and けいほこう come from the menu font, not from tiles.
+- The status bar of the battle map has two maps, $CF:A4E0 (commands) and $CF:A0E0 (unit panel), with the same mana and magic
+  cells: `copies` in `gfx.py`. Solid tiles of its block $C4:8000 are where the game draws numbers, so empty cells use tile 010.
 - Menu labels and the font share VRAM on most screens, so check `vramfind.py --others` before reusing a tile.
 - Banks $80-$9F hold no tiles in the sweep: code, tables, screen maps and what looks like sound samples (**guess**).
 - Chapter openings, map names and scenario text are drawn from strings with the story font (text.md), not from tiles.

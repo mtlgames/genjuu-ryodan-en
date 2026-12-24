@@ -1,34 +1,42 @@
-# Polish list (Minors of the story pass; phase 7 ticks each: fixed, or `waived: reason`)
+# Polish list (Minors of the reviews; phase 7 ticked each: fixed, or `waived: reason`)
 
 Suggested lines are not measured: run `fit.py` after each. A changed text re-opens its chapter in `work/qa/story/manifest.tsv`.
 
 ## Story
-- [ ] `82AE9C` - "his men" forgets the fairies in the army - `King {player} pressed his troops\nto capture the Manalith`
-- [ ] `82C401` - "its heirs" is far from "the Dragon King" - `who had defeated\nthe Dragon King's heirs,`
-- [ ] `82AAD4` - "she said" reads as the queen speaking, not Grinhild - `The way into the palace,\nGrinhild said, lay beyond`
-- [ ] `82A2D1` - "That was his plan..." is chatty - `Such was his plan...`
-- [ ] `82BAF0` - "behind his back" suggests secrecy - `could already be heard\nbehind him...`
-- [ ] `82BE37` - lost echo of "all living things" - `All you living things!\nMake this miracle\ncomplete!`
-- [ ] `82CA1A` - "Gargamun, Dead City", but "city of the dead" in `82BCFA` and `82D97B` - `Gargamun, City of the Dead` if it fits
+- [x] `82AE9C` - "his men" forgets the fairies in the army - fixed: "his troops"
+- [x] `82C401` - "its heirs" is far from "the Dragon King" - fixed
+- [x] `82AAD4` - "she said" reads as the queen speaking, not Grinhild - fixed
+- [x] `82A2D1` - "That was his plan..." is chatty - fixed: "Such was his plan..."
+- [x] `82BAF0` - "behind his back" suggests secrecy - fixed: "behind him..."
+- [x] `82BE37` - lost echo of "all living things" - fixed: "All living things!"
+- [x] `82CA1A` - "Gargamun, Dead City", but "city of the dead" in `82BCFA` and `82D97B` - waived: "Gargamun, City of the Dead" is 186 px, the
+  narrowest place of a map name has 148
 
 ## Units and battle terms
-- [ ] `85A610` - Elf Hero is a person, not "it" - `Their long-range Longbow is a\nterror to flyers and ground units\nalike. With Ninja Walk they go\nanywhere. The best ranged anti-air\nunit.`
-- [ ] `848DD0` - "Reload" is "resupply" everywhere else - `Resupply`
-- [ ] `859D1C` - "Cure friendly units'..." reads as an order - `They cure friendly units' status\nailments with Water Words. Their\nPrayer is weak as attack magic, but\nlays to rest undead units that would\nrise again, such as the Skeleton.`
-- [ ] `859BD7` - "guardian spirits" reads literally among real ghosts - `Earthling's guardian angels, so to\nspeak: a fast ground unit that beats\nthe Knight in attack and movement.\nTheir God Aura spell cures the\nstatus ailments of friendly units.`
-- [ ] `85AAE7` - the wink of 手も足も出ない is lost (optional) - `A giant beast of the water with\nmonstrous attack power: the\nstrongest water unit. But with no\nanti-air attack, it can't lay a fin\non flyers.`
+- [x] `85A610` - Elf Hero is a person, not "it" - fixed
+- [x] `848DD0` - "Reload" is "resupply" everywhere else - waived: the Japanese has another word here too (たまこめ, not ほきゅう)
+- [x] `859D1C` - "Cure friendly units'..." reads as an order - fixed
+- [x] `859BD7` - "guardian spirits" reads literally among real ghosts - fixed: "guardian angels, so to speak"
+- [x] `85AAE7` - the wink of 手も足も出ない is lost - fixed: "it can't lay a fin on flyers"
 
 ## Handbook and interface
-- [ ] `85CB5F` - "Story Mode", but the board reads Genjuu Ryodan - `Play the maps you have cleared in\nGenjuu Ryodan in many ways.`
-- [ ] `85B6FA` - "a magic power called Mana" one page before "Magic" is defined - `To summon a unit, you need a\nmystic power called {hi}Mana{normal}.`
-- [ ] `85C7F9`, `85C92E`, `85CB29` - an order, then a doubt - first lines `Ending your turn.` / `Saving the game.` / `Erasing Save {numpad:00FA08}.`
-- [ ] `85C964` - "wants" clashes with plural-looking unit names ("Tentacles wants to fight") - `{name:05A00A}\nwould like to fight\nat your side!`
+- [x] `85CB5F` - "Story Mode", but the board reads Genjuu Ryodan - fixed
+- [x] `85B6FA` - "a magic power called Mana" one page before "Magic" is defined - fixed: "mystic power"
+- [x] `85C7F9`, `85C92E`, `85CB29` - an order, then a doubt - fixed: "Ending your turn." and so on
+- [x] `85C964` - "wants" clashes with plural-looking unit names - fixed: "would like to fight"
 - [x] `848AEB` - "Hellgate" and the map "The Gate of Death" are one place - waived: "Death Gate" is 57 px, the panel has 47
 - [x] `85C886` - "Already supplied!" beside "Resupply" - waived: "Already resupplied!" needs a second line, window_10 has one
 - [x] `81EF88` - "Best Days" for the fewest days to clear - waived: "Fewest Days" is 66 px, the field has 56
 
-## Graphics and engine (Minors of the phase 6 review)
-- [ ] unit panel on the battle map - the name frame hides the start of "Mana:" and "Magic:" even for short names ("Soldier" leaves "na:"); the Japanese へいし hid nothing - move the labels or the frame
-- [ ] `mark_*` in `tools/gfx.py` - SL / CH / ST are abbreviations (D4) in cells one tile wide that no known scene shows - icons, or an exception in `docs/decisions.md`
-- [ ] stats screen, unit name in the large font - uneven gaps, "Kni ght", "Sol di er" (scenes unit_stats, map_summon_stats) - check how `tools/engine.py` advances narrow letters
-- [ ] `info_stones` in `tools/gfx.py` - "Manaliths" has no colon, "Units:", "Mana:" and "Magic:" beside it do - add it if it fits, else drop all four
+## Rounds after the polish pass
+- [x] 17 more Minors of the next two story-pass rounds - fixed
+- [x] `82C4FD` "begun to tire", `82BE37` "Make this miracle complete!", `85A2F4` first sentence without a verb, `85AB3A` comparison with
+  the Priest - waived: taste, the meaning is right; each further round only brought new ones of this kind
+- [x] `85B348` - "floating units", while descriptions say flyers - waived: the Japanese says 浮遊, not 飛行, here
+
+## Graphics and engine
+- [x] unit panel on the battle map, the name frame hides "Mana:" and "Magic:" - fixed for names of up to 5 cells (Soldier, Knight): the
+  labels moved next to the numbers, without a colon. A longer name still covers them, like a name of 5 or more letters in the Japanese
+- [x] `mark_*` in `tools/gfx.py`, SL / CH / ST are abbreviations - fixed: z z, a heart and a boulder (D11)
+- [x] stats screen, uneven gaps in the unit name - fixed: `stats_name` in `asm/names.asm` draws it proportionally
+- [x] `info_stones` in `tools/gfx.py`, "Manaliths" has no colon - fixed

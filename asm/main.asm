@@ -319,9 +319,10 @@ flush:
     RTS
 
 ; ============================================================ letters
-; Draw the letter in A at the pen.
+; Draw the letter in A at the pen. put_code: + $100 = the letter of the story font.
 put:
     AND #$00FF
+put_code:
     STA.w !CODE
     TAX
     LDA.w !WIDTHS,x

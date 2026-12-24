@@ -102,9 +102,9 @@ class Ruler:
 
     def lines(self, group, text):
         """(pixels, line) of each line."""
-        font = "story" if group in engine.STORY else "menu"
+        font = "story" if group in engine.STORY or group == "units_stats_screen" else "menu"
         for line in text.split("\\n"):
-            yield (len(line) * 8 if group == "units_stats_screen" else self.line(line, font)), line  # its letters are tiles
+            yield self.line(line, font), line
 
 
 def check(budgets, found=rows, ruler=None):

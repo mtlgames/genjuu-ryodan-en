@@ -46,6 +46,9 @@ build (`build.py --marker`) through `view.py --all`, the scenes of `scenes.tsv` 
 - The battle scene draws its names at every step of the bars. A name that still owns its cells is only shown again
   (`scene_kept`): drawing the letters each time let the NMI send a half-built palette.
 - `F3 nn` = go to cell nn of the line (`{goto:nn}`), for columns. F2 and F4 (kanji) are gone.
+- Stats screen: a split makes the rows of the unit's name read their tiles from VRAM $3000 (the font at $C2:B960), the rest from
+  $1000 (menu font). The name is drawn in pool cells with the story letters (code + $100: that font and its widths follow the
+  menu's) and copied to tiles 01-12 and 21-32 of $3000 while the screen is blanked. Tile 0 there fills every empty cell.
 - A kingdom's name is one code (01-06) that the engine draws as the whole name, so it fits the game's 8-byte name fields.
 
 ## Story engine (`story.asm`; verified)
@@ -55,4 +58,6 @@ The line buffer at $7E:B000 stays; the line is measured and drawn proportionally
 ## How to check it
 
 `view.py --all --rom build/marker.sfc` (every string shown), `demo.py --rom build/marker.sfc` (frames that flash), `fit.py`
-(every text group has a measured box and every English line fits it).
+(every text group has a measured box and every English line fits it). `tests/test_insert.py`: nothing is written outside
+`tools/allowed.txt` and the hooks, every pointer slot names its English, no original code branches into a hook or reads a moved
+string. A new hook or graphics block means a new line there, with its reason.

@@ -14,6 +14,9 @@ One line each: the reference file it belongs in, then the fact.
   sweep in 15 contrasting colours, and look at the sprite banks too, not only at the ones that look like text.
 - translation.md §Review: `qa_gate.py verdict` turns an `ok` report into `issue` when the reviewer writes anything after "None." under
   Critical or Important; ask for "None." alone, and read the report when verdict and assessment differ.
+- graphics.md §Edit and re-import: a screen can keep two maps that show the same label tiles; after a redraw that moves the label,
+  look at every state of the screen, or the second map shows the new tiles in the old order. Search the ROM for the label's map words.
+- platform-snes.md §Engine patching: tile 0 (or the map's fill tile) of a font area fills every empty cell: never draw into it.
 - pipeline.md §Recon: short labels can be ready-made tilemap words in the code banks; scan for font tile numbers with one
   attribute as well as for character codes.
 - pipeline.md §Extract: `tbl.py` escapes a kanji the font has twice (one-byte and two-byte) as `[XX][YY]`, which hides Japanese

@@ -53,7 +53,7 @@
    3
   ],
   "jp": "おわります\\nよろしいですか？\\n{choice}は い  いいえ",
-  "en": "End your turn.\\nAre you sure?\\n{choice}Yes{goto:05}No"
+  "en": "Ending your turn.\\nAre you sure?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85C812",
@@ -262,7 +262,7 @@
    32
   ],
   "jp": "きろくします\\nよろしいですか？\\n{choice}は い  いいえ",
-  "en": "Save the game.\\nAre you sure?\\n{choice}Yes{goto:05}No"
+  "en": "Saving the game.\\nAre you sure?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85C948",
@@ -286,7 +286,7 @@
    35
   ],
   "jp": "{name:05A00A}が\\nいっしょに たたかいたいと\\nいっています！",
-  "en": "{name:05A00A}\\nwants to fight\\nat your side!"
+  "en": "{name:05A00A}\\nwould like to fight\\nat your side!"
  },
  {
   "id": "85C980",
@@ -454,7 +454,7 @@
    56
   ],
   "jp": "きろく{numpad:00FA08}をけして\\nいいですか？\\n{choice}は い  いいえ",
-  "en": "Erase Save {numpad:00FA08}.\\nIs that all right?\\n{choice}Yes{goto:05}No"
+  "en": "Erasing Save {numpad:00FA08}.\\nIs that all right?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85CB46",
@@ -470,7 +470,7 @@
    58
   ],
   "jp": "げんじゅうりょだんモードで\\nクリアしたマップを いろいろな\\nあそびかたで プレーできます。",
-  "en": "Play the maps you have cleared in\\nStory Mode in many different ways."
+  "en": "Play the maps you have cleared in\\nGenjuu Ryodan mode in many ways."
  },
  {
   "id": "85CB8D",

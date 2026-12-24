@@ -258,11 +258,8 @@ def apply(rom, texts):
     for at, address in ((0x82D5A6, 0xC000), (0x82D5B7, 0xD000)):
         assert out[off(at) + 1] == 0xB5 and out[off(at) + 6:off(at) + 8] == address.to_bytes(2, "little")
         out[off(at) + 1], out[off(at) + 7] = 0x7F, (address >> 8) - 0xC0
-    for char, (_, rows) in glyphs("story").items():  # 8 pixels each, from tile 0 on
-        code = CODES[char] - 0x20
-        tile = off(BIG_FONT) + ((code >> 4) * 32 + (code & 15)) * 16
-        data = bytes(b for row in rows for b in (row, 0))  # colour 1
-        out[tile:tile + 16], out[tile + 256:tile + 272] = data[:16], data[16:]
+    out[off(BIG_FONT):off(BIG_FONT) + 0x160 * 16] = bytes(0x160 * 16)  # stats_name (asm/names.asm) draws the letters itself
+    assert defines["STORY_WIDTHS"] == defines["WIDTHS"] + 0x100 and STORY_FONT == FONT + 0x1000, "put_code relies on it"
 
     gfx.apply(rom, out)
     defines |= {"FONT": FONT & 0xFFFF, "STORY_FONT": STORY_FONT & 0xFFFF, "CODE_AT": CODE_AT, "CODE_END": CODE_END,

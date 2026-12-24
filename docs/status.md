@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check is next; phase 6 (translate) is done. Last build: all text and graphics text in English
-  (2026-12-25).
+- **Phase:** 8. QA in the emulator is next; phase 7 (insert, fit, check) is done. Last build: all text and graphics text in English,
+  polish list done (2026-12-25).
 - **Done:** phase 0 (setup): wiring, Mesen (MesenCE qa-3) and asar 1.91, smoke route to the save-slot menu. Doctor passes, the guard
   blocks the in-session canary, and Enter = Start works in the Mesen window (keys in `tools/emu-config/`).
 - **Done:** phase 1 (recon): no earlier patch found; encoding, control codes, pointer and name tables, free-space candidates in
@@ -25,10 +25,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (`work/qa/story/`); rulings in `glossary.md`, plot in `docs/synopsis.md`. All graphics text is redrawn by `tools/gfx.py` during
   the build (survey and scenes: `docs/re/graphics.md`); the kanji logo on the title stays (D5). The phase review's two Important
   findings are fixed: the speech bubbles of the capture scene (scenes `capture_*`) and the line for several recruits
-  (`recruits`); all banks were swept again. Its Minors are in `docs/polish.md`.
+  (`recruits`); all banks were swept again.
+- **Done:** phase 7 (insert, fit, check): `docs/polish.md` is ticked (texts reviewed again), `tools/check.py` runs the tests, the
+  text lint and the width gate. New: `tests/test_insert.py` (writes only inside `tools/allowed.txt` and the hooks, pointer slots,
+  branches into hooks, readers of moved strings).
 - **Changing a text:** write JP/EN pairs through `tools/batches.py fix`, then `batches.py lint`, `fit.py`, build. `{goto:nn}` puts the
   pen on cell nn. `label_name_entry_bottom` stays empty.
-- **Next:** phase 7: tick `docs/polish.md`, write the one-command check (lint, control codes, `romdiff.py` ranges), then phase 8.
+- **Next:** phase 8: tour the scenes, contact sheets, visual-QA verdicts by the review agent (D8), stress saves, `textcover.py`.
 - **For phase 8:** the `demo_battle` scene is a capture. Still to play: a battle between two pads.
 - **Speed:** a text takes longer to draw than in Japanese; with the oversized markers the demo battle runs about 4% longer.
 - **Not covered by the debug tool:** the scenario stubs of maps 33-35 (the game never draws them), battles between two pads.

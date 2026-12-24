@@ -1,0 +1,62 @@
+# CPU ranges the build may change (inclusive), checked by tests/test_insert.py. The spans of the code hooks are not listed:
+# the test takes them from the assembled asm/. A new range needs a reason, not only a red test.
+
+# engine.py
+80E0A0-80E0A8  address of the window frames
+80FFDC-80FFDF  header checksum
+8180ED-818392  transfer table: sources of the menu font and of the result block
+81973B-8197B2  first column of each window frame
+81B006-81B0FB  cursors of the frames at the right edge
+82A0F3-82C67B  story strings: wiped, then English
+82D5A6-82D5BE  The End: source of the font
+8484AA-8484D9  kingdom names
+8484DC-84856F  title cards: scroll that centres the map name
+859968-85C098  handbook strings: window frames, then English
+85C5F1-85CBFB  window records; their strings: wiped, then English
+A08000-A0FFFF  story font of the original: English fonts, tables, code, text
+AE8000-AECCFF  second page of that font: English text
+C2B960-C2CF5F  letters of the stats screen's unit name: cleared
+CF96A0-CF9B9F  battle scene, panels: hearts
+CF9AA0-CF9E9F  the same, other side
+
+# gfx.py: tiles
+A9DEE0-A9FEDF  unit list
+B38000-B3C7FF  controls and settings
+B5C6E0-B5C7FF  menu font, small mana label
+B5DCC0-B5DDCF  menu font, day
+B5E000-B5FFFF  free in the original: battle result block, name grid
+B7FBE0-B7FFDF  battle result, days
+B98000-B9BBFF  army screen and save slots
+BDBFA0-BDDF9F  mode select boards
+C2D200-C2D31F  stats screen, small mana label
+C3E600-C3FDFF  battle map commands
+C48000-C497FF  battle map panel
+C4F040-C4FFFF  battle result block before it moved: English text
+C98000-C98FFF  battle result banners
+CF8C20-CF9B1F  title; map info
+CFAAA0-CFAE9F  name entry
+F6FC40-F6FFBF  speech bubbles
+FB99C0-FB9D3F  speech bubbles
+FBA340-FBA6BF  speech bubbles
+FBACC0-FBB03F  speech bubbles
+FBB640-FBB9BF  speech bubbles
+FBBFC0-FBC33F  speech bubbles
+FBC940-FBCCBF  speech bubbles
+FBD2C0-FBD63F  speech bubbles
+
+# gfx.py: screen maps and tables
+81E08A-81E0B9  settings: tiles of the values
+82DE36-82E379  name entry: map and codes of the grid
+CCB800-CCBFFF  unit list
+CCC000-CCC5FF  map info
+CCD800-CCDFFF  controls
+CCE000-CCE7FF  settings
+CCE800-CCEFFF  controls
+CCF000-CCF7FF  mode select
+CD8800-CD8FFF  battle result
+CD9800-CD9FFF  save slots
+CDA000-CDA7FF  army screen
+CDA800-CDAFFF  army screen
+CF8620-CF8C1F  save and quit
+CF9EA0-CFA69F  battle map: status bar, commands
+CFA6A0-CFA8DF  name entry

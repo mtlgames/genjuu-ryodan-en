@@ -27,10 +27,14 @@ SMALL = {k: v.split("/") for k, v in {
     "t": ".#./.#./###/.#./.#./..#", "u": "/.../#..#/#..#/#..#/.###", "y": "/.../#..#/#..#/#..#/.###/...#/###.",
     ":": "././#/././#", " ": "..",
 }.items()}
-# "Mana" in the 16 pixels of the original マナ, two letters in the 8 of a status mark
+# "Mana" in the 16 pixels of the original マナ
 TINY = {k: v.split("/") for k, v in {
-    "M": "#..#/####/####/#..#/#..#/#..#", "a": "//.##/#.#/#.#/.##", "n": "//##./#.#/#.#/#.#", "S": ".##/#../#../.#./..#/##.",
-    "L": "#../#../#../#../#../###", "C": ".##/#../#../#../#../.##", "H": "#.#/#.#/###/#.#/#.#/#.#", "T": "###/.#./.#./.#./.#./.#.",
+    "M": "#..#/####/####/#..#/#..#/#..#", "a": "//.##/#.#/#.#/.##", "n": "//##./#.#/#.#/#.#",
+}.items()}
+# marks on a unit, 8x8: no English word fits (D4 allows no "SL"), so a picture: z z, a heart, a boulder
+ICONS = {k: v.split("/") for k, v in {
+    "sleep": "####/..#./.#..###/####.#./....###", "charm": ".##.##./#######/#######/.#####./..###../...#...",
+    "stone": "..###../.#####./##.####/#######/#######/.#####.",
 }.items()}
 # capitals 5 and 4 pixels high, for the speech bubbles of the capture scene
 CAPS5 = {k: v.split("/") for k, v in {
@@ -76,8 +80,8 @@ def lettering(text, font, bold=0, track=0, thin=()):
     """(width, {(x, y)}) of one line; `bold` repeats every stroke that many pixels to the right, the letters at the places
     `thin` lose their middle column. A number as font = that size of the display words."""
     pen, ink = 0, set()
-    if isinstance(font, int):
-        rows = words()[font, text]
+    if font == "icons" or isinstance(font, int):
+        rows = ICONS[text] if font == "icons" else words()[font, text]
         return len(rows[0]), {(x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "#"}
     for i, char in enumerate(text):
         advance, dots = glyph(font, char)
@@ -168,15 +172,17 @@ def label(block, base, row, column, width, text, height=2, **how):
 # here down stay as they are), top (rows above it too), only (x range that is cleared), line (y, colour, from, to: an underline to draw),
 # copies (other maps with the same cells: only cells equal to the original's change), page (the game lights the button up by
 # writing the high bytes of its cells: bit 8 of the tile numbers has to stay), limit (from this tile on the map shows another
-# block), look (attributes for cells that were blank)
+# block), look (attributes for cells that were blank), plain (colour, map word: a cell of that colour alone is that word, whose
+# tile belongs to another block; tiles that look the same in this block may be ones the game draws numbers into)
 MENU = {"ink": (6,), "paper": 2, "x": 0}
 SLOT = {"ink": (3, 4), "bold": 1, "page": 0}
 CAPTION = {"copies": (0xCCE000, 0xCF8620), "keep": 14}
 SETTING = {"ink": (15,), "paper": 13, "x": 0}
 BUTTON = {"ink": (3, 4), "font": "story", "bold": 2, "track": -1, "paper": "diagonal", "page": 1}
 COMMAND = {"ink": (7,)}
-HUD = {"ink": (15,), "font": "small", "y": 0, "paper": "row"}
-INFO = {"ink": (3,), "font": "small", "x": 3}
+HUD = {"ink": (15, 4), "font": "small", "y": 0, "paper": "row", "plain": (1, 0x2010), "look": 0x3000,
+       "copies": (0xCFA0E0,)}  # the map with the unit panel
+INFO = {"ink": (3,), "font": "small", "x": 1}
 RING = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)]
 WOOD = {"paper": 2, "face": (0xC, 0xC, 0xD, 0xE, 0xF), "rim": (0xA, ((1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (2, 2)))}
 BOARD = {"block": "boards", **WOOD}
@@ -228,8 +234,9 @@ LABELS = {
     "units": label("commands", 0xCFA2A0, 4, 2, 6, "Units", **COMMAND),
     "save": label("commands", 0xCFA2A0, 4, 8, 6, "Save", **COMMAND),
     "end": label("commands", 0xCFA2A0, 4, 14, 6, "End", **COMMAND),
-    "mana": label("battle", 0xCFA4E0, 4, 23, 3, "Mana:", 1, x=1, **HUD),
-    "magic": label("battle", 0xCFA4E0, 5, 23, 3, "Magic:", 1, x=1, **HUD),
+    # close to the numbers: the frame with the name of the unit under the cursor hides what is further left
+    "mana": label("battle", 0xCFA4E0, 4, 23, 4, "Mana", 1, x=-2, thin=(1,), **HUD),
+    "magic": label("battle", 0xCFA4E0, 5, 23, 4, "Magic", 1, x=-2, thin=(1,), **HUD),
     # 1日 = "Day 1"; the second map is the one with the unit panel
     "day": label("commands", 0xCFA2A0, 2, 26, 2, "Day", 1, ink=(15,), font="small", x=0, y=0, look=0x2800, copies=(0xCF9EA0,)),
     "day_after": label("commands", 0xCFA2A0, 2, 30, 1, "", 1, ink=(15,), copies=(0xCF9EA0,)),
@@ -237,13 +244,13 @@ LABELS = {
        for block, ink in (("price", (1,)), ("price_list", (3,)))},
     "days_out": {"block": "days_out", "tiles": [[0], [0x10]], "text": "", "ink": (1, 2, 3)},  # after "Days Out 99"
     # marks on a unit: asleep, charmed, turned to stone
-    **{f"mark_{block}_{text}": {"block": block, "tiles": [[first + i]], "text": text, "font": "tiny", "ink": (15,), "x": 0}
-       for block, first in (("battle", 0x162), ("units", 0x0A)) for i, text in enumerate(("SL", "CH", "ST"))},
+    **{f"mark_{block}_{text}": {"block": block, "tiles": [[first + i]], "text": text, "font": "icons", "ink": (15,), "x": 0}
+       for block, first in (("battle", 0x162), ("units", 0x0A)) for i, text in enumerate(ICONS)},
     # map info
     "info_left": label("info", 0xCCC000, 4, 14, 4, "Left", ink=(3,)),
     **{f"info_{name}{side}": label("info", 0xCCC000, row, column, width, text, height, y=y, **INFO)
        for side, column in enumerate((4, 23))
-       for name, row, width, text, height, y in (("units", 4, 5, "Units:", 2, 5), ("stones", 6, 5, "Manaliths", 2, 5))},
+       for name, row, width, text, height, y in (("units", 4, 5, "Units:", 2, 5), ("stones", 6, 5, "Manaliths:", 2, 5))},
     **{f"info_{name}{side}": label("info", 0xCCC000, row, column, 4, text, 1, y=0, font="small", ink=(3,), x=2)
        for side, column in enumerate((2, 21)) for name, row, text in (("mana", 8, "Mana:"), ("magic", 9, "Magic:"))},
     **{f"set_{i}": label("settings", 0xCCE000, row, 18, 4, text, **{**SETTING, "thin": thin})
@@ -299,7 +306,8 @@ def picture(rom, block, spec, maps=True):
         tiles = []
         for cell in line:
             word = int.from_bytes(rom[off(cell):off(cell) + 2], "little") if maps else cell
-            pixels = decode(block.tile(rom, word & 0x3FF), block.bpp) if word & 0x3FF in block else BLANK
+            other = [[spec["plain"][0]] * 8] * 8 if "plain" in spec else BLANK
+            pixels = decode(block.tile(rom, word & 0x3FF), block.bpp) if word & 0x3FF in block else other
             if word & 0x4000:
                 pixels = [row[::-1] for row in pixels]
             tiles.append(pixels[::-1] if word & 0x8000 else pixels)
@@ -430,7 +438,10 @@ def apply(rom, out):
                     if word(cell) & 0x3FF not in block and not any(data):
                         continue
                     page = s.get("page")
-                    if data not in known or page not in (None, known[data] >> 8):
+                    plain = "plain" in s and data == encode([[s["plain"][0]] * 8] * 8, block.bpp)
+                    if plain:
+                        pass
+                    elif data not in known or page not in (None, known[data] >> 8):
                         fit = [t for t in pool if page in (None, t >> 8)]
                         if not fit:
                             raise ValueError(f"{name}: no tile left for {s['text']!r}")
@@ -440,7 +451,7 @@ def apply(rom, out):
                         out[at:at + len(data)] = data
                     # flips belong to the old tile; a blank cell takes the attributes of its neighbours' text
                     look = s.get("look") or word(cell) & 0x3C00 or max(word(c) & 0x3C00 for c in line)
-                    new = (known[data] | look).to_bytes(2, "little")
+                    new = (s["plain"][1] if plain else known[data] | look).to_bytes(2, "little")
                     base = s.get("base")
                     for at in [cell, *(cell - base + copy for copy in s.get("copies", ()))]:
                         if word(at) == word(cell):

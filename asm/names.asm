@@ -312,35 +312,80 @@ stats_draw:
     JSR field
     %ret_m8()
 
-; Stats screen, the unit's name in the story letters: 8 pixels each, two tiles in the font that stood at $C2:B960
-; (X = address, M8, A = id)
+; Stats screen, the unit's name in the story letters (X = address, M8, A = id). The upper part of this screen reads its tiles
+; from VRAM $3000, not from the menu font: the letters are drawn in pool cells and copied there, to tiles 01-12 and 21-32
+; (tile 0 fills the empty cells).
+; Drawn only while the screen loads (its one caller, $81:D809, runs in forced blank), so the VRAM is open.
 stats_name:
     %enter()
+    STX.w !DEST
     PHX
-    LDY.w #!UNIT_PTRS_SHORT
-    JSR name_ptr
-    PLX
-    LDY #$0000
--   LDA [!P],y
+    %setup(!UNIT_PTRS_SHORT, !W_STATS_NAME, $0000)
+    LDA #$0040
+    STA.w !BDEL
+    LDA #$0002
+    STA.w !STEP
+    STZ.w !NC
+    JSR break
+-   LDA [!P]
     AND #$00FF
     BEQ +
-    SEC
-    SBC #$0020
+    ORA #$0100                  ; the story font and its widths follow those of the menu font
+    JSR put_code
+    INC.b !P
+    BRA -
++   JSR break
+    PLX
+    LDA #$0080
+    STA $2115                   ; and $2116, set below
+    LDY #$0000
+.cell
+    CPY.w !NC
+    BCS .done
+    PHX
+    LDA.l $7E0000,x             ; the pool cell, then the tile that takes its place
+    AND #$03FF
+    ASL #4
     PHA
-    AND #$00F0                  ; two rows of 16 tiles for 16 letters
+    TYA
     CLC
-    ADC $01,s
-    ORA #$2000
+    ADC #$2001
     STA.l $7E0000,x
-    ORA #$0010
+    ADC #$0020
     STA.l $7E0040,x
-    PLA
+    TYA
+    ASL #3
+    ADC #$3008
+    STA $2116
+    PLX
+    JSR .tile
+    TYA
+    ASL #3
+    ADC #$3108
+    STA $2116
+    TXA
+    CLC
+    ADC #$00F0
+    TAX
+    JSR .tile
+    PLX
     INX
     INX
     INY
-    CPY.w #!W_STATS_NAME
-    BCC -
-+   %ret_m8()
+    BRA .cell
+.done
+    %ret_m8()
+.tile                           ; 8 rows of the shadow from X on, in colour 1
+    LDA #$0008
+    STA.w !T1
+-   LDA.l !SHADOW,x
+    AND #$00FF
+    STA $2118
+    INX
+    INX
+    DEC.w !T1
+    BNE -
+    RTS
 
 ; The player's name and the sides' names (WRAM or a kingdom code)
 best_name:                      ; [$17], X = offset in the map at $7E:4E62 (M8)

@@ -22,7 +22,7 @@
    3
   ],
   "jp": "きたえぬかれた最強の歩兵。\\nほとんどの地形をすばやく走りぬけ\\n水の上を歩くことさえできる。\\n吹き矢をつかえば 飛んでいる敵を\\nうちおとすことも可能である。",
-  "en": "The strongest infantry, hardened\\nby training. They run fast across\\nalmost any terrain and even walk on\\nwater. Their blowgun can bring\\ndown flying enemies."
+  "en": "The strongest infantry, hardened\\nby training. They run fast across\\nalmost any terrain and even walk on\\nwater. Their Blowgun can bring\\ndown flying enemies."
  },
  {
   "id": "859B28",
@@ -46,7 +46,7 @@
    6
   ],
   "jp": "アースリングの守護神ともいうべき\\n高速地上ユニット。\\n騎士をうわまわる攻撃力と移動力をもち\\nゴッドオーラの呪文は 味方ユニットの\\nステータス異常を回復する。",
-  "en": "The guardian spirits of Earthling: a\\nfast ground unit that beats the\\nKnight in attack and movement.\\nTheir God Aura spell cures the\\nstatus ailments of friendly units."
+  "en": "Earthling's guardian angels, so to\\nspeak: a fast ground unit stronger\\nand faster than the Knight. Their\\nGod Aura spell cures the status\\nailments of friendly units."
  },
  {
   "id": "859C3B",
@@ -71,7 +71,7 @@
    10
   ],
   "jp": "水の言葉をとなえて 味方ユニットの\\nステータス異常を回復する能力をもつ。\\nいのりの言葉は攻撃魔法としては弱いが\\nスケルトンのような再生能力をもつ \\nアンデッドユニットを昇天させられる。",
-  "en": "Cure friendly units' status ailments\\nwith Water Words. Their Prayer is\\nweak as attack magic, but lays to\\nrest undead units that would rise\\nagain, such as the Skeleton."
+  "en": "They cure friendly units' status\\nailments with Water Words. Their\\nPrayer is weak as attack magic, but\\nlays to rest undead that would rise\\nagain, such as the Skeleton."
  },
  {
   "id": "859D8F",
@@ -112,7 +112,7 @@
    15
   ],
   "jp": "軍事大国ベロボルグがつくりあげた\\n最強の遠隔・対空攻撃ユニット。\\n広大な射程と高い攻撃力をほこるが\\nバネの力がスゴすぎて 近くの敵を\\n攻撃することができない。",
-  "en": "The strongest ranged anti-air unit,\\nbuilt by the great military power\\nBeloborg. Vast range, great force,\\nbut its spring is so strong that it\\ncan't hit enemies close by."
+  "en": "The strongest ranged anti-air unit,\\nbuilt by the great military power\\nBeloborg. Vast range, great force,\\nbut its spring is so absurdly strong\\nthat it can't hit enemies close by."
  },
  {
   "id": "859F72",
@@ -169,7 +169,7 @@
    22
   ],
   "jp": "ゆれるまなざしで敵を眠らせ\\nフェアロビクスで 味方ユニットの\\nステータス異常を回復するという\\nステータス変化のスペシャリスト。\\n浮遊移動なので地形の影響をうけない。",
-  "en": "Experts in status changes: their\\nSwaying Gaze puts enemies to\\nsleep, and their Fairobics cure\\nfriendly units. They float over any\\nterrain."
+  "en": "Experts in status changes: their\\nSwaying Gaze puts enemies to\\nsleep, their Fairobics cure friendly\\nunits' ailments. They float over\\nany terrain."
  },
  {
   "id": "85A231",
@@ -234,7 +234,7 @@
    30
   ],
   "jp": "ノアトゥーン軍最強の地上ユニット。\\nマナボルトは 聖騎士なみの威力をもち\\nしかも射程が長い遠隔・対空攻撃。\\nゆいいつの弱点は 行動回数が\\nやや少なめであることだけである。",
-  "en": "Noatun's strongest ground unit. Her\\nranged Mana Bolt hits as hard as a\\nPaladin, even at flyers. Her only\\nweakness is having rather few\\nActions."
+  "en": "Noatun's strongest ground unit. Her\\nranged Mana Bolt reaches far and\\nhits as hard as a Paladin, even at\\nflyers. Her only weakness is having\\nrather few Actions."
  },
  {
   "id": "85A54C",
@@ -258,7 +258,7 @@
    33
   ],
   "jp": "長い射程をもつロングボウは\\n飛行ユニットだけではなく 地上の敵にも\\nおそるべき威力を発揮する。\\nしかも忍者歩行で 地形をえらばない。\\n最高の遠隔・対空ユニットである。",
-  "en": "Its long-range Longbow is a terror\\nto flyers and ground units. With\\nNinja Walk it goes anywhere. The\\nbest ranged anti-air unit."
+  "en": "Their long-range Longbow is a\\nterror to flyers and ground units\\nalike. With Ninja Walk they go\\nanywhere. The best ranged\\nanti-air unit."
  },
  {
   "id": "85A678",
@@ -308,7 +308,7 @@
    40
   ],
   "jp": "バカぢからで 大きな石を投げつけて\\n遠隔・対空攻撃をおこなう。\\n弓とは逆に 地上ユニットに対して\\nより大きなダメージを与えるのが特徴。\\n接近戦も可能な高い防御力をもつ。",
-  "en": "Hurls big rocks with brute\\nstrength, from a distance and even\\nat flyers. Unlike a bow, they hurt\\nground units more. Its high defense\\nlets it fight up close, too."
+  "en": "Hurls big rocks with brute\\nstrength, from a distance and even\\nat flyers. Unlike arrows, rocks hurt\\nground units more. Its high defense\\nlets it fight up close, too."
  },
  {
   "id": "85A8CF",
@@ -364,7 +364,7 @@
    47
   ],
   "jp": "とてつもない攻撃力をもつ水の巨獣。\\n最強の水上ユニットである。\\nただ対空能力をもっていないため\\n飛行ユニットには手も足も出ない。",
-  "en": "A giant beast of the water with\\nmonstrous attack power: the\\nstrongest water unit. But it has no\\nanti-air attack, so against flyers it\\nis quite helpless."
+  "en": "A giant beast of the water with\\nmonstrous attack power: the\\nstrongest water unit. But with no\\nanti-air attack, it can't lay a fin\\non flyers."
  },
  {
   "id": "85AB3A",
@@ -414,7 +414,7 @@
    53
   ],
   "jp": "冥府ガルガムンの騎士。\\nランスの威力は人間の騎士と同等だが\\n首投げによる対空攻撃が特徴。\\n万能タイプの高速地上ユニットである。",
-  "en": "A knight of the underworld\\nGargamun. Its lance is as strong as\\na human Knight's, but it also\\ntosses its head at flyers: an\\nanti-air attack. A fast all-rounder."
+  "en": "A knight of the underworld\\nGargamun. Its Lance equals a human\\nKnight's, but it also tosses its\\nhead at flyers: an anti-air attack.\\nA fast all-round ground unit."
  },
  {
   "id": "85AD76",
