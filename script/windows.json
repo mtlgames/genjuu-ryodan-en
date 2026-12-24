@@ -109,7 +109,7 @@
    29
   ],
   "jp": "マナリスがこわれました！",
-  "en": "The Manalith is broken!"
+  "en": "The Manalith shattered!"
  },
  {
   "id": "85C853",
@@ -150,7 +150,7 @@
    16
   ],
   "jp": "補給ずみです！",
-  "en": "Fully supplied!"
+  "en": "Already supplied!"
  },
  {
   "id": "85C88E",
@@ -174,7 +174,7 @@
    19
   ],
   "jp": "１１いじょうの合流はできません！",
-  "en": "You can't merge into 11 or more!"
+  "en": "You can't merge more than 10!"
  },
  {
   "id": "85C8C1",
@@ -206,7 +206,7 @@
    23
   ],
   "jp": "魂を奪われています！",
-  "en": "Its soul is stolen!"
+  "en": "It's charmed!"
  },
  {
   "id": "85C8F5",
@@ -270,7 +270,7 @@
    33
   ],
   "jp": "ではきろくしません！",
-  "en": "Then I won't save!"
+  "en": "Game not saved!"
  },
  {
   "id": "85C953",
@@ -286,7 +286,7 @@
    35
   ],
   "jp": "{name:05A00A}が\\nいっしょに たたかいたいと\\nいっています！",
-  "en": "{name:05A00A}\\nwants to fight\\nat your side!"
+  "en": "{name:05A00A}\\nwould like to fight\\nat your side!"
  },
  {
   "id": "85C980",
@@ -382,7 +382,7 @@
    47
   ],
   "jp": "ぜんめつちゅう！",
-  "en": "Still wiped out!"
+  "en": "It's wiped out!"
  },
  {
   "id": "85CA8F",
@@ -470,7 +470,7 @@
    58
   ],
   "jp": "げんじゅうりょだんモードで\\nクリアしたマップを いろいろな\\nあそびかたで プレーできます。",
-  "en": "Play the maps you have cleared in\\nGenjuu Ryodan mode in many\\ndifferent ways."
+  "en": "Play the maps you have cleared in\\nGenjuu Ryodan Mode in many\\ndifferent ways."
  },
  {
   "id": "85CB8D",
@@ -486,7 +486,7 @@
    60
   ],
   "jp": "いどうはんい\\nこうげきはんい\\nせいのうをみる",
-  "en": "Movement\\nAttack\\nStats"
+  "en": "Move Range\\nAttack Range\\nView Stats"
  },
  {
   "id": "85CBAA",

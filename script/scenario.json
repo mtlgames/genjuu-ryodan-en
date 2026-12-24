@@ -5,7 +5,7 @@
    0
   ],
   "jp": "宿敵ベロボルグとの戦いで\\n深傷を負い\\nながい間床に臥していた\\nアースリングの王は\\nわずかな手勢とともに\\n南海の孤島に追いつめられたまま\\nまだ若い王子に後を託して\\n悲運の生涯をとじた‥‥\\n \\n \\nしかしその若い王子こそ\\nのちに伝説的な英雄として\\n語り継がれることになる\\nアースリングの救世主\\n{player}王だった‥‥！\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "Gravely wounded in battle\\nwith his sworn enemy Beloborg,\\nthe king of Earthling\\nhad long been confined to his bed.\\nWith only a handful of men,\\ncornered on a lonely isle\\nin the southern sea,\\nhe left everything\\nto his still young prince\\nand closed his ill-fated life...\\n \\n \\nBut that young prince\\nwas the one who would later\\nbe told of in tales\\nas a legendary hero,\\nthe savior of Earthling:\\nKing {player}!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "Gravely wounded in battle\\nwith his sworn enemy Beloborg,\\nthe king of Earthling\\nhad long been confined to his bed.\\nWith only a handful of men,\\ncornered on a lonely isle\\nin the southern sea,\\nhe left everything\\nto his still young prince\\nand closed his ill-fated life...\\n \\n \\nBut that young prince\\nwas the one who would later\\nbe told of in tales\\nas a legendary hero,\\nthe savior of Earthling:\\nKing {player}...!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A213",
@@ -21,7 +21,7 @@
    2
   ],
   "jp": "幻魚島はその名のごとく\\n大きな魚の形をした島である。\\n背ビレの部分のマナリスは\\nその正面の山に守備部隊をおけば\\n敵の手から守りやすい。\\nだが胸ビレ部分のマナリスは\\nおそらく敵に占領されてしまう。\\n \\n{player}王は\\n胸ビレの手前にある森の中に\\n兵士を集結させ\\n森の地形効果をつかって\\n敵の攻撃をしのぎながら\\nマナリスを攻略する\\n作戦をとった‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "As its name tells,\\nPhantom Fish Isle\\nhas the shape of a great fish.\\nThe Manalith on its dorsal fin\\nis easy to defend:\\npost a garrison\\non the mountain before it.\\nBut the Manalith\\non its pectoral fin\\nwill most likely\\nbe captured by the enemy.\\n \\nKing {player}\\ngathered his soldiers\\nin the forest\\nbefore the pectoral fin.\\nThere the terrain would help them\\nweather the enemy's attacks\\nwhile they took the Manalith.\\nThat was his plan...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "True to its name,\\nPhantom Fish Isle\\nhas the shape of a great fish.\\nThe Manalith on its dorsal fin\\nis easy to defend:\\npost a garrison\\non the mountain before it.\\nBut the Manalith\\non its pectoral fin\\nwill most likely\\nbe captured by the enemy.\\n \\nKing {player}\\ngathered his soldiers\\nin the forest\\nbefore the pectoral fin.\\nThere the terrain would help them\\nweather the enemy's attacks\\nwhile they took the Manalith.\\nThat was his plan...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A3C1",
@@ -29,7 +29,7 @@
    3
   ],
   "jp": "幻魚島で\\nベロボルグの投げ槍隊を撃破した\\n{player}王は\\nバルダルの指輪と呼ばれる\\n珊瑚礁の島へと兵を進めた。\\n \\n \\n宿敵ベロボルグはこの島に\\n弓兵や魔道士をふくむ\\n精鋭部隊を配置し\\n南方諸島を支配するための\\n要塞を築きつつあった。\\n \\n \\n戦いがながびけば不利になる‥‥\\nそう判断した{player}王は\\nアースリングの切り札である\\n聖騎士を召喚し\\n敵の前線を撹乱するという\\nいちかばちかの奇襲作戦に出た。\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "Having crushed\\nBeloborg's Javelin Corps\\non Phantom Fish Isle,\\nKing {player} led his troops\\nto a coral atoll\\ncalled the Ring of Baldar.\\n \\n \\nHere his sworn enemy Beloborg\\nhad stationed elite troops,\\nArchers and Mages among them,\\nand was raising a fortress\\nfrom which to rule\\nthe southern islands.\\n \\n \\nA long battle\\nwould turn against us...\\nSo judged King {player},\\nand he staked everything\\non a surprise attack:\\nhe would summon the Paladin,\\nEarthling's trump card,\\nand throw the enemy's front line\\ninto confusion.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "Having crushed\\nBeloborg's Javelin Corps\\non Phantom Fish Isle,\\nKing {player} led his troops\\nto a coral atoll\\ncalled the Ring of Baldar.\\n \\n \\nHere his sworn enemy Beloborg\\nhad stationed elite troops,\\nArchers and Mages among them,\\nand was raising a fortress\\nfrom which to rule\\nthe southern islands.\\n \\n \\nA long battle\\nwould turn against him...\\nSo judged King {player},\\nand he staked everything\\non a surprise attack:\\nhe would summon the Paladin,\\nEarthling's trump card,\\nand throw the enemy's front line\\ninto confusion.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A4DA",
@@ -37,7 +37,7 @@
    4
   ],
   "jp": "バルダル要塞を攻め落とした\\n{player}王は ついに\\nアースリング本島へ上陸。\\n \\nナルリングの谷にかかる\\n吊橋から\\nアースリング城へ急ぐ。\\n \\nだが まさに吊橋を\\nわたろうとしたそのとき\\nベロボルグ飛行部隊が\\n谷の向こう側に\\nすがたを現した‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "With the fortress of Baldar taken,\\nKing {player} at last landed\\non the main island of Earthling.\\n \\nBy the rope bridge\\nover the Narling Valley\\nhe hurried on\\nto Earthling Castle.\\n \\nBut just as they were\\nabout to cross the bridge,\\nBeloborg's flying corps\\nappeared on the far side\\nof the valley...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "With the fortress of Baldar taken,\\nKing {player} at last landed\\non the main island of Earthling.\\n \\nBy the rope bridge\\nover the Narling Valley\\nhe and his men hurried on\\nto Earthling Castle.\\n \\nBut just as they were\\nabout to cross the bridge,\\nBeloborg's flying corps\\nappeared on the far side\\nof the valley...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A57F",
@@ -53,7 +53,7 @@
    6
   ],
   "jp": "水と森におおわれた妖精の国\\nノアトゥーンをめざして進む\\nアースリング遠征軍は\\n多島海のはずれで\\n妖精たちの軍隊と\\nはじめて接触した。\\n \\n多島海は潮の満ち干が激しい\\n海の難所である。\\n \\nだが逆にその水の流れを\\nうまく利用すれば\\n水上での戦いを得意とする\\nマーメイドたちを\\n陸に誘い出すことが\\nできるかもしれない‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "On its way to Noatun,\\nthe fairies' land\\nof water and forests,\\nthe Earthling\\nexpeditionary force\\nfirst met an army of fairies\\nat the edge\\nof the Sea of Isles.\\n \\nThe Sea of Isles\\nis treacherous water\\nwith violent tides.\\n \\nBut whoever made good use\\nof its currents\\nmight be able to lure\\nthe Mermaids,\\nso skilled at fighting in water,\\nonto dry land...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "On its way to Noatun,\\nthe fairies' land\\nof water and forests,\\nthe Earthling\\nexpeditionary force\\nfirst met an army of fairies\\nat the edge\\nof the Sea of Isles.\\n \\nThe Sea of Isles\\nis treacherous water\\nwith violent tides.\\n \\nBut whoever made good use\\nof its currents\\nmight be able to lure\\nthe Mermaids,\\nso skilled at fighting on water,\\nonto dry land...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A782",
@@ -61,7 +61,7 @@
    7
   ],
   "jp": "密林の中を流れる川ぞいに\\nみはらしのよい段丘が\\nひらけている‥‥\\n \\n丘の中腹で\\n休息をとろうとしていた\\nアースリング軍は\\n謎めいた儀式をおこなう\\nドルイド僧の一団と遭遇した。\\n \\nここは彼らの\\n聖地だったのか‥‥？\\n \\n{player}王は\\n驚きに身をふるわせた。\\n彼らは儀式によって\\nマナを生み出していたのだ！\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "Along a river\\nthat ran through the jungle\\nlay open terraces\\nwith a fine view...\\n \\nHalfway up the hill,\\nthe army of Earthling\\nwas about to rest\\nwhen it came upon\\na band of Druids\\nperforming a mysterious rite.\\n \\nWas this\\ntheir holy ground...?\\n \\nKing {player}\\nshuddered with amazement.\\nThrough their rite,\\nthey were creating mana!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "Along a river\\nthat ran through the jungle\\nlay open terraces\\nwith a fine view...\\n \\nHalfway up the hill,\\nthe army of Earthling\\nwas about to rest\\nwhen it came upon\\na band of Druids\\nperforming a mysterious rite.\\n \\nWas this\\ntheir holy ground...?\\n \\nKing {player}\\ntrembled with amazement.\\nThrough their rite,\\nthey were creating mana!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A84F",
@@ -69,7 +69,7 @@
    8
   ],
   "jp": "ノアトゥーン中央部をおおう\\n密林地帯の入り口に\\nたどりついた\\n{player}王は\\n川づたいに\\nジャングルの奥へ向かった。\\n \\nだがそこには\\nドルイド僧たちをしたがえた\\nノアトゥーンの精鋭部隊が\\n待ちかまえていた。\\n \\nほとんどが水という\\n圧倒的に有利な地形で\\n多島海の戦いの\\n復讐を果たすために‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "King {player} had reached\\nthe edge of the jungle\\nthat covers the heart of Noatun.\\nHe followed the river\\ndeep into the wilds.\\n \\nBut there,\\nwith Druids at their side,\\nthe elite troops of Noatun\\nwere lying in wait.\\n \\nOn ground that was mostly water\\nand gave them\\nan overwhelming advantage,\\nthey meant to take revenge\\nfor the battle\\nof the Sea of Isles...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "King {player} had reached\\nthe edge of the jungle\\nthat covers the heart of Noatun.\\nHe followed the river\\ndeep into the wilds.\\n \\nBut there,\\nwith Druids at their side,\\nthe elite troops of Noatun\\nwere lying in wait.\\n \\nOn terrain that was mostly water\\nand gave them\\nan overwhelming advantage,\\nthey meant to take revenge\\nfor the battle\\nof the Sea of Isles...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A917",
@@ -101,7 +101,7 @@
    12
   ],
   "jp": "妖精女王の住む宮殿は\\nゆらめく幻の壁\\nマナのベールに包まれて\\n空中に浮かんでいた。\\n \\nマナを放出している\\nマナリスをすべて占領すれば\\n宮殿は地上へ降りてくる‥‥\\n \\n{player}王は\\nいまや心強い味方となった\\n人魚たちに\\n水の中からの奇襲で\\nドルイド僧を退治し\\nマナの供給を絶つ\\n作戦を命じるのだった‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The palace\\nof the fairy queen\\nfloated in midair,\\nwrapped in a veil of mana,\\na shimmering wall of illusion.\\n \\nIf every Manalith\\nthat gave off this mana\\nwere captured,\\nthe palace would come down\\nto the earth...\\n \\nThe merfolk had become\\ntrusted allies by now.\\nKing {player} ordered them\\nto strike from under the water,\\ndrive out the Druids\\nand cut off\\nthe supply of mana...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The palace\\nof the fairy queen\\nfloated in midair,\\nwrapped in a veil of mana,\\na shimmering wall of illusion.\\n \\nIf every Manalith\\nthat gave off this mana\\nwere captured,\\nthe palace would come down\\nto the earth...\\n \\nThe merfolk had become\\ntrusted allies by now.\\nKing {player} ordered them\\nto strike from under the water,\\nslay the Druids\\nand cut off\\nthe supply of mana...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82AC8B",
@@ -117,7 +117,7 @@
    14
   ],
   "jp": "はるかな昔‥‥神話の時代に\\n妖精の王と魔獣の王とが\\n取り決めたと言われる\\n国境線の名残りの地\\n魔境門‥‥\\n \\nそこでアースリング軍を\\n待っていたのは\\nみずから命を絶って\\n輪廻転生し\\nマナを生み出しつづける\\n伝説的な怪鳥ガルーダの\\n羽ばたきであった。\\n \\n{player}王は\\n聖騎士を敵陣深く潜入させ\\nガルーダの死骸を\\nホーリーランスで\\n攻撃するよう命じた。\\n \\nアンデッド昇天の能力を持つ\\n聖なる武器ならば\\nガルーダの再生を防ぐことが\\nできるかもしれない‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "In the distant past,\\nin the age of myth,\\nthe king of the fairies\\nand the king of the demon beasts\\nare said to have agreed\\non a border.\\nIts last trace\\nis the Demon Gate...\\n \\nWhat awaited the army\\nof Earthling there\\nwas the beating of wings\\nof the legendary bird Garuda,\\nwhich takes its own life,\\nis born again,\\nand so creates mana\\nwithout end.\\n \\nKing {player} ordered\\nthe Paladin to slip deep\\nbehind the enemy's lines\\nand attack the carcass\\nof the Garuda\\nwith the Holy Lance.\\n \\nA holy weapon that lays\\nthe undead to rest\\nmight be able to keep\\nthe Garuda from being reborn...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "In the distant past,\\nin the age of myth,\\nthe king of the fairies\\nand the king of the demon beasts\\nare said to have agreed\\non a border.\\nIts last trace\\nis the Demon Gate...\\n \\nWhat awaited the army\\nof Earthling there\\nwas the beating of wings\\nof the monstrous bird of legend,\\nGaruda,\\nwhich takes its own life,\\nis born again,\\nand so creates mana\\nwithout end.\\n \\nKing {player} ordered\\nthe Paladin to slip deep\\nbehind the enemy's lines\\nand attack the carcass\\nof the Garuda\\nwith the Holy Lance.\\n \\nA holy weapon that lays\\nthe undead to rest\\nmight be able to keep\\nthe Garuda from being reborn...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82AE9C",
@@ -125,7 +125,7 @@
    15
   ],
   "jp": "ダゴンの中心部にそびえる\\n世界最大の火山\\nゲラン山。\\n \\n飛ぶことのできない者は\\n燃えさかる溶岩に焼かれ\\nダメージをうける。\\n \\nこの灼熱の海の中では\\nただドラゴンだけが平然と\\n歩き回ることができるのだ。\\n \\n{player}王は\\n溶岩台地のふもとの\\nマナリスの占領を急がせた。\\nドラゴンが現れるまえに\\n勝敗を決しなくては‥‥！\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "In the heart of Dagon towers\\nthe greatest volcano\\nin the world,\\nMount Geran.\\n \\nThose who can't fly\\nare burned by its blazing lava\\nand take damage.\\n \\nIn this scorching sea\\nonly dragons can walk about\\nas if nothing were amiss.\\n \\nKing {player} pressed his men\\nto capture the Manalith\\nat the foot of the lava plateau.\\nThe battle had to be decided\\nbefore the Dragon appeared!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "In the heart of Dagon towers\\nthe greatest volcano\\nin the world,\\nMount Geran.\\n \\nThose who cannot fly\\nare burned by its blazing lava\\nand take damage.\\n \\nIn this scorching sea\\nonly dragons can walk about\\nas if nothing were amiss.\\n \\nKing {player} pressed his men\\nto capture the Manalith\\nat the foot of the lava plateau.\\nThe battle had to be decided\\nbefore a dragon appeared...!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82AF74",
@@ -133,7 +133,7 @@
    16
   ],
   "jp": "溶岩台地を抜けるとそこは\\nいちめんに温泉がわきだす\\n火山峡谷であった。\\n \\n温泉につかっていると\\n空を飛ばないユニットは\\nライフが回復してしまう。\\nそれが味方だけならいいが\\n敵のユニットもまた‥‥\\n \\nはたしてこの谷は\\n極楽なのか\\nそれとも地獄なのか‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "Beyond the lava plateau\\nlay a volcanic gorge\\nwhere hot springs welled up\\non every side.\\n \\nAny unit that does not fly\\nrecovers its Life\\nwhile it bathes\\nin a hot spring.\\nAll very well\\nif only your friends do so,\\nbut enemy units can, too...\\n \\nWas this valley paradise?\\nOr was it hell...?\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "Beyond the lava plateau\\nlay a volcanic gorge\\nwhere hot springs welled up\\non every side.\\n \\nAny unit that does not fly\\nrecovers its Life\\nwhile it bathes\\nin a hot spring.\\nThis would be welcome\\nif it healed only allies,\\nbut enemy units, too...\\n \\nWas this valley paradise?\\nOr was it hell...?\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B023",
@@ -149,7 +149,7 @@
    18
   ],
   "jp": "アースリング遠征軍はついに\\nドラゴンの王が棲むという\\nゲラン山脈の奥地‥‥\\n竜のあぎととよばれる谷へ\\nたどりついた。\\n \\nダゴンは明確な国家ではなく\\n強い者が弱い者をしたがえて\\n勢力をもつにすぎない。\\n \\n{player}王は\\n竜王に会見し\\nその伝説的な威光によって\\n魔獣たちが同盟軍として\\nまとまることを願っていた。\\n \\nだが はたして竜王は\\n実在するのだろうか‥‥？\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The Earthling\\nexpeditionary force had at last\\nreached the remote depths\\nof the Geran Mountains,\\nwhere the king of the dragons\\nwas said to live...\\nthe valley known\\nas the Dragon's Maw.\\n \\nDagon is no true nation:\\nthe strong make the weak\\ntheir followers,\\nand that is all\\ntheir power is.\\n \\nKing {player} hoped\\nto meet the Dragon King.\\nUnder its legendary authority\\nthe demon beasts might unite\\nand join him as allies.\\n \\nBut did the Dragon King\\nreally exist...?\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The Earthling\\nexpeditionary force had at last\\nreached the remote depths\\nof the Geran Mountains,\\nwhere the king of the dragons\\nwas said to live.\\nThey had come to the valley\\nknown as the Dragon's Maw.\\n \\nDagon is no true nation:\\nthe strong merely\\nbend the weak to their will\\nand so hold power.\\n \\nKing {player} hoped\\nto meet the Dragon King.\\nUnder its legendary authority\\nthe demon beasts might unite\\nand join him as allies.\\n \\nBut did the Dragon King\\nreally exist...?\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B1B8",
@@ -157,7 +157,7 @@
    19
   ],
   "jp": "黄泉砂漠での放浪は\\n{player}王に\\n探索のたびの終わりを\\n決意させる結果となった。\\n \\n竜王との会見をあきらめ\\nベロボルグへの抜け道に\\n進路をとる‥‥\\n \\nだがそのとき\\n恐るべきドラゴンの咆哮が\\n大地をふるわせた。\\n \\n歩いた場所をことごとく\\n灼けただれた溶岩に変える\\nマグマドラゴン。\\n \\n偉大な竜王の末裔たちは\\nベロボルグに領地を荒らされ\\n人間に対する怒りと憎しみを\\n燃えたぎらせていた‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "After his wanderings\\nin the Yomi Desert,\\nKing {player} decided\\nthat it was time\\nto end his search.\\n \\nHe gave up on meeting\\nthe Dragon King\\nand set his course\\nfor a byway to Beloborg...\\n \\nBut at that moment\\nthe roar of a dreadful dragon\\nshook the earth.\\n \\nThe Magma Dragon,\\nwhich turns all ground\\nit walks on\\ninto searing lava.\\n \\nThe heirs\\nof the great Dragon King\\nhad seen their lands\\nravaged by Beloborg,\\nand they burned with anger\\nand hatred for humankind...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "After his wanderings\\nin the Yomi Desert,\\nKing {player} decided\\nthat it was time\\nto end his search.\\n \\nHe gave up on meeting\\nthe Dragon King\\nand set his course\\nfor a hidden path to Beloborg...\\n \\nBut at that moment\\nthe roar of a dreadful dragon\\nshook the earth.\\n \\nThe Magma Dragon,\\nwhich turns all ground\\nit walks on\\ninto searing lava.\\n \\nThe heirs\\nof the great Dragon King\\nhad seen their lands\\nravaged by Beloborg,\\nand they burned with anger\\nand hatred for humankind...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B2C1",
@@ -173,7 +173,7 @@
    21
   ],
   "jp": "{player}王は\\n街道から南方に大きく迂回し\\n大平原のただ中にそびえる\\nイーゲル山の山岳要塞を\\n攻略する進路を選んだ。\\n \\n複雑に入り組んだ\\n要塞山道の地形を利用すれば\\nわずかな兵で\\n敵の地上部隊の戦力を\\n分断できるだろう。\\n \\n勝利だけが\\n兵たちの心にしみついた\\n軍事大国ベロボルグへの\\n恐れをとりのぞく\\n唯一の妙薬となるのだ‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "King {player} left the road\\nand made a wide detour\\nto the south.\\nHe chose a route\\nthat led to the fortress\\non Mount Igel,\\nwhich towers in the middle\\nof the Great Plains.\\n \\nOn the winding paths\\nof the mountain stronghold,\\neven a few soldiers\\nshould be able to split\\nthe enemy's ground forces.\\n \\nFear of the military giant\\nBeloborg had soaked deep\\ninto the soldiers' hearts.\\nVictory alone\\nwould be the remedy\\nto drive it out...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "King {player} left the road\\nand made a wide detour\\nto the south.\\nHe chose a route\\nthat led to the fortress\\non Mount Igel,\\nwhich towers in the middle\\nof the Great Plains.\\n \\nOn the winding trails\\nof the fortress pass,\\neven a few soldiers\\nshould be able to split\\nthe enemy's ground forces.\\n \\nFear of the military giant\\nBeloborg had sunk deep\\ninto the soldiers' hearts.\\nVictory alone\\nwould be the remedy\\nto drive it out...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B497",
@@ -181,7 +181,7 @@
    22
   ],
   "jp": "ベロボルグの中央部に広がる\\n大平原‥‥\\n戦時でなければ\\nいちめんに作物が実り\\n家畜は悠然と\\n草をはんでいただろう。\\n \\nだがいまその平原では\\n広大な射程距離をほこる\\nカタパルト雷撃隊を従えた\\n雷神騎士団が\\n{player}王討伐のため\\n出撃の準備を\\n整えようとしている。\\n \\nかつて故郷を\\n踏みにじられた者と\\n踏みにじった者との戦いは\\n期せずして復讐の戦いに\\nなっていくのだった‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "In the center of Beloborg\\nspread the Great Plains...\\nIf not for the war,\\ncrops would be ripening\\nas far as the eye could see,\\nand cattle would be\\ngrazing at their leisure.\\n \\nBut now, on those plains,\\nthe Knights of Thunder\\nand their lightning\\nCatapult corps\\nwith its enormous range\\nwere making ready\\nto ride out\\nand slay King {player}.\\n \\nThose whose homeland\\nhad once been trampled\\nand those who had trampled it...\\nWithout anyone wishing it,\\ntheir battle was becoming\\na battle of revenge...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "In the center of Beloborg\\nspread the Great Plains...\\nIf not for the war,\\ncrops would be ripening\\nas far as the eye could see,\\nand cattle would be\\ngrazing at their leisure.\\n \\nBut now, on those plains,\\nthe Knights of the Thunder God\\nand their lightning\\nCatapult corps\\nwith its enormous range\\nwere making ready\\nto ride out\\nand slay King {player}.\\n \\nThose whose homeland\\nhad once been trampled\\nand those who had trampled it...\\nWithout anyone wishing it,\\ntheir battle was becoming\\na battle of revenge...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B59B",
@@ -197,7 +197,7 @@
    24
   ],
   "jp": "山脈のふもとに横たわる\\n白く巨大な\\n石造りの竜‥‥\\nこれこそが\\n宿敵ベロボルグの帝都\\nドラーヒェンシュタイン城の\\n偉容であった。\\n \\nもしこの壮麗な城に\\n弱点があるとすれば\\nそれは あまりにも\\n巨大すぎることのみである。\\n \\n{player}王は\\n敵を城の正面に引きつけ\\n守りの薄い右手から\\n占領部隊を潜入させて\\nマナの供給を絶つ\\n作戦をとった‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "Stretched out at the foot\\nof the mountains\\nlay a dragon of stone,\\nwhite and gigantic...\\nThis was the majestic sight\\nof Drachenstein Castle,\\nthe imperial capital\\nof the sworn enemy Beloborg.\\n \\nIf this magnificent castle\\nhad a weakness,\\nit was only\\nthat it was far too big.\\n \\nKing {player} planned\\nto draw the enemy\\nto the front of the castle\\nwhile his capturing units\\nslipped in from the right,\\nwhere the guard was thin,\\nand cut off\\nthe supply of mana...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "Stretched out at the foot\\nof the mountains\\nlay a dragon of stone,\\nwhite and gigantic...\\nThis was the majestic sight\\nof Drachenstein Castle,\\nthe imperial capital\\nof the sworn enemy Beloborg.\\n \\nIf this magnificent castle\\nhad a weakness,\\nit lay only\\nin its overwhelming size.\\n \\nKing {player} planned\\nto draw the enemy\\nto the front of the castle\\nwhile his capturing units\\nslipped in from the right,\\nwhere the guard was thin,\\nand cut off\\nthe supply of mana...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B753",
@@ -205,7 +205,7 @@
    25
   ],
   "jp": "不滅とうたわれた\\nベロボルグの帝都は\\n陥落した。\\n \\nだが皇帝に絶対の忠誠を誓う\\nドラゴン騎士団は\\n和平交渉を拒絶。\\n決戦の場を求めて\\n城内にたてこもった。\\n \\n{player}王は\\nわずかだが選りすぐりの\\n手勢を引き連れ\\n決戦の場に進んでいく。\\n \\nいまは死を望む者たちと\\n戦場でしか通じぬ言葉で\\n語りあうために。\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The capital of Beloborg,\\nsung of as indestructible,\\nhad fallen.\\n \\nBut the Dragon Knights,\\nwho had sworn absolute loyalty\\nto the emperor,\\nrejected all talk of peace.\\nThey shut themselves up\\ninside the castle,\\nseeking a place\\nfor the final battle.\\n \\nKing {player}\\ntook a few hand-picked men\\nand walked on\\nto the place of decision.\\n \\nTo speak\\nwith those who wished to die,\\nin a language understood\\nonly on the battlefield.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The imperial capital\\nof Beloborg,\\nhailed as indestructible,\\nhad fallen.\\n \\nBut the Dragon Knights,\\nwho had sworn absolute loyalty\\nto the emperor,\\nrejected all talk of peace.\\nThey shut themselves up\\ninside the castle,\\nseeking a place\\nfor the final battle.\\n \\nKing {player}\\ntook a few hand-picked troops\\nand walked on\\nto the place of decision.\\n \\nTo speak\\nwith those who now wished to die,\\nin a language understood\\nonly on the battlefield.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B830",
@@ -221,7 +221,7 @@
    27
   ],
   "jp": "ガルガムン軍の最大の弱点は\\nマナリスを\\n占領できないことにある。\\n \\nそう見破った\\n{player}王は\\n勝利を予感しながら\\n死者の国の奥地へと\\n進んでいった。\\n \\nだが広大な戦場では\\nマナの供給源である\\nいけにえ隊を倒すまでに\\n時間がかかってしまう。\\n \\n迷い込めば 二度と\\nこの世へは還れぬという\\n氷の森‥‥\\nそこには新たな絶望が\\n{player}王を\\n待ちかまえているのだった。\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The greatest weakness\\nof the army of Gargamun\\nis that it can't capture\\nManaliths.\\n \\nHaving seen through this,\\nKing {player}\\nfelt that victory was near\\nas he marched on\\ninto the depths\\nof the land of the dead.\\n \\nBut on this vast battlefield\\nit would take time\\nto defeat the Sacrifices,\\nthe enemy's source of mana.\\n \\nA forest of ice\\nfrom which, they say,\\nnone who go astray\\never return to this world...\\nThere a new despair\\nlay in wait\\nfor King {player}.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The greatest weakness\\nof the army of Gargamun\\nis that it cannot capture\\nManaliths.\\n \\nHaving seen through this,\\nKing {player}\\nfelt that victory was near\\nas he marched on\\ninto the depths\\nof the land of the dead.\\n \\nBut on this vast battlefield\\nit would take time\\nto defeat the Sacrifices,\\nthe enemy's source of mana.\\n \\nA forest of ice\\nfrom which, they say,\\nnone who go astray\\never return to this world...\\nThere a new despair\\nlay in wait\\nfor King {player}.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82BA12",
@@ -245,7 +245,7 @@
    30
   ],
   "jp": "破滅竜ヨルムンガンドが\\nこの世にはじめて\\nその姿を現したと伝えられる\\n大いなる奈落‥‥\\n冥界とこの世をつなぐ\\n暗黒の風穴‥‥\\n \\nその正体は\\n極北の地にそびえたつ\\n死火山ニフルガップの\\n巨大カルデラであった。\\n \\nそのふちにたどりつき\\n伝説の奈落の奥底を\\n覗きこんだ{player}王は\\n地の底から\\n死皇帝の居城を飛び立った\\n飛行ユニットが\\nぞくぞくと飛来するのを\\n目撃する‥‥\\n \\n幻獣旅団は\\nいよいよ\\nその長い戦いの旅の\\n終わりの地に\\n近づこうとしていた‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The Great Abyss,\\nwhere Jormungand,\\nthe Dragon of Ruin,\\nis said to have first\\nappeared in this world...\\nThe dark wind cave\\nthat joins the underworld\\nto the world of the living...\\n \\nIn truth it was the giant caldera\\nof the dead volcano Niflgap,\\ntowering in the far north.\\n \\nKing {player} reached its rim\\nand looked down into the depths\\nof the legendary abyss.\\nThen he saw flying units\\nrise from the bowels\\nof the earth.\\nOne after another they came,\\nfrom the castle\\nof the Death Emperor...\\n \\nAt long last\\nthe Genjuu Ryodan\\nwas drawing near\\nto the land where its long\\njourney of battles\\nwould end...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The Great Abyss,\\nwhere Jormungand,\\nthe Dragon of Ruin,\\nis said to have first\\nappeared in this world...\\nThe black, wind-swept cavern\\nthat joins the underworld\\nto the world of the living...\\n \\nIn truth it was the giant caldera\\nof the dead volcano Niflgap,\\ntowering in the far north.\\n \\nKing {player} reached its rim\\nand looked down into the depths\\nof the legendary abyss.\\nThen he saw flying units\\nrise from the bowels\\nof the earth.\\nOne after another they came,\\nfrom the castle\\nof the Death Emperor...\\n \\nAt long last\\nthe Genjuu Ryodan\\nwas drawing near\\nto the land where its long\\njourney of battles\\nwould end...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82BCFA",
@@ -253,7 +253,7 @@
    31
   ],
   "jp": "冥界へとつづく深淵を\\n降りていく‥‥\\n \\nどこまでも\\nどこまでも‥‥\\n \\n{player}王はついに\\n大穴の奥底で暗く輝く\\n凍てついた宮殿を見た。\\n \\nまさしくこの場所こそ\\n死皇帝スカルカイザーが\\n君臨する\\n死都ガルガムンである。\\n \\n選りすぐりのユニット\\n経験、知識、ひらめき‥‥\\n生きる者たちの持つ\\nすべてを出しつくさなければ\\n勝ち目はないだろう‥‥\\n \\nだがこの戦いに\\n勝利しなければ\\nすべてが\\n無に帰してしまうのだ。\\n \\n{player}王のまなざしは\\n凍てついた闇を焦がす\\n炎のごとく\\n爛々と輝くのだった‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "Down they went\\ninto the chasm that leads\\nto the underworld...\\n \\nDown, down,\\never further down...\\n \\nAt the bottom of the great pit\\nKing {player} at last saw\\na frozen palace,\\nglowing darkly.\\n \\nThis was the place\\nwhere the Death Emperor\\nSkull Kaiser reigned:\\nGargamun, city of the dead.\\n \\nHand-picked units,\\nexperience, knowledge,\\nflashes of genius...\\nUnless they gave everything\\nthat living beings have,\\nthey would stand no chance...\\n \\nBut if they did not\\nwin this battle,\\neverything\\nwould come to nothing.\\n \\nLike a flame that sears\\nthe frozen darkness,\\nthe eyes of King {player}\\nshone fiercely...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "Down they went\\ninto the chasm that leads\\nto the underworld...\\n \\nDown, down,\\never further down...\\n \\nAt the bottom of the great pit\\nKing {player} at last saw\\na frozen palace,\\nglowing darkly.\\n \\nThis was the place\\nwhere the Death Emperor\\nSkull Kaiser reigned:\\nGargamun, city of the dead.\\n \\nHand-picked units,\\nexperience, knowledge,\\ninspiration...\\nUnless they gave everything\\nthat living beings have,\\nthey would stand no chance...\\n \\nBut if they did not\\nwin this battle,\\neverything\\nwould come to nothing.\\n \\nLike a flame that sears\\nthe frozen darkness,\\nthe eyes of King {player}\\nshone fiercely...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82BE37",
@@ -261,7 +261,7 @@
    32
   ],
   "jp": "運命の時は来た。\\n \\nついに\\n生者の王と\\n死者の王とが\\n世界の命運を賭けて\\n剣をまじえる日が来たのだ。\\n \\n死は\\n生命あるもの\\nすべての上に君臨する\\n絶対の力である。\\nそのすべての死の上に\\n王として君臨する者\\nそれが死皇帝であった。\\n \\nだが死にうち勝つことが\\n不可能ならば\\nそもそもここに\\nたどりつくことなど\\nできなかったはずだ。\\n \\nすでに奇跡は\\nはじまっている。\\n{player}王は\\n雄叫びをあげるかのごとく\\n叫んだ。\\n \\n生命あるものたちよ！\\nこの奇跡を\\n完結せよ！\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The hour of destiny had come.\\n \\nThe day had come at last\\nwhen the king of the living\\nand the king of the dead\\nwould cross swords\\nfor the fate of the world.\\n \\nDeath is the absolute power\\nthat reigns\\nover all living things.\\nAnd the one who reigned as king\\nover all those deaths\\nwas the Death Emperor.\\n \\nBut if it were impossible\\nto triumph over death,\\nthey could never even\\nhave come this far.\\n \\nThe miracle\\nhas already begun.\\nKing {player} cried out\\nas if he were roaring\\na battle cry:\\n \\nAll you living things!\\nBring this miracle\\nto its completion!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The hour of destiny had come.\\n \\nThe day had come at last\\nwhen the king of the living\\nand the king of the dead\\nwould cross swords\\nfor the fate of the world.\\n \\nDeath is the absolute power\\nthat reigns\\nover all living things.\\nAnd the one who reigned as king\\nover all those deaths\\nwas the Death Emperor.\\n \\nBut if it were impossible\\nto triumph over death,\\nthey could never even\\nhave come this far.\\n \\nThe miracle\\nhas already begun.\\nKing {player} cried out\\nas if he were roaring\\na battle cry:\\n \\nO all you who live!\\nBring this miracle\\nto its completion!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82BF6A",

@@ -54,7 +54,7 @@
    7
   ],
   "jp": "へいしを マナリスまであるかせて\\nマナリスを せんりょうします。",
-  "en": "Let's walk the Soldier to the\\nManalith and capture the Manalith."
+  "en": "Let's walk the Soldier to the\\nManalith and capture it."
  },
  {
   "id": "85B7DC",
@@ -70,7 +70,7 @@
    9
   ],
   "jp": "へいしをえらび せんりょうを\\nつづけさせます。",
-  "en": "Choose the Soldier and let it go on\\ncapturing."
+  "en": "Choose the Soldier and continue the\\ncapture."
  },
  {
   "id": "85B852",
@@ -94,7 +94,7 @@
    12
   ],
   "jp": "ユニットが てきとぶつかると\\n{hi}たたかう{normal}コマンドが\\nつかえるように なります。",
-  "en": "When a unit runs into an enemy, you\\ncan use the {hi}Fight{normal} command."
+  "en": "When a unit comes up against an\\nenemy, you can use the {hi}Fight{normal}\\ncommand."
  },
  {
   "id": "85B8DF",

@@ -18,7 +18,7 @@ openings	px	248x0	work/qa/shots/openings.png	story font, centred, scrolls
 scenario	px	248x0	work/qa/shots/scenario.png	story font, centred, scrolls
 skills	px	104x1	work/qa/shots/skills.png	stats screen
 status	px	38x1	work/qa/shots/status.png	last column of the unit list
-terrain	px	46x1	work/qa/shots/terrain.png	panel of the battle map, inside its frame; battle test 12 cells
+terrain	px	47x1	work/qa/shots/terrain.png	panel of the battle map, inside its frame; battle test 12 cells
 tutorial	px	192x4	work/qa/shots/tutorial.png	4 lines on screen, {page} waits for a button
 unit_descriptions	px	192x5	work/qa/shots/unit_descriptions.png	stats screen, description box
 label_units_gained	px	80x1	work/qa/shots/label_units_gained.png	map info before a battle, over the units that joined there
@@ -85,6 +85,6 @@ window_38	px	104x3	work/qa/shots/window_38.png
 window_39	px	104x3	work/qa/shots/window_39.png	
 window_3A	px	192x3	work/qa/shots/window_3A.png	
 window_3B	px	72x1	work/qa/shots/window_3B.png	
-window_3C	px	56x3	work/qa/shots/window_3C.png	
+window_3C	px	88x3	work/qa/shots/window_3C.png	
 window_3D	px	192x2	work/qa/shots/window_3D.png	
 window_3E	px	192x2	work/qa/shots/window_3E.png	stats screen, under an attack's effect

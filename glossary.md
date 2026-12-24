@@ -13,7 +13,9 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 ## Style rules
 - Punctuation: 「」 -> "...", ・・・ and ‥‥ -> ..., ！？ -> !?. No `...!` after every line: keep the pause where the Japanese has it.
 - Scenario, openings, ending: a storyteller's voice, past tense, solemn, short centred lines. No contractions.
-- Unit and movement descriptions: a manual that enjoys itself; present tense; "it" for beasts, "they" for corps and people.
+- Unit and movement descriptions: a manual that enjoys itself; present tense; "it" for beasts, weapons and the undead,
+  "they" for corps and people, "she/her" where the Japanese shows a woman (Medusa, Banshee, Succubus, Green Diva).
+  Attack names have capitals and no article: Black Flame, its Water Gun.
 - Tutorial: friendly teacher, "you", contractions allowed. {hi}..{normal} marks the same term as the Japanese.
 - Messages: full short sentences with the punctuation of the Japanese.
 - Terms the interface shows on buttons keep their capital: Summon, Resupply All, End, Save.

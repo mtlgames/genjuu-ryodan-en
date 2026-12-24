@@ -62,7 +62,7 @@
    8
   ],
   "jp": "空中に 浮かんだじょうたいで\\n地上近くを移動する。\\n悪路を苦にしないのは長所だが\\n地形効果を あまり受けないのが短所。",
-  "en": "Floats just above the ground. The\\ngood side: rough terrain doesn't\\nslow it down. The bad side: it gets\\nlittle terrain bonus."
+  "en": "Floats just above the ground. Rough\\nterrain doesn't slow it down, but in\\nreturn it gets little terrain bonus."
  },
  {
   "id": "85BEE3",
@@ -102,7 +102,7 @@
    13
   ],
   "jp": "地上を歩いて 移動する。\\n水の上は歩けないが あさせや荒れ地 \\n氷などの悪路は あるていど歩ける。",
-  "en": "Moves over the ground on foot. It\\ncan't walk on water, but copes\\nfairly well with shallows, barrens,\\nice and other rough ground."
+  "en": "Moves over the ground on foot. It\\ncan't walk on water, but can cross\\nshallows, barrens, ice and other\\nrough ground to a degree."
  },
  {
   "id": "85C03C",
@@ -110,7 +110,7 @@
    14
   ],
   "jp": "ふくらませれば 飛行ユニットに\\n着陸すれば 歩行ユニットに\\n変形することができる。",
-  "en": "Inflated, it transforms into a flying\\nunit; landed, into a walking unit."
+  "en": "Inflate it and it becomes a flying\\nunit; land it and it becomes a\\nwalking unit."
  },
  {
   "id": "85C06A",
@@ -118,6 +118,6 @@
    15
   ],
   "jp": "こぎだせば船移動に\\nかつげば歩行移動に\\n変形して移動タイプを\\n変えることができる。",
-  "en": "Launched, it moves like a ship;\\ncarried, it moves on foot. By\\ntransforming it can change its\\nmovement type."
+  "en": "Launch it to move like a ship, or\\ncarry it to move on foot: by\\ntransforming it changes its\\nmovement type."
  }
 ]

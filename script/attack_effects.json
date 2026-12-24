@@ -37,7 +37,7 @@
    4
   ],
   "jp": "直接ダメージ攻撃\\n再生ユニットを昇天させる",
-  "en": "Direct damage attack\\nLays rising units to rest"
+  "en": "Direct damage attack\\nLays units that rise again to rest"
  },
  {
   "id": "85B348",
@@ -133,7 +133,7 @@
    16
   ],
   "jp": "間接ダメージ攻撃\\n再生ユニットを昇天させる",
-  "en": "Indirect damage attack\\nLays rising units to rest"
+  "en": "Indirect damage attack\\nLays units that rise again to rest"
  },
  {
   "id": "85B497",
@@ -181,7 +181,7 @@
    22
   ],
   "jp": "ステータス回復行動",
-  "en": "Action that cures status ailments"
+  "en": "Cures status ailments"
  },
  {
   "id": "85B50C",
@@ -197,7 +197,7 @@
    24
   ],
   "jp": "ステータス回復呪文\\n射程範囲内の味方全員を回復できる",
-  "en": "Spell that cures status ailments\\nHeals all friendly units in range"
+  "en": "Spell that cures status ailments\\nCures all friendly units in range"
  },
  {
   "id": "85B543",
@@ -221,7 +221,7 @@
    27
   ],
   "jp": "最大４００マナを生み出す\\n生き返るたびに 生み出すマナがふえていく",
-  "en": "Creates up to 400 mana\\nCreates more after each rebirth"
+  "en": "Creates up to 400 mana\\nThe amount grows with each rebirth"
  },
  {
   "id": "85B594",
@@ -253,7 +253,7 @@
    31
   ],
   "jp": "直接ダメージ呪文\\n再生ユニットを昇天させる",
-  "en": "Direct damage spell\\nLays rising units to rest"
+  "en": "Direct damage spell\\nLays units that rise again to rest"
  },
  {
   "id": "85B603",
@@ -277,6 +277,6 @@
    34
   ],
   "jp": "ステータス回復行動\\n射程範囲内の味方全員を回復できる",
-  "en": "Action that cures status ailments\\nHeals all friendly units in range"
+  "en": "Cures the status ailments of\\nall friendly units in range"
  }
 ]

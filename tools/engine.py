@@ -50,7 +50,10 @@ CENTRED = {
 }
 FRAMES |= CENTRED
 FRAMES |= {f: (10, (0x00, 0x08)) for f in (*range(0x00, 0x04), *range(0x10, 0x14))} | {f: (9, (0x1A,)) for f in range(0x24, 0x28)}
-FRAME_COUNT = 0x3C  # 35-37 are empty; 38-3B, window 3C in each corner of the map, keep their 10 cells
+FRAMES |= {f: (14, (0x3C,)) for f in range(0x38, 0x3C)}  # in each corner of the map
+RIGHT = {0x39: 0x2D, 0x3B: 0x2F}  # frames at the right edge, now from column $11, and their cursor: its x list was all $A0,
+RIGHT_CURSOR = 0xB2DC, 0xB152     # shared with other menus; there is one of $80
+FRAME_COUNT = 0x3C  # 35-37 are empty
 START = {0x0C: 1}  # windows whose text starts in another cell than the Japanese
 
 # --- where things go
@@ -186,6 +189,11 @@ def windows(rom, out):
         tops.append(put(pack([put(pack(row)) for row in rows])))
         if f in CENTRED:
             out[off(0x81973B) + 2 * f] = (32 - cells) // 2
+        if f in RIGHT:
+            out[off(0x81973B) + 2 * f] = 0x11
+            at, (old, new) = 0x81B006 + 4 * RIGHT[f], RIGHT_CURSOR
+            assert word(at) == old and word(0x810000 | new) == 0x80
+            out[off(at):off(at) + 2] = new.to_bytes(2, "little")
     data[:FRAME_COUNT * 2] = pack(tops)[:-2]
     if FRAMES_AT + len(data) > FRAMES_END:
         raise ValueError(f"the window frames take {len(data)} bytes")
