@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release is next; phase 8 (QA in the emulator) is done: its check in `docs/status.json` exits 0 (2026-12-25), 322
-  sheets judged, none open. What was accepted and why: end of `docs/polish.md`, standing non-bugs in `docs/visual-qa-brief.md`.
+- **Phase:** 9 (release) is done: `release/Genjuu_Ryodan_EN_v1.0.zip` is built and verified (its check in `docs/status.json` exits 0,
+  2026-12-25). Publishing is the user's step. 322 sheets of the tour judged, none open. What was accepted and why: end of `docs/polish.md`, standing non-bugs in `docs/visual-qa-brief.md`.
 - **Done:** phase 0 (setup): wiring, Mesen (MesenCE qa-3) and asar 1.91, smoke route to the save-slot menu. Doctor passes, the guard
   blocks the in-session canary, and Enter = Start works in the Mesen window (keys in `tools/emu-config/`).
 - **Done:** phase 1 (recon): no earlier patch found; encoding, control codes, pointer and name tables, free-space candidates in
@@ -44,7 +44,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   sheets keep their verdicts.
 - **Changing a text:** write JP/EN pairs through `tools/batches.py fix`, then `batches.py lint`, `fit.py`, build. `{goto:nn}` puts the
   pen on cell nn. `label_name_entry_bottom` stays empty.
-- **Next:** phase 9: `tools/release.py --version X.Y` (patch, readme, zip), verified; publishing stays with the user.
+- **Next:** the user publishes `release/Genjuu_Ryodan_EN_v1.0.zip` (agents never do). After any later change: the QA round above, then
+  `tools/release.py --version X.Y` builds and checks a new zip (`release/` is not in git).
 - **Speed:** a text takes longer to draw than in Japanese; with the oversized markers the demo battle runs about 4% longer.
 - **Not covered by the debug tool:** the scenario stubs of maps 33-35 (the game never draws them).
 - **Still guesses:** the free WRAM of the engine (seeded and toured, `pads_battle` too), the code that reads the ending string at $82:D979, the meaning of the map
