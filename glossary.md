@@ -126,8 +126,9 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | いけにえたい/生けにえ隊/いけにえ隊 | Sacrifices/Sacrifice | | maidens who give themselves for mana | |
 | おにび/鬼火 | Will-o'-Wisp | | | |
 | マグマドラゴン | Magma Dragon | | | |
-| アースリング神官/ベロボルグ神官/ノアトゥーン神官/ダゴン神官/ガルガムン神官 | Cleric | | guards a building in the capture scene; the flag beside the name shows the kingdom, and only 72 pixels are free | |
-| マナリス神官 | Mana Cleric | | | |
+| マナリス神官 | Manalith Priest | | the 神官 guard a building in the capture scene | |
+| 外伝 | Side Story | | mode board (tiles) | |
+| フリープレイ | Free Play | | mode board (tiles) | |
 
 ## Terms
 | JP | EN | max | notes | Avoid |

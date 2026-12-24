@@ -21,7 +21,7 @@
    2
   ],
   "jp": "幻魚島はその名のごとく\\n大きな魚の形をした島である。\\n背ビレの部分のマナリスは\\nその正面の山に守備部隊をおけば\\n敵の手から守りやすい。\\nだが胸ビレ部分のマナリスは\\nおそらく敵に占領されてしまう。\\n \\n{player}王は\\n胸ビレの手前にある森の中に\\n兵士を集結させ\\n森の地形効果をつかって\\n敵の攻撃をしのぎながら\\nマナリスを攻略する\\n作戦をとった‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "True to its name,\\nPhantom Fish Isle\\nhas the shape of a great fish.\\nThe Manalith on its dorsal fin\\nis easy to defend:\\npost a garrison\\non the mountain before it.\\nBut the Manalith\\non its pectoral fin\\nwill most likely\\nbe captured by the enemy.\\n \\nKing {player}\\ngathered his soldiers\\nin the forest\\nbefore the pectoral fin.\\nThere the terrain would help them\\nweather the enemy's attacks\\nwhile they took the Manalith.\\nThat was his plan...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "True to its name,\\nPhantom Fish Isle\\nhas the shape of a great fish.\\nThe Manalith on its dorsal fin\\nis easy to defend\\nwith a garrison\\non the mountain before it.\\nBut the Manalith\\non its pectoral fin\\nwill most likely\\nbe captured by the enemy.\\n \\nKing {player}\\ngathered his soldiers\\nin the forest\\nbefore the pectoral fin.\\nThere the terrain would help them\\nweather the enemy's attacks\\nwhile they took the Manalith.\\nThat was his plan...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A3C1",
@@ -101,7 +101,7 @@
    12
   ],
   "jp": "妖精女王の住む宮殿は\\nゆらめく幻の壁\\nマナのベールに包まれて\\n空中に浮かんでいた。\\n \\nマナを放出している\\nマナリスをすべて占領すれば\\n宮殿は地上へ降りてくる‥‥\\n \\n{player}王は\\nいまや心強い味方となった\\n人魚たちに\\n水の中からの奇襲で\\nドルイド僧を退治し\\nマナの供給を絶つ\\n作戦を命じるのだった‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The palace\\nof the fairy queen\\nfloated in midair,\\nwrapped in a veil of mana,\\na shimmering wall of illusion.\\n \\nIf every Manalith\\nthat gave off this mana\\nwere captured,\\nthe palace would come down\\nto the earth...\\n \\nThe merfolk had become\\ntrusted allies by now.\\nKing {player} ordered them\\nto strike from under the water,\\nslay the Druids\\nand cut off\\nthe supply of mana...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The palace\\nof the fairy queen\\nfloated in midair,\\nwrapped in a veil of mana,\\na shimmering wall of illusion.\\n \\nIf every Manalith\\nthat gave off this mana\\nwere captured,\\nthe palace would come down\\nto the earth...\\n \\nThe Mermaids had become\\ntrusted allies by now.\\nKing {player} ordered them\\nto strike from under the water,\\nslay the Druids\\nand cut off\\nthe supply of mana...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82AC8B",
@@ -117,7 +117,7 @@
    14
   ],
   "jp": "はるかな昔‥‥神話の時代に\\n妖精の王と魔獣の王とが\\n取り決めたと言われる\\n国境線の名残りの地\\n魔境門‥‥\\n \\nそこでアースリング軍を\\n待っていたのは\\nみずから命を絶って\\n輪廻転生し\\nマナを生み出しつづける\\n伝説的な怪鳥ガルーダの\\n羽ばたきであった。\\n \\n{player}王は\\n聖騎士を敵陣深く潜入させ\\nガルーダの死骸を\\nホーリーランスで\\n攻撃するよう命じた。\\n \\nアンデッド昇天の能力を持つ\\n聖なる武器ならば\\nガルーダの再生を防ぐことが\\nできるかもしれない‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "In the distant past,\\nin the age of myth,\\nthe king of the fairies\\nand the king of the demon beasts\\nare said to have agreed\\non a border.\\nIts last trace\\nis the Demon Gate...\\n \\nWhat awaited the army\\nof Earthling there\\nwas the beating of wings\\nof the monstrous bird of legend,\\nGaruda,\\nwhich takes its own life,\\nis born again,\\nand so creates mana\\nwithout end.\\n \\nKing {player} ordered\\nthe Paladin to slip deep\\nbehind the enemy's lines\\nand attack the carcass\\nof the Garuda\\nwith the Holy Lance.\\n \\nA holy weapon that lays\\nthe undead to rest\\nmight be able to keep\\nthe Garuda from being reborn...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "In the distant past,\\nin the age of myth,\\nthe king of the fairies\\nand the king of the demon beasts\\nare said to have agreed\\non a border.\\nIts last trace\\nis the Demon Gate...\\n \\nWhat awaited the army\\nof Earthling there\\nwas the beating of wings\\nof the monstrous bird of legend,\\nGaruda,\\nwhich takes its own life,\\nis born again,\\nand so creates mana\\nwithout end.\\n \\nKing {player} ordered\\nthe Paladin to slip deep\\nbehind the enemy's lines\\nand attack the carcass\\nof Garuda\\nwith the Holy Lance.\\n \\nA holy weapon that lays\\nthe undead to rest\\nmight be able to keep\\nGaruda from being reborn...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82AE9C",
@@ -261,7 +261,7 @@
    32
   ],
   "jp": "運命の時は来た。\\n \\nついに\\n生者の王と\\n死者の王とが\\n世界の命運を賭けて\\n剣をまじえる日が来たのだ。\\n \\n死は\\n生命あるもの\\nすべての上に君臨する\\n絶対の力である。\\nそのすべての死の上に\\n王として君臨する者\\nそれが死皇帝であった。\\n \\nだが死にうち勝つことが\\n不可能ならば\\nそもそもここに\\nたどりつくことなど\\nできなかったはずだ。\\n \\nすでに奇跡は\\nはじまっている。\\n{player}王は\\n雄叫びをあげるかのごとく\\n叫んだ。\\n \\n生命あるものたちよ！\\nこの奇跡を\\n完結せよ！\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The hour of destiny had come.\\n \\nThe day had come at last\\nwhen the king of the living\\nand the king of the dead\\nwould cross swords\\nfor the fate of the world.\\n \\nDeath is the absolute power\\nthat reigns\\nover all living things.\\nAnd the one who reigned as king\\nover all those deaths\\nwas the Death Emperor.\\n \\nBut if it were impossible\\nto triumph over death,\\nthey could never even\\nhave come this far.\\n \\nThe miracle\\nhas already begun.\\nKing {player} cried out\\nas if he were roaring\\na battle cry:\\n \\nO all you who live!\\nBring this miracle\\nto its completion!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The hour of destiny had come.\\n \\nThe day had come at last\\nwhen the king of the living\\nand the king of the dead\\nwould cross swords\\nfor the fate of the world.\\n \\nDeath is the absolute power\\nthat reigns\\nover all living things.\\nAnd the one who reigned as king\\nover all those deaths\\nwas the Death Emperor.\\n \\nBut if it were impossible\\nto triumph over death,\\nthey could never even\\nhave come this far.\\n \\nThe miracle\\nhas already begun.\\nKing {player} cried out\\nas if he were roaring\\na battle cry:\\n \\nAll you who live!\\nMake this miracle\\ncomplete!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82BF6A",

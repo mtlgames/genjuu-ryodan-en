@@ -46,7 +46,6 @@ S.controls_save = then_play(S.controls, { 0x0531, 40, "left" }, { 0x0531, 20, "a
 S.sound_test = { go = 0x0800 }
 S.battle_test = { go = 0x0900 }  -- leftover debug menu: any two units, attacks and terrains
 S.battle_scene = then_play(S.battle_test, { 0x0901, 30, "a" })
-S.battle_scene_priest = then_play(S.battle_test, { 0x0901, 30, "1518=4D,4F 151A=00,00 151C=0A,0A" }, { 0x0901, 10, "a" })
 S.battle_scene_wide =then_play(S.battle_test, { 0x0901, 30, "1518=3D,4B 151A=65,67 151C=0A,0A" }, { 0x0901, 10, "a" })  -- the widest names
 
 -- between battles

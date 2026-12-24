@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 5. Engine spike and marker build, done; phase 6 (translate) is next. Last build: English engine with filler text
-  (2026-12-25), smoke passes.
+- **Phase:** 7. Insert, fit, check is next; phase 6 (translate) is done. Last build: all text and graphics text in English
+  (2026-12-25).
 - **Done:** phase 0 (setup): wiring, Mesen (MesenCE qa-3) and asar 1.91, smoke route to the save-slot menu. Doctor passes, the guard
   blocks the in-session canary, and Enter = Start works in the Mesen window (keys in `tools/emu-config/`).
 - **Done:** phase 1 (recon): no earlier patch found; encoding, control codes, pointer and name tables, free-space candidates in
@@ -21,13 +21,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `docs/re/english-engine.md`; fonts: `docs/fonts.md`). Windows are up to 26 cells wide, text is relocated, variables and names
   are drawn at their real width. The marker build shows every string id, the demo battle plays without flashing frames, and
   `docs/boxes.tsv` has pixels, lines and a shot for all 87 text groups; `tools/fit.py` checks `en` against it.
-- **Next:** phase 6: fill `glossary.md` (still the template), then translate `script/*.json` to the budgets of `fit.py --budgets`.
-- **For phase 6:** `{goto:nn}` puts the pen on cell nn: use it for columns and for "No" on the choice bar. Tight fields: terrain and
-  status 40 px, commands and kingdoms 56, units, attacks and movement types 64; unit names on the stats screen 18 letters.
-  `attack_ranges` is "(1)", "(2-3)": copy the codes. `label_name_entry_bottom` stays empty. The B3 dash in `kingdoms` 02 decodes
-  as `－`: read it as ー. A text without `en` shows its slot and a filler in the normal build.
-- **For the graphics phase:** still Japanese, all tiles: the kana grid of the name entry (its codes have to become letters too),
-  the battle map's command buttons, マナ, マリョク and 日, the unit list's and result screen's labels, settings, buttons, banners.
+- **Done:** phase 6 (translate): all 752 entries (`batches.py lint`: 0 problems), reviewed per batch and per chapter
+  (`work/qa/story/`); rulings in `glossary.md`, plot in `docs/synopsis.md`. All graphics text is redrawn by `tools/gfx.py` during
+  the build (survey and scenes: `docs/re/graphics.md`); the kanji logo on the title stays (D5).
+- **Changing a text:** write JP/EN pairs through `tools/batches.py fix`, then `batches.py lint`, `fit.py`, build. `{goto:nn}` puts the
+  pen on cell nn. `label_name_entry_bottom` stays empty.
+- **Next:** phase 7: tick `docs/polish.md`, write the one-command check (lint, control codes, `romdiff.py` ranges), then phase 8.
+- **For phase 8:** look at the unit panel on the battle map: the name frame covers the start of "Mana:" and "Magic:" (the longest
+  Japanese names did too). The `demo_battle` scene is a capture. Still to play: a battle between two pads.
 - **Speed:** a text takes longer to draw than in Japanese; with the oversized markers the demo battle runs about 4% longer.
 - **Not covered by the debug tool:** the scenario stubs of maps 33-35 (the game never draws them), battles between two pads.
 - **Still guesses:** the free WRAM of the engine (seeded and toured, not proven for battles between two pads), the code that reads the ending string at $82:D979, the meaning of the map

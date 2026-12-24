@@ -214,7 +214,7 @@
    24
   ],
   "jp": "石化しています！",
-  "en": "Turned to stone!"
+  "en": "It's turned to stone!"
  },
  {
   "id": "85C8FE",
@@ -286,7 +286,7 @@
    35
   ],
   "jp": "{name:05A00A}が\\nいっしょに たたかいたいと\\nいっています！",
-  "en": "{name:05A00A}\\nwould like to fight\\nat your side!"
+  "en": "{name:05A00A}\\nwants to fight\\nat your side!"
  },
  {
   "id": "85C980",
@@ -470,7 +470,7 @@
    58
   ],
   "jp": "げんじゅうりょだんモードで\\nクリアしたマップを いろいろな\\nあそびかたで プレーできます。",
-  "en": "Play the maps you have cleared in\\nGenjuu Ryodan Mode in many\\ndifferent ways."
+  "en": "Play the maps you have cleared in\\nStory Mode in many different ways."
  },
  {
   "id": "85CB8D",

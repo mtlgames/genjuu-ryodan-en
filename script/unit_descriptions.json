@@ -161,7 +161,7 @@
    21
   ],
   "jp": "忍者歩行の能力をもち あらゆる地形に\\n対応できる すぐれた占領ユニット。\\n戦闘能力は戦士ほど高くないものの\\nショートボウで飛行ユニットを攻撃する\\nことができる。",
-  "en": "A fine capturing unit whose Ninja\\nWalk copes with any terrain. It\\ndoes not fight as well as the\\nWarrior, but its Short Bow can\\nattack flying units."
+  "en": "A fine capturing unit whose Ninja\\nWalk copes with any terrain. They\\nfight less well than the Warrior,\\nbut their Short Bow can hit flyers."
  },
  {
   "id": "85A1D1",
@@ -169,7 +169,7 @@
    22
   ],
   "jp": "ゆれるまなざしで敵を眠らせ\\nフェアロビクスで 味方ユニットの\\nステータス異常を回復するという\\nステータス変化のスペシャリスト。\\n浮遊移動なので地形の影響をうけない。",
-  "en": "An expert in status changes: its\\nSwaying Gaze puts enemies to\\nsleep, and its Fairobics cure\\nfriendly units. It floats, so terrain\\ndoesn't affect it."
+  "en": "Experts in status changes: their\\nSwaying Gaze puts enemies to\\nsleep, and their Fairobics cure\\nfriendly units. They float over any\\nterrain."
  },
  {
   "id": "85A231",
@@ -185,7 +185,7 @@
    24
   ],
   "jp": "水上での戦いを得意とする占領ユニット。\\n眠りの歌で敵を眠らせてから\\n攻撃をしかけるのが得意ワザ。\\n水の中にいると防御力がアップする。\\n悪路でなければ地上も歩ける。",
-  "en": "A capturing unit at its best in\\nwater, where its defense rises. Its\\nfavorite trick is to attack after a\\nSleep Song. It also walks on land\\nthat isn't too rough."
+  "en": "A capturing unit at her best in\\nwater, where her defense rises. Her\\nfavorite trick is to attack after a\\nSleep Song. She also walks on land\\nthat isn't too rough."
  },
  {
   "id": "85A2F4",
@@ -234,7 +234,7 @@
    30
   ],
   "jp": "ノアトゥーン軍最強の地上ユニット。\\nマナボルトは 聖騎士なみの威力をもち\\nしかも射程が長い遠隔・対空攻撃。\\nゆいいつの弱点は 行動回数が\\nやや少なめであることだけである。",
-  "en": "Noatun's strongest ground unit. Her\\nranged Mana Bolt hits as hard as a\\nPaladin, from afar and even at\\nflyers. Her only weakness is having\\nrather few Actions."
+  "en": "Noatun's strongest ground unit. Her\\nranged Mana Bolt hits as hard as a\\nPaladin, even at flyers. Her only\\nweakness is having rather few\\nActions."
  },
  {
   "id": "85A54C",
@@ -258,7 +258,7 @@
    33
   ],
   "jp": "長い射程をもつロングボウは\\n飛行ユニットだけではなく 地上の敵にも\\nおそるべき威力を発揮する。\\nしかも忍者歩行で 地形をえらばない。\\n最高の遠隔・対空ユニットである。",
-  "en": "The Longbow with its long range is\\na terror to flyers and to enemies on\\nthe ground. With the Ninja Walk it\\ngoes anywhere. The best ranged\\nanti-air unit."
+  "en": "Its long-range Longbow is a terror\\nto flyers and ground units. With\\nNinja Walk it goes anywhere. The\\nbest ranged anti-air unit."
  },
  {
   "id": "85A678",
@@ -276,7 +276,7 @@
    71
   ],
   "jp": "攻撃力は戦士とさほどかわらないが\\n石のようにカタまって防御力を上げる\\n能力をもつ。\\n味方ユニットや 拠点を守るために\\n敵を食いとめるのがおもな任務となる。",
-  "en": "Its attack is about the same as a\\nWarrior's, but it can Harden like\\nstone to raise its defense. Its main\\nduty is to hold off enemies and\\nprotect friends and strongholds."
+  "en": "Its attack is about the same as a\\nWarrior's, but it can Harden like\\nstone to raise its defense. Its main\\nduty is to hold off enemies and\\nprotect friends and key points."
  },
  {
   "id": "85A747",
@@ -284,7 +284,7 @@
    37
   ],
   "jp": "遠隔・対空攻撃のできる高速ユニット。\\n弓を使う必要のない敵と戦うときは\\nひづめで直接攻撃も可能。\\n荒れ地や森などの悪路も苦にしない。\\nすぐれた弓の使い手である。",
-  "en": "A fast unit with ranged and\\nanti-air attacks. When the enemy\\nisn't worth an arrow, it kicks with\\nits hooves. A fine archer that\\ndoesn't mind rough ground."
+  "en": "A fast unit with ranged and\\nanti-air attacks. When the enemy\\nisn't worth an arrow, it kicks with\\nits hooves. A fine archer that\\ndoesn't mind barrens or forests."
  },
  {
   "id": "85A7B5",
@@ -470,7 +470,7 @@
    60
   ],
   "jp": "冥府魔道をさまよう いにしえの賢者。\\n黒い雨は長射程の強力な攻撃魔法。\\nダークオーラはステータス回復。\\nダゴンの堕賢者とほぼ同じ能力をもつ。",
-  "en": "An ancient sage of the underworld.\\nBlack Rain is a strong long-range\\nattack spell, Dark Aura cures\\nailments. Nearly the same powers\\nas Dagon's Fallen Sage."
+  "en": "An ancient sage lost in the\\nunderworld. Black Rain is a strong\\nlong-range spell, Dark Aura cures\\nailments. Much like Dagon's Fallen\\nSage."
  },
  {
   "id": "85B00A",
@@ -495,7 +495,7 @@
    63
   ],
   "jp": "死者の言葉を唱えることによって\\n鬼火というユニットを召喚する。\\n召喚ポイント以外の場所で ユニットを\\n召喚することができる 唯一の存在。\\n黒陽炎は長射程の攻撃魔法である。",
-  "en": "Speaks the Death Words to summon\\na Will-o'-Wisp. The only one who\\ncan summon a unit away from a\\nsummoning point. The Black Haze is\\na long-range attack spell."
+  "en": "Speaks the Death Words to summon\\na Will-o'-Wisp. The only one who\\ncan summon a unit away from a\\nsummoning point. Black Haze is a\\nlong-range attack spell."
  },
  {
   "id": "85B12A",
@@ -511,7 +511,7 @@
    65
   ],
   "jp": "スカルカイザーに魅入られ\\n死の魅惑にとりつかれた乙女たち。\\nひとりずつ みずからを生けにえに\\nささげることによってマナを生み出す。",
-  "en": "Maidens bewitched by the Skull\\nKaiser and possessed by the allure\\nof death. One by one they give\\nthemselves as living sacrifices and\\nso create mana."
+  "en": "Maidens bewitched by Skull Kaiser\\nand possessed by the allure of\\ndeath. One by one they give\\nthemselves as living sacrifices and\\nso create mana."
  },
  {
   "id": "85B1CC",

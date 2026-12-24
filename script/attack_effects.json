@@ -37,7 +37,7 @@
    4
   ],
   "jp": "直接ダメージ攻撃\\n再生ユニットを昇天させる",
-  "en": "Direct damage attack\\nLays units that rise again to rest"
+  "en": "Direct damage attack\\nLays to rest units that rise again"
  },
  {
   "id": "85B348",
@@ -133,7 +133,7 @@
    16
   ],
   "jp": "間接ダメージ攻撃\\n再生ユニットを昇天させる",
-  "en": "Indirect damage attack\\nLays units that rise again to rest"
+  "en": "Indirect damage attack\\nLays to rest units that rise again"
  },
  {
   "id": "85B497",
@@ -253,7 +253,7 @@
    31
   ],
   "jp": "直接ダメージ呪文\\n再生ユニットを昇天させる",
-  "en": "Direct damage spell\\nLays units that rise again to rest"
+  "en": "Direct damage spell\\nLays to rest units that rise again"
  },
  {
   "id": "85B603",
