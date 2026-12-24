@@ -25,7 +25,7 @@ Suggested lines are not measured: run `fit.py` after each. A changed text re-ope
 - [x] `85C7F9`, `85C92E`, `85CB29` - an order, then a doubt - fixed: "Ending your turn." and so on
 - [x] `85C964` - "wants" clashes with plural-looking unit names - fixed: "would like to fight"
 - [x] `848AEB` - "Hellgate" and the map "The Gate of Death" are one place - waived: "Death Gate" is 57 px, the panel has 47
-- [x] `85C886` - "Already supplied!" beside "Resupply" - waived: "Already resupplied!" needs a second line, window_10 has one
+- [x] `85C886` - "Already supplied!" beside "Resupply" - fixed: "Already resupplied!", its window is one cell wider
 - [x] `81EF88` - "Best Days" for the fewest days to clear - waived: "Fewest Days" is 66 px, the field has 56
 
 ## Rounds after the polish pass
@@ -40,3 +40,15 @@ Suggested lines are not measured: run `fit.py` after each. A changed text re-ope
 - [x] `mark_*` in `tools/gfx.py`, SL / CH / ST are abbreviations - fixed: z z, a heart and a boulder (D11)
 - [x] stats screen, uneven gaps in the unit name - fixed: `stats_name` in `asm/names.asm` draws it proportionally
 - [x] `info_stones` in `tools/gfx.py`, "Manaliths" has no colon - fixed
+
+## Phase 6 review, round 2, and phase 7 review
+- [x] `bubble_*_1`, the capture scene says "USI": two pixels of 得 are left in the bubble - fixed; `test_bubbles_are_cleared` finds such pixels
+- [x] `bubble_*`, MANA comes before GIVE - waived: MANA is legible only in the first bubble. The second one is narrower at the top, there
+  the M runs into the outline and reads "WA" (tried on screen); the units that say it may talk roughly (クレ)
+- [x] `bubble_*_5`, the E of the small GIVE runs into the outline - fixed: one pixel up
+- [x] D10, the test map stays Japanese by the agent's own choice - waived: listed for the owner in `docs/status.md`, to name in the final report
+- [x] `docs/status.md`, "15 blocks" - fixed
+- [x] `magic`, the name frame cuts the M beside "Soldier" - fixed: one pixel to the right, whole in `map_unit`
+- [x] `85CB5F` - "in many ways" could belong to "cleared" - waived: taste, it is the caption of the Free Play board, where only the right reading makes sense
+- [x] `tests/test_insert.py`, no write log - waived: the build overwrites its own writes on purpose; the reason stands in the test
+- [x] `tests/test_insert.py`, only the starts of the tables were searched for readers - fixed: every moved string

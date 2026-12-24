@@ -55,6 +55,18 @@ def test_no_japanese_bubble_left(roms):
                 assert old not in out, f"{spec['block']} tile {number:02X}"
 
 
+def test_bubbles_are_cleared(roms):
+    """Without the English, a bubble is the same outline in every copy, whichever Japanese (説得 or マナクレ) stood in it."""
+    outlines = {}
+    for name, spec in gfx.LABELS.items():
+        if name.startswith("bubble_"):
+            old = gfx.picture(roms[0], gfx.BLOCKS[spec["block"]], spec, False)
+            empty = gfx.redraw(old, {**spec, "text": ""})
+            ink = {(x, y) for y, row in enumerate(empty) for x, v in enumerate(row) if v in spec["ink"]}
+            assert ink == outlines.setdefault(name[-1], ink), name
+    assert sorted(outlines) == ["0", "1", "4", "5"]
+
+
 def test_survey_has_no_open_row():
     survey = (ROOT / "docs/re/graphics.md").read_text("utf-8").split("## Survey")[1].split("Not in need of work")[0]
     rows = [re.split(r"(?<!\\)\|", line)[1:-1] for line in survey.splitlines() if line.startswith("| $")]

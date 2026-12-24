@@ -44,7 +44,7 @@ CAPS5 = {k: v.split("/") for k, v in {
 }.items()}
 CAPS4 = {k: v.split("/") for k, v in {
     "A": ".#./#.#/###/#.#", "E": "###/##./#../###", "G": "###/#../#.#/###", "I": "#/#/#/#", "J": "..#/..#/#.#/.#.",
-    "M": "#..#/####/####/#..#", "N": "#..#/##.#/#.##/#..#", "O": "###/#.#/#.#/###", "V": "#.#/#.#/#.#/.#.",
+    "M": "#..#/####/####/#..#", "N": "#..#/##.#/#.##/#..#", "O": "###/#.#/#.#/###", "V": "#.#/#.#/#.#/.#.", " ": "",
 }.items()}
 PIXEL = {"small": SMALL, "tiny": TINY, "caps5": CAPS5, "caps4": CAPS4}
 
@@ -236,7 +236,7 @@ LABELS = {
     "end": label("commands", 0xCFA2A0, 4, 14, 6, "End", **COMMAND),
     # close to the numbers: the frame with the name of the unit under the cursor hides what is further left
     "mana": label("battle", 0xCFA4E0, 4, 23, 4, "Mana", 1, x=-2, thin=(1,), **HUD),
-    "magic": label("battle", 0xCFA4E0, 5, 23, 4, "Magic", 1, x=-2, thin=(1,), **HUD),
+    "magic": label("battle", 0xCFA4E0, 5, 23, 4, "Magic", 1, x=-1, thin=(1,), **HUD),
     # 1日 = "Day 1"; the second map is the one with the unit panel
     "day": label("commands", 0xCFA2A0, 2, 26, 2, "Day", 1, ink=(15,), font="small", x=0, y=0, look=0x2800, copies=(0xCF9EA0,)),
     "day_after": label("commands", 0xCFA2A0, 2, 30, 1, "", 1, ink=(15,), copies=(0xCF9EA0,)),
@@ -288,11 +288,11 @@ LABELS = {
     "list_unused": {"block": "units", "tiles": [[0x76, 0x77]], "text": "", "ink": (7,)},  # フルヤ, on no known screen
     # capture scene: sprite 0 and 1 are the large bubbles, 4 and 5 the small ones
     **{f"bubble_{at:06X}_{i}": {"block": f"bubbles_{at:06X}", "tiles": tiles(2 * i, 2, 2), "text": text, "font": font, "x": x, "y": y,
-                                "top": 3 + i // 4, "keep": 13, "only": (3 + i // 5, 12 - (i > 0)), "ink": (4, 3), "paper": 1, **how}
+                                "top": 3 + i // 4, "keep": 13, "only": (3 + i // 5, 12 - (i > 1)), "ink": (4, 3), "paper": 1, **how}
        for sets, texts in ((JOIN_US, ((0, "JO\nIN", "caps5", 4, 2, {"pitch": 6}), (1, "US!", "caps5", 3, 5, {}),
                                       (4, "JO\nIN", "caps4", 4, 4, {"pitch": 5}), (5, "US", "caps5", 4, 6, {}))),
                            (GIVE_MANA, ((0, "MA\nNA", "caps5", 3, 2, {"pitch": 6}), (1, "GI\nVE", "caps4", 4, 3, {"pitch": 5}),
-                                        (4, "MA\nNA", "caps4", 3, 4, {"pitch": 5}), (5, "GI\nVE", "caps4", 4, 4, {"pitch": 5}))))
+                                        (4, "MA\nNA", "caps4", 3, 4, {"pitch": 5}), (5, " GI\nVE", "caps4", 4, 3, {"pitch": 5}))))
        for at in sets for i, text, font, x, y, how in texts},
 }
 

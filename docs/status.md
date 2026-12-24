@@ -7,7 +7,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Done:** phase 0 (setup): wiring, Mesen (MesenCE qa-3) and asar 1.91, smoke route to the save-slot menu. Doctor passes, the guard
   blocks the in-session canary, and Enter = Start works in the Mesen window (keys in `tools/emu-config/`).
 - **Done:** phase 1 (recon): no earlier patch found; encoding, control codes, pointer and name tables, free-space candidates in
-  `docs/re/text.md`; tile-drawn Japanese (15 blocks) in `docs/re/graphics.md`; `tests/test_recon.py` proves the tables.
+  `docs/re/text.md`; tile-drawn Japanese in `docs/re/graphics.md`; `tests/test_recon.py` proves the tables.
 - **Done:** phase 2 (debug tool), `tools/debug/`: `warp.lua` + `scenes.lua` reach any screen from a cold boot; `scenes.tsv` proves 123
   scenes (all 37 battle maps, every menu, every capture animation, results, both boards after The End); `view.py` shows every string id in the game's own
   box; `save.py` edits saves. `check.py` runs all of it (about 4 minutes). How the game's screens work: `docs/re/screens.md`.
@@ -28,7 +28,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (`recruits`); all banks were swept again.
 - **Done:** phase 7 (insert, fit, check): `docs/polish.md` is ticked (texts reviewed again), `tools/check.py` runs the tests, the
   text lint and the width gate. New: `tests/test_insert.py` (writes only inside `tools/allowed.txt` and the hooks, pointer slots,
-  branches into hooks, readers of moved strings).
+  branches into hooks, readers of moved strings). The phase review's findings are fixed or waived in `docs/polish.md`
+  ("USI" in the capture bubbles was the Important one).
 - **Changing a text:** write JP/EN pairs through `tools/batches.py fix`, then `batches.py lint`, `fit.py`, build. `{goto:nn}` puts the
   pen on cell nn. `label_name_entry_bottom` stays empty.
 - **Next:** phase 8: tour the scenes, contact sheets, visual-QA verdicts by the review agent (D8), stress saves, `textcover.py`.
@@ -38,7 +39,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Still guesses:** the free WRAM of the engine (seeded and toured, not proven for battles between two pads), the code that reads the ending string at $82:D979, the meaning of the map
   flag bits.
 - **Open bugs:** none.
-- **Waiting on the user:** nothing.
+- **Waiting on the user:** nothing that blocks. To name in the final report: the leftover test map stays Japanese (D10, not asked).
 
 ## Known so far
 

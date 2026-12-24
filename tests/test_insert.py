@@ -77,6 +77,8 @@ def test_nothing_is_written_elsewhere(rom, new, hooks):
     ranges = [[off(int(a, 16)) for a in line.split()[0].split("-")] for line in lines if line and line[0] != "#"]
     allowed = [range(a, b + 1) for a, b in ranges] + [range(a, b) for a, b in hooks]
     assert len(new) == len(rom)
+    # No write log: the build overwrites its own writes on purpose (text areas wiped, then filled; blocks and hearts moved).
+    # That no step damages another is checked on the result: every text slot below, every label in test_gfx.py.
     assert romdiff.check(rom, new, allowed, [])[0] == []
 
 
@@ -110,7 +112,7 @@ def test_no_branch_into_a_hook(rom, hooks):
     assert {f"{a:06X}" for a in found - set(NOT_BRANCHES)} == set()
 
 
-def test_no_reader_of_a_moved_text(rom, hooks):
+def test_no_reader_of_a_moved_text(rom, new, hooks):
     found = set()
     for start, extra in [(t[0], 6 if t[2] == 6 else 3) for t in textrom.TABLES] + [(f[0], 3) for f in textrom.FIELDS]:
         for address in range(start, start + extra):
@@ -120,4 +122,12 @@ def test_no_reader_of_a_moved_text(rom, hooks):
                 if rom[at - 1] in READS and not any(a <= at - 1 < b for a, b in hooks):
                     found.add(cpu(at - 1))
                 at = rom.find(word, at + 1, CODE)
+    for address in textrom.unpack(rom):  # every single string: too many chance hits without the bank
+        word = (address & 0xFFFF).to_bytes(2, "little")
+        at = rom.find(word, 1, CODE)
+        while at > 0:
+            bank = rom[at + 2] if rom[at - 1] in (0xAF, 0xBF) else cpu(at) >> 16
+            if rom[at - 1] in READS and bank == address >> 16 and new[at - 1:at + 2] == rom[at - 1:at + 2]:  # not wiped text
+                found.add(cpu(at - 1))
+            at = rom.find(word, at + 1, CODE)
     assert {f"{a:06X}" for a in found - set(NOT_READERS)} == set()
