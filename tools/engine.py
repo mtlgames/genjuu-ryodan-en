@@ -5,6 +5,7 @@ goes through the engine: they hold the code, the glyphs, the pointer tables and 
 import subprocess
 from pathlib import Path
 
+import gfx
 import textrom
 from script import CONTROLS, NAMES
 from tbl import Table
@@ -58,7 +59,7 @@ START = {0x0C: 1}  # windows whose text starts in another cell than the Japanese
 
 # --- where things go
 FONT, STORY_FONT, TABLES_AT, CODE_AT, CODE_END = 0xA08000, 0xA09000, 0xA0A000, 0xA0AE00, 0xA0C500  # the last $100 stay free for viewer.lua
-SPACE = [(CODE_END, 0xA10000), (0xAE8000, 0xAECD00), (0xB5E000, 0xB60000),
+SPACE = [(CODE_END, 0xA10000), (0xAE8000, 0xAECD00), (0xB5F400, 0xB60000),  # B5E000: gfx.py
          (0x82A0F3, 0x82C67C), (0x85A800, 0x85C099), (0x85C76B, 0x85CBFC)]
 FRAMES_AT, FRAMES_END = 0x859968, 0x85A800
 FONT_TRANSFERS = (0x05, 0x2C, 0x33, 0x46, 0x47)  # records of $81:80ED that load the menu font
@@ -262,6 +263,7 @@ def apply(rom, texts):
         data = bytes(b for row in rows for b in (row, 0))  # colour 1
         out[tile:tile + 16], out[tile + 256:tile + 272] = data[:16], data[16:]
 
+    gfx.apply(rom, out)
     defines |= {"FONT": FONT & 0xFFFF, "STORY_FONT": STORY_FONT & 0xFFFF, "CODE_AT": CODE_AT, "CODE_END": CODE_END,
                 "FONT_PAGE": 0xC000, "FONT_PAGE_BANK": 0xB5, **{f"W_{k}": v for k, v in WIDTHS.items()}, **OTHER}
     GEN.mkdir(parents=True, exist_ok=True)
