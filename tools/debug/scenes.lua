@@ -32,6 +32,19 @@ S.map_confirm = then_play(S.name_entry, { 0x0509, 60, "C7=03 091F=00" }, { 0x050
 S.new_game_save = then_play(S.map_confirm, { 0x0641, 30, "a" }, { 0x0A02, 60, "a" }, { 0x060C, 60, "a" }, { 0x0605, 30, "x" }, { 0x0621, 20, "down" },
   { 0x0621, 20, "right" }, { 0x0621, 20, "a" }, { 0x0531, 40, "left" }, { 0x0531, 20, "a" }, { 0x0539, 40, "a" })
 
+-- the same way with a save that has progress: tools/tour.py boots the names that start with sav_ on work/saves/stress_full.srm
+S.sav_slots = then_play(S.title, { 0x020A, 60, "a" })
+S.sav_battle = S.sav_slots  -- on base.srm, saved in the middle of a battle
+S.sav_copy = then_play(S.sav_slots, { 0x0505, 40, "right" }, { 0x0505, 30, "a" })
+S.sav_erase = then_play(S.sav_slots, { 0x0505, 40, "down" }, { 0x0505, 20, "right" }, { 0x0505, 30, "a" })
+S.sav_erase_ask = then_play(S.sav_erase, { 0x0506, 60, "a" })
+S.sav_erased = then_play(S.sav_erase_ask, { 0x0549, 40, "left" }, { 0x0549, 30, "a" })
+S.sav_copy_ask = then_play(S.sav_copy, { 0x0505, 90, "a" })
+S.sav_modes = then_play(S.sav_slots, { 0x0505, 40, "a" }, { 0x0506, 60, "a" })
+S.sav_story = then_play(S.sav_modes, { 0x0501, 60, "a" })
+S.sav_restart = then_play(S.sav_story, { 0x052C, 40, "down" }, { 0x052C, 40, "a" })
+S.sav_world = then_play(S.sav_story, { 0x052C, 40, "a" })
+
 -- menus outside a battle
 S.mode_select = { go = 0x0500, poke = "0A86=00" .. NAME }
 S.mode_select_all = { go = 0x0500, poke = "0A86=03" .. NAME }
@@ -56,6 +69,28 @@ S.world_map_won = { go = 0x0536, poke = STORY .. " 0A85=05 0AA3=83,83,83,83,83,0
 S.army = { go = 0x0516, poke = STORY .. " 0A85=01" }
 S.army_join = then_play(S.army, { 0x0517, 40, "a" })
 S.army_save = then_play(S.army, { 0x0517, 40, "down" }, { 0x0517, 20, "down" }, { 0x0517, 20, "a" })
+-- the widest name, every unit, three-digit days
+local FULL = "0A82=00 0ADD=1F 0ACB=57,57,57,57,57,57,00,00 0A8A=01,02,03,04,05,06,07,08,09,0A,0B,0C,0D,0E,0F,10,11,12,13,14 0A87=E7,03" ..
+  SIDES .. " 0A85=20 0AA3=" .. string.rep("83,", 32)
+S.full_army = { go = 0x0516, poke = FULL }
+S.full_army_join = then_play(S.full_army, { 0x0517, 40, "a" })
+S.full_army_last = then_play(S.full_army_join, { 0x0519, 40, "up" }, { 0x0519, 40, "up" }, { 0x0519, 40, "up" })
+S.full_world = { go = 0x0536, poke = FULL }
+S.full_map_info = { go = 0x0550, poke = FULL }
+S.full_win = then_play({ go = 0x0604, poke = FULL }, { 0x060C, 60, "a" }, { 0x0605, 30, "0997=02 0ADE=63 44=5A" })
+S.full_menu = then_play({ go = 0x0604, poke = FULL }, { 0x060C, 60, "a" }, { 0x0605, 30, "0ADE=63" }, { 0x0605, 30, "x" })
+S.full_summon = then_play(S.full_menu, { 0x0621, 20, "0AF2=0F,27" }, { 0x0621, 20, "a" })
+local function downs(at)  -- to the end of a list of twenty
+  local steps = {}
+  for i = 1, 19 do steps[i] = { at, 8, "down" } end
+  return table.unpack(steps)
+end
+S.full_summon_last = then_play(S.full_summon, downs(0x0627))
+-- side 1's twenty units ($0D25, 2 bytes each): the widest names, then owner, health, supplies and each status
+S.full_units = then_play(S.full_menu, { 0x0621, 20, "0D25=49,00,3D,00,4B,00,14,00,45,00,13,00,0E,00,0D,00,07,00,12,00,3F,00,42,00,44,00,43,00,10,00,3A,00," ..
+  "3E,00,31,00,30,00,15,00 0D75=" .. ("01,00,"):rep(20) .. " 0DC5=" .. ("0A,0A,"):rep(20) .. " 0EB5=" .. ("09,0B,"):rep(20) ..
+  " 0E15=" .. ("01,00,02,00,03,00,04,00,05,00,"):rep(4) }, { 0x0621, 20, "down" }, { 0x0621, 20, "a" })
+S.full_units_last = then_play(S.full_units, downs(0x0540))
 S.army_pick = then_play(S.army, { 0x0517, 40, "a" }, { 0x0519, 60, "up" })
 S.recruit_one = { go = 0x0521, poke = STORY .. " 0AA0=10,00,00" }  -- the units that join: one kind, or up to three
 S.recruits = { go = 0x0521, poke = STORY .. " 0AA0=10,12,0E" }
@@ -116,6 +151,13 @@ S.win_gaiden = then_play({ go = 0x0604, poke = STORY .. " 0A82=01" }, { 0x060C, 
 S.draw = then_play({ go = 0x0604, poke = STORY .. " 0A82=02" }, { 0x060C, 60, "a" }, { 0x0605, 30, "0997=03 44=5A" })
 S.all_clear = { go = 0x055A, poke = STORY }  -- CONGRATULATIONS, after the last map of the other two modes
 S.demo_battle = { go = 0x0604, poke = STORY .. " 0ADD=0B 0A82=01 0AEB=03,03 0AE2=01 098F=50,46" }  -- the title's demo: both sides computer
+S.computers = { go = 0x0604, poke = STORY .. " 0A82=01 0AEB=01,01 0AE2=01" }  -- a whole battle between computers
+S.pads_battle = then_play(S.computers, { 0x0400, 0, "0AEB=00,00" })  -- its first attack, both sides taken over by pads
+-- two pads: the first side ends its turn, the second one summons
+S.pads = then_play({ go = 0x0604, poke = STORY .. " 0A82=02 0AEB=00,00" }, { 0x060C, 60, "a" }, { 0x0605, 40, "x" }, { 0x0621, 20, "down" },
+  { 0x0621, 20, "right" }, { 0x0621, 20, "right" }, { 0x0621, 20, "a" }, { 0x0631, 40, "a" }, { 0x060C, 60, "a", 0x7E0AF9, 1 },
+  { 0x0605, 40, "x" })
+S.pads_summoned = then_play(S.pads, { 0x0621, 40, "a" }, { 0x0627, 60, "a" }, { 0, 60, "a" })
 -- the demo's first capture with every unit on the map ($0D25) of one kind: the ten capture animations of the table at $82:FCD3
 for name, id in pairs({ soldier = 0x01, warrior = 0x02, mermaid = 0x18, elf = 0x15, orc = 0x22, corps = 0x0E, birdman = 0x26,
   fishman = 0x2E, ghost = 0x33, skeleton = 0x34 }) do

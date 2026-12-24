@@ -47,14 +47,14 @@ def addresses():
     return [a for k, v in found.items() for a in ("--var", f"{k}=0x{v:X}")]
 
 
-def run(rom, kind, first, last):
-    out = OUT / f"{kind}_{first:03d}"
+def run(rom, kind, first, last, out=None, extra=()):
+    out = out or OUT / f"{kind}_{first:03d}"
     if out.is_dir():
         for old in out.glob(f"{kind}_*.png"):
             old.unlink()
     done = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "skill.py"), "emu.py", str(rom), "--out", str(out),
                            "--script", str(ROOT / "tools" / "debug" / "viewer.lua"), "--var", f"KIND='{kind}'",
-                           "--var", f"FROM={first}", "--var", f"TO={last}", *addresses(), "--frames", "40000"],
+                           "--var", f"FROM={first}", "--var", f"TO={last}", *addresses(), "--frames", "40000", *extra],
                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     log = (out / "log.txt").read_text("utf-8", "replace") if (out / "log.txt").is_file() else ""
     shown = {int(i) for i in re.findall(rf"^SHOWN {kind} (\d+)", log, re.M)}

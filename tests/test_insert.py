@@ -21,7 +21,7 @@ pytestmark = pytest.mark.skipif(not build.ROM.is_file(), reason="no dump in rom/
 CODE = 0x30000  # banks 80-85 hold all code that is hooked or reads text
 # Bytes that look like a branch into the middle of a hook, each read in the disassembly.
 NOT_BRANCHES = {
-    **dict.fromkeys((0x80EC81, 0x81AA87, 0x81E4E8, 0x81EE94, 0x82ED72), "loop end of the code the hook jumps over"),
+    **dict.fromkeys((0x80EC81, 0x81A457, 0x81AA87, 0x81E4E8, 0x81EE94, 0x82ED72), "loop end of the code the hook jumps over"),
     **dict.fromkeys((0x81DA07, 0x81EFAA, 0x829DBF, 0x829F71, 0x829FEC, 0x82FDC3, 0x85C41F, 0x85C46F), "operand of another opcode"),
     0x81AA2F: "end of a jump table",
 }
@@ -85,7 +85,7 @@ def test_nothing_is_written_elsewhere(rom, new, hooks):
 def test_every_slot_names_its_text(rom, new):
     layout = dict(re.findall(r"^!(\w+) = \$(\w+)$", (engine.GEN / "layout.asm").read_text("utf-8"), re.M))
     texts, bank = script.english(rom, False), engine.TABLES_AT & 0xFF0000
-    tables = {name: texts[source] for name, source in engine.POINTERS.items()} | {"LABEL_PTRS": [texts[n][0] for n in engine.LABELS]}
+    tables = {name: texts[source] for name, source in engine.POINTERS.items()} | {"LABEL_PTRS": engine.label_strings(texts)}
     for name, strings in tables.items():
         assert strings, name
         for i, want in enumerate(strings):

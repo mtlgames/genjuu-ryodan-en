@@ -706,7 +706,7 @@ blank:
 incsrc "windows.asm"
 incsrc "names.asm"
 incsrc "story.asm"
-assert pc() <= !CODE_END
+assert pc() <= !CODE_END-$100   ; viewer.lua writes there
 
 ; ============================================================ hooks
 org $818A1D

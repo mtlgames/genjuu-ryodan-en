@@ -29,7 +29,8 @@ POOL = [c for a, b in ((0x01, 0x32), (0x37, 0x3B), (0x46, 0x5E), (0x6C, 0x7F), (
 
 # --- cells of each field the engine draws outside the windows, measured with the marker build (docs/boxes.tsv)
 WIDTHS = {"TERRAIN_PANEL": 6, "UNIT_PANEL": 10, "SUMMON": 13, "UNIT_COLUMN": 10, "LIST_UNIT": 10, "LIST_STATE": 5, "SCENE": 11,
-          "STATS": 9, "STATS_NAME": 18, "STATS_SKILL": 13, "BEST": 6, "ARMY": 8, "RESULT": 8, "INFO": 7, "UNITS_SIDE": 8, "PROMPT": 15, "LABEL": 7}
+          "STATS": 9, "STATS_NAME": 18, "STATS_SKILL": 13, "BEST": 6, "ARMY": 8, "RESULT": 8, "INFO": 7, "UNITS_SIDE": 8, "PROMPT": 15, "LABEL": 7,
+          "SLOT_NAME": 8, "SLOT_DAY": 7}
 OTHER = {"X_LIST_STATE": 6, "PROMPT_AT": 0x5F72}
 # Battle scene: the hearts (2x2 tiles) in the panel maps move one cell to the right on the left side and one to the left on
 # the right side, so that a name has 9 cells and may run into the heart's transparent edge. (map, column, new column)
@@ -58,7 +59,7 @@ FRAME_COUNT = 0x3C  # 35-37 are empty
 START = {0x0C: 1}  # windows whose text starts in another cell than the Japanese
 
 # --- where things go
-FONT, STORY_FONT, TABLES_AT, CODE_AT, CODE_END = 0xA08000, 0xA09000, 0xA0A000, 0xA0AE00, 0xA0C500  # the last $100 stay free for viewer.lua
+FONT, STORY_FONT, TABLES_AT, CODE_AT, CODE_END = 0xA08000, 0xA09000, 0xA0A000, 0xA0AE00, 0xA0C800  # the last $100 stay free for viewer.lua
 SPACE = [(CODE_END, 0xA10000), (0xAE8000, 0xAECD00), (0xC4F040, 0xC50000),  # C4F040: the result block that gfx.py moved to B5E000-B5FFFF
          (0x82A0F3, 0x82C67C), (0x85A800, 0x85C099), (0x85C76B, 0x85CBFC),
          (0x99E800, 0x9A0000)]  # zeros, not proven free: only the long texts of the marker build get this far
@@ -76,6 +77,7 @@ POINTERS = {
 NAME_TYPES = ["COMMAND_PTRS", "ATTACK_PTRS", "STATUS_PTRS", "RANGE_PTRS", "RANGE_PTRS", "UNIT_PTRS_SHORT", "KINGDOMS"]
 LABELS = ["label_best_days", "label_days_world_map", "label_days_the_end", "label_name_entry", "label_skill",
           "label_units_gained"]
+SLOT_LABELS = ["Day ", "Cleared"]  # save slots, after LABELS: 日目 and クリア are tile numbers in the code at $81:A561 and $81:A5C0
 STORY = {NAMES[table] for table, _, _, font, _ in textrom.TABLES if font == "story"}
 
 
@@ -214,6 +216,10 @@ def windows(rom, out):
             out[off(at) + 5] = cells * 4
 
 
+def label_strings(texts):
+    return [texts[label][0] for label in LABELS] + [CODEC["menu"].encode(s) for s in SLOT_LABELS]
+
+
 def apply(rom, texts):
     """The English ROM. texts: {file name: [bytes per table slot]}"""
     out = bytearray(rom)
@@ -230,7 +236,7 @@ def apply(rom, texts):
     table("POOL", bytes(c in POOL for c in range(256)))
     table("TILES", b"".join(((c >> 4) * 32 + (c & 15)).to_bytes(2, "little") for c in range(256)))
     for name, source in [*POINTERS.items(), ("LABEL_PTRS", None)]:
-        strings = texts[source] if source else [texts[label][0] for label in LABELS]
+        strings = texts[source] if source else label_strings(texts)
         table(name, b"".join(space.put(s + b"\0").to_bytes(3, "little") for s in strings))
     table("NAME_TABLES", b"".join(defines[t].to_bytes(2, "little") for t in NAME_TYPES))
     if TABLES_AT + len(tables) > CODE_AT:

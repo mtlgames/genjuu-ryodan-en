@@ -113,7 +113,9 @@ test_at:
     PLA
     RTS
 
-; Unit list: name and state ($26 = offset in the map at $7E:5E62, A = id, M16)
+; Unit list: name and state ($26 = offset in the map at $7E:5E62, A = id, M16). All 20 rows are drawn at once, more letters
+; than there are cells: a text that an earlier row shows is not drawn again, its cells are shown twice. $22 = row,
+; $0A57 = unit of each row (0 = none), $0A43 = its place in $0D25.
 list_unit:
     %enter()
     PHA
@@ -128,9 +130,72 @@ list_unit:
     PLA
     LDY.w #!UNIT_PTRS_SHORT
     JSR name_ptr
+    JSR list_row
+-   CPY.w !S
+    BCS list_draw
+    LDA $0A57,y
+    AND #$00FF
+    STA.w !T1
+    ASL
+    ADC.w !T1
+    TAX
+    LDA.w !UNIT_PTRS_SHORT,x    ; equal names have one address
+    CMP.b !P
+    BNE +
+    LDA.w !UNIT_PTRS_SHORT+1,x
+    CMP.b !P+1
+    BEQ list_copy
++   INY
+    BRA -
+list_draw:
     LDA #$0000
     JSR field
     %ret_m8()
+list_copy:                      ; row Y, !S - Y rows of $80 up
+    TYA
+    EOR #$FFFF
+    SEC
+    ADC.w !S
+    XBA
+    LSR
+    EOR #$FFFF
+    SEC
+    ADC.w !DEST
+    TAX
+    LDY.w !DEST
+-   LDA.l $7E0000,x
+    JSR .word
+    LDA.l $7E0040,x
+    PHY
+    PHA
+    TYA
+    CLC
+    ADC #$0040
+    TAY
+    PLA
+    JSR .word
+    PLY
+    INX
+    INX
+    INY
+    INY
+    DEC.w !MAXC
+    BNE -
+    %ret_m8()
+.word                           ; tile of A in this row's colour -> $7E:Y
+    AND #$03FF
+    ORA.w !ATTR
+    PHX
+    TYX
+    STA.l $7E0000,x
+    PLX
+    RTS
+list_row:                       ; !S = this row, Y = the first one
+    LDA $0022
+    AND #$00FF
+    STA.w !S
+    LDY #$0000
+    RTS
 list_state:
     %enter()
     PHA
@@ -144,11 +209,30 @@ list_state:
     STY.w !MAXC
     PLA
     AND #$007F
+    STA.w !T2
     LDY.w #!STATUS_PTRS
     JSR name_ptr
-    LDA #$0000
-    JSR field
-    %ret_m8()
+    JSR list_row
+-   CPY.w !S
+    BCC +
+    JMP list_draw
++   LDA $0A57,y
+    AND #$00FF
+    BEQ .next
+    LDA $0A43,y
+    AND #$00FF
+    TAX
+    LDA $0E15,x
+    AND #$00FF
+    CMP #$0080                  ; as at $81:E6AA
+    BCC +
+    LDA #$0005
++   CMP.w !T2
+    BNE .next
+    JMP list_copy
+.next
+    INY
+    BRA -
 
 ; Battle scene. Who is drawn is set first, where later: $82:EB90 draws the left side, $82:EBC5 the right one.
 scene_unit:                     ; M16, A = id
@@ -427,7 +511,7 @@ result_name:                    ; [$14], X = offset in the map at $7E:6662, $20 
     JSR ram_ptr
     LDA #$2400
     LDX.w #!W_RESULT
-    BRA side
+    JMP side
 info_name:                      ; ($14), X = offset in the map at $7E:6662 (M8)
     %enter()
     TXA
@@ -448,6 +532,20 @@ units_name:                     ; ($14) over the unit list (M8)
     JSR ram_ptr
     LDA #$2400
     LDX.w #!W_UNITS_SIDE
+    LDY #$0000
+    BRA side
+slot_name:                      ; [$14], a name in the save; $22 = offset of the slot in the map at $7E:576A (M16)
+    %enter()
+    LDA $0022
+    CLC
+    ADC #$576A
+    STA.w !DEST
+    LDA $0014
+    STA.b !P
+    LDA $0015
+    STA.b !P+1
+    LDA #$2400
+    LDX.w #!W_SLOT_NAME
     LDY #$0000
 side:
     STA.w !ATTR
@@ -520,6 +618,53 @@ label_draw:
     LDA #$0000
     JSR field
     %ret_m8()
+
+; Save slot, right side (M8): "Day 12" of a battle in progress, its digits at $08DB (units first), or "Cleared"
+slot_day:
+    %enter()
+    JSR slot_at
+    LDA #$0006
+    %setup(!LABEL_PTRS, !W_SLOT_DAY, $2400)
+    LDA #$0040
+    STA.w !BDEL
+    LDA #$0002
+    STA.w !STEP
+    JSR break
+    JSR draw
+    STZ.w !S                    ; not 0 = a digit is drawn, zeros count from here
+    LDX #$0002
+-   LDA $08DB,x
+    AND #$000F
+    BNE +
+    CPX #$0000
+    BEQ +
+    LDY.w !S
+    BEQ .skip
++   INC.w !S
+    ORA #$0060
+    PHX
+    JSR put
+    PLX
+.skip
+    DEX
+    BPL -
+    LDA #$0000                  ; !P is at the end of its string: only blanks
+    JSR field
+    %ret_m8()
+slot_cleared:
+    %enter()
+    JSR slot_at
+    LDA #$0007
+    %setup(!LABEL_PTRS, !W_SLOT_DAY, $2400)
+    LDA #$0000
+    JSR field
+    %ret_m8()
+slot_at:
+    LDA $0022
+    CLC
+    ADC #$5892
+    STA.w !DEST
+    RTS
 
 ; ============================================================ hooks
 ; asar takes the number in `BRA $B156` as the distance itself: branches into the game's code need a label.
@@ -674,6 +819,17 @@ org $81F51F
 org $81E4BA
     JSL units_name
     JMP $E4EA
+org $81A429                     ; save slots (M16)
+    JSL slot_name
+    JMP $A459
+org $81A532
+    JSL slot_day
+    SEC
+    RTS
+org $81A581
+    JSL slot_cleared
+    SEC
+    RTS
 org $81AA55
     JSL entry_name
     REP #$20
