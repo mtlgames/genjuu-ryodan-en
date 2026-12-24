@@ -12,4 +12,7 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| [text.md](text.md) | Encoding, the two text engines and fonts, control codes, pointer and name tables, free space | verified, except free space and the ending's reader |
+| [graphics.md](graphics.md) | Transfer table, survey of Japanese drawn as tiles | verified for toured screens; the rest from the static sweep |
+
+No earlier translation was found (web search, 2026-12-25). tcrf.net and its subdomains were not opened, by project rule.
