@@ -13,10 +13,10 @@ endmacro
 ; Terrain on the battle map's castle panel (M16, A = id)
 terrain_panel:
     %enter()
-    LDX #$52A6
+    LDX #$52A4                  ; the whole panel, centred: the game started one cell in
     STX.w !DEST
     %setup(!TERRAIN_PTRS, !W_TERRAIN_PANEL, $2400)
-    LDA #$0000
+    LDA #$0002
     JSR field
     %ret_m8()
 
@@ -60,10 +60,21 @@ unit_column:
     PHA
     LDA $0022
     CLC
-    ADC #$6662
+    ADC.w #$6672-(!W_UNIT_COLUMN*2) ; grows to the left; asar has no operator precedence
     STA.w !DEST
     PLA
     %setup(!UNIT_PTRS_SHORT, !W_UNIT_COLUMN, $2400)
+    LDA #$0000
+    JSR field
+    %ret_m8()
+unit_column_head:               ; the line above the names
+    %enter()
+    LDA $0022
+    CLC
+    ADC.w #$6672-(!W_UNIT_COLUMN*2)
+    STA.w !DEST
+    LDA #$0005
+    %setup(!LABEL_PTRS, !W_UNIT_COLUMN, $2400)
     LDA #$0000
     JSR field
     %ret_m8()
@@ -108,7 +119,7 @@ list_unit:
     PHA
     LDA $0026
     CLC
-    ADC #$5E6C
+    ADC #$5E6A                  ; the number before it moved one cell to the left
     STA.w !DEST
     LDY $08F0
     STY.w !ATTR
@@ -488,6 +499,10 @@ org $80B172                     ; one piece of frame per cell of the name
     BEQ at_80B1B7
     DEC.w !NC
     BRA at_80B195
+org $80B1B2
+    CPX.w #!W_UNIT_PANEL*2
+org $80B1DD                     ; clears what a wider name left
+    CPX.w #!W_UNIT_PANEL*2+2
 
 org $81CFE0
     JSL unit_card
@@ -497,6 +512,12 @@ org $81D00C
     BEQ at_81D051
     DEC.w !NC
     BRA at_81D02F
+org $81CFD3
+    CPX.w #!W_UNIT_PANEL*2+4
+org $81D04C
+    CPX.w #!W_UNIT_PANEL*2
+org $81D077
+    CPX.w #!W_UNIT_PANEL*2+2
 
 org $80DE41
     JSL summon_line
@@ -505,6 +526,9 @@ org $80DE41
 org $80EC56
     JSL unit_column
     JMP $EC6A
+org $80EC76                     ; its bytes at $80:ECBE stand between code
+    JSL unit_column_head
+    JMP $EC83
 
 org $81BA46
     JSL test_terrain
@@ -525,6 +549,16 @@ org $81BABD
     SEP #$20
     RTS
 
+org $81E52A                     ; unit list: "10." one cell to the left
+    STA.l $7E5E64,x
+org $81E532
+    STA.l $7E5EA4,x
+org $81E545
+    STA.l $7E5E66,x
+org $81E54D
+    STA.l $7E5EA6,x
+org $81E557
+    STA.l $7E5EA8,x
 org $81E56E
     JSL list_unit
     SEP #$20
@@ -545,6 +579,14 @@ org $82ED7A
 org $82ED45
     JSL scene_draw
     RTS
+org $82EBAC                     ; the hearts moved by HEARTS (tools/engine.py) also fill there; Y = a number in their place
+    LDX #$4EFA
+org $82EBCC
+    JSR $ED45
+    LDX #$4F02
+    LDY #$4F04
+    JSR $EBEC
+    NOP
 org $82ECFB                     ; aligned the right side by counting blanks: scene_draw does it
     RTS
 org $82FD6C

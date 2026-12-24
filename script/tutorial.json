@@ -6,7 +6,7 @@
    1
   ],
   "jp": "まず ユニットを {hi}しょうかん{normal}します。\\nさいしょは {hi}へいし{normal}を おすすめします。\\n{page}カーソルを しろか 魔法陣にあわせ\\nＸボタンを おしてください。",
-  "en": ""
+  "en": "First, let's {hi}Summon{normal} a unit. A\\n{hi}Soldier{normal} is a good one to start with.\\n{page}Move the cursor to a castle or a\\nMagic Circle and press the X\\nButton."
  },
  {
   "id": "85B6D5",
@@ -14,7 +14,7 @@
    2
   ],
   "jp": "このとき セレクトボタンをおすと\\nユニットのせいのうを しらべられます。",
-  "en": ""
+  "en": "Press Select at this point to look\\nup what a unit can do."
  },
  {
   "id": "85B6FA",
@@ -22,7 +22,7 @@
    3
   ],
   "jp": "ユニットの しょうかんには\\n{hi}マナ{normal}とよばれる 魔法のちからが\\nひつようです。",
-  "en": ""
+  "en": "To summon a unit, you need a magic\\npower called {hi}Mana{normal}."
  },
  {
   "id": "85B722",
@@ -30,7 +30,7 @@
    4
   ],
   "jp": "{hi}マナ{normal}は いまのターンつかえる\\nマナのりょう。\\n{page}{hi}マリョク{normal}は じぶんのターンが\\nまわってくるたびに もらえる\\nマナのりょうを しめしています。",
-  "en": ""
+  "en": "{hi}Mana{normal} is the amount of mana you can\\nuse this turn.\\n{page}{hi}Magic{normal} is the amount of mana you\\nreceive each time your turn comes\\naround."
  },
  {
   "id": "85B76D",
@@ -38,7 +38,7 @@
    5
   ],
   "jp": "やれることが なくなったら\\nＸボタンで コマンドをよびだし\\n{hi}おわり{normal}を えらんでください。",
-  "en": ""
+  "en": "When there is nothing left to do,\\npress the X Button to call up the\\ncommands and choose {hi}End{normal}."
  },
  {
   "id": "85B79C",
@@ -46,7 +46,7 @@
    6
   ],
   "jp": "これで あなたのターンはおわり\\nあいてのターンに なります。",
-  "en": ""
+  "en": "That ends your turn. Now it's your\\nopponent's turn."
  },
  {
   "id": "85B7BB",
@@ -54,7 +54,7 @@
    7
   ],
   "jp": "へいしを マナリスまであるかせて\\nマナリスを せんりょうします。",
-  "en": ""
+  "en": "Let's walk the Soldier to the\\nManalith and capture the Manalith."
  },
  {
   "id": "85B7DC",
@@ -62,7 +62,7 @@
    8
   ],
   "jp": "マナリスの せんりょうには\\nさいてい ２ターンいじょう\\nかかります。\\n{page}せんりょうのとちゅうで\\nマナリスを はなれてしまうと\\nさいしょから やりなおしに\\nなるので ちゅういしてください。",
-  "en": ""
+  "en": "Capturing a Manalith takes at least\\n2 turns.\\n{page}Be careful: if you leave the\\nManalith halfway through, you have\\nto start all over again."
  },
  {
   "id": "85B83A",
@@ -70,7 +70,7 @@
    9
   ],
   "jp": "へいしをえらび せんりょうを\\nつづけさせます。",
-  "en": ""
+  "en": "Choose the Soldier and let it go on\\ncapturing."
  },
  {
   "id": "85B852",
@@ -78,7 +78,7 @@
    10
   ],
   "jp": "マナリスを せんりょうできました！",
-  "en": ""
+  "en": "You have captured the Manalith!"
  },
  {
   "id": "85B864",
@@ -86,7 +86,7 @@
    11
   ],
   "jp": "マナリスをせんりょうして\\nマリョクが つよくなったため\\nつかえるマナのりょうが ふえました。\\n{page}しょうかんコストの たかい\\n{hi}ゆみへい{normal}を しょうかんしてみます。",
-  "en": ""
+  "en": "Now that you hold the Manalith,\\nyour Magic is stronger and you have\\nmore mana to use.\\n{page}Let's summon an {hi}Archer{normal}, which has\\na higher summoning cost."
  },
  {
   "id": "85B8B6",
@@ -94,7 +94,7 @@
    12
   ],
   "jp": "ユニットが てきとぶつかると\\n{hi}たたかう{normal}コマンドが\\nつかえるように なります。",
-  "en": ""
+  "en": "When a unit runs into an enemy, you\\ncan use the {hi}Fight{normal} command."
  },
  {
   "id": "85B8DF",
@@ -102,7 +102,7 @@
    13
   ],
   "jp": "せんとうを おこなうと\\nユニットのライフや\\nぶきの {hi}こうどうかいすう{normal}が へっていきます。\\n{page}マナリスか しろか 魔法陣のうえに\\nユニットを のせておくと\\nつぎのターンの はじめに\\n{hi}ほきゅう{normal}を することができます。",
-  "en": ""
+  "en": "A battle wears down a unit's Life\\nand uses up the {hi}Actions{normal} of its\\nweapons.\\n{page}Leave a unit on a Manalith, a castle\\nor a Magic Circle, and you can\\n{hi}Resupply{normal} it when your next turn\\nstarts."
  },
  {
   "id": "85B94E",
@@ -110,7 +110,7 @@
    14
   ],
   "jp": "ターンが はじまったら\\n{hi}ぜんほきゅう{normal}コマンドを えらびます。\\n{page}マナリス しろ 魔法陣のうえにいる\\nすべてのユニットが\\nほきゅうを おこないます。",
-  "en": ""
+  "en": "When your turn starts, choose the\\n{hi}Resupply All{normal} command.\\n{page}Every unit on a Manalith, a castle\\nor a Magic Circle is resupplied."
  },
  {
   "id": "85B99A",
@@ -118,7 +118,7 @@
    15
   ],
   "jp": "{hi}ぜんほきゅう{normal}を {hi}オート{normal}にすると\\nターンのはじめに\\nじどうてきに ほきゅうをします。\\n{page}ほきゅうには マナがひつようなので\\nちゅういしてください。\\n{page}つかえるマナが すくないときに\\nほきゅうすると\\nユニットの しょうかんに ひつようなマナが\\nたりなくなることが あります。",
-  "en": ""
+  "en": "Set {hi}Resupply All{normal} to {hi}Auto{normal}, and your\\nunits resupply by themselves at the\\nstart of each turn.\\n{page}Be careful, though: it takes mana\\nto resupply.\\n{page}If you resupply when you have little\\nmana to use, you may not have\\nenough left to summon units."
  },
  {
   "id": "85BA26",
@@ -126,7 +126,7 @@
    16
   ],
   "jp": "{hi}ゆみへい{normal}のように えんかくこうげきの\\nできるユニットの ばあいは\\nてきが しゃていきょりにはいると\\n{hi}たたかう{normal}コマンドが つかえます。",
-  "en": ""
+  "en": "Units that can make ranged\\nattacks, like the {hi}Archer{normal}, can use\\nthe {hi}Fight{normal} command when an enemy\\ncomes into range."
  },
  {
   "id": "85BA6D",
@@ -134,7 +134,7 @@
    17
   ],
   "jp": "えんかくこうげきは\\nてきの はんげきをうけません。\\n{page}てきもみかたも\\nライフがゼロになると\\nぜんめつし\\nマップから きえてしまいます。",
-  "en": ""
+  "en": "Enemies can't strike back at a\\nranged attack.\\n{page}Friend or foe, a unit whose Life\\ndrops to zero is wiped out and\\ndisappears from the map."
  },
  {
   "id": "85BAB1",
@@ -142,7 +142,7 @@
    18
   ],
   "jp": "また やまや もりにいるユニットは\\nへいちや そうげんに いるときより\\nぼうぎょりょくが たかくなります。\\n{page}これは {hi}ちけいこうか{normal}とよばれ\\nそらをとぶユニットいがいは\\nみな このえいきょうを うけています。",
-  "en": ""
+  "en": "Units on peaks or in forests also\\nhave a higher defense than units on\\nplains or grass.\\n{page}This is called the {hi}terrain bonus{normal}. It\\naffects every unit except those\\nthat fly."
  },
  {
   "id": "85BB1B",
@@ -150,7 +150,7 @@
    19
   ],
   "jp": "ユニットに カーソルを あわせて\\nセレクトボタンを おしてみてください。\\n{page}そのユニットにかんする\\nいろいろな じょうほうを\\nマップじょうで しらべることが\\nできます。",
-  "en": ""
+  "en": "Place the cursor on a unit and\\npress Select.\\n{page}Right there on the map, you can\\nlook up all kinds of information\\nabout that unit."
  },
  {
   "id": "85BB70",
@@ -158,7 +158,7 @@
    20
   ],
   "jp": "Ｒボタンをおすと\\nまだ こうどうしていないユニットに\\nカーソルがとんでいきます。",
-  "en": ""
+  "en": "Press the R Button to make the\\ncursor jump to a unit that hasn't\\nacted yet."
  },
  {
   "id": "85BB99",
@@ -166,7 +166,7 @@
    21
   ],
   "jp": "このほかにも いろいろと\\nべんりな ボタンがあります。\\nコマンドの {hi}きろく{normal}をえらぶと\\nボタンのきのうが わかります。",
-  "en": ""
+  "en": "There are many other handy\\nbuttons, too. Choose the {hi}Save{normal}\\ncommand to see what they all do."
  },
  {
   "id": "85BBD6",
@@ -174,7 +174,7 @@
    22
   ],
   "jp": "すべてのてきを ぜんめつさせるか\\nてきのしろを せんりょうすると\\nたたかいは おわります。\\n{page}げんじゅうりょだんの たたかいは\\nこんなかんじで すすんでいきます！\\n{page}ごけんとうを おいのりします！",
-  "en": ""
+  "en": "A battle ends when you wipe out all\\nenemies or capture the enemy's\\ncastle.\\n{page}And that's how the battles of\\nGenjuu Ryodan are fought!\\n{page}We wish you the best of luck!"
  },
  {
   "id": "85BC39",
@@ -182,7 +182,7 @@
    23
   ],
   "jp": "ユニットが せんとうをおこなうと\\nがめんは せんとうモードに きりかわり\\nたたかいのようすが ひょうじされます。",
-  "en": ""
+  "en": "When units fight, the screen\\nswitches to battle mode and shows\\nhow the battle goes."
  },
  {
   "id": "85BC72",
@@ -190,7 +190,7 @@
    24
   ],
   "jp": "マナリスをひとつ せんりょうすると\\nマリョクが １００ふえます。\\nつぎのターンからは つかえるマナが\\n１００ふえることに なります。",
-  "en": ""
+  "en": "Each Manalith you capture raises\\nyour Magic by 100. Starting next\\nturn, you can use 100 more mana."
  },
  {
   "id": "85BCB5",
@@ -198,6 +198,6 @@
    25
   ],
   "jp": "ルールせつめいに ようこそ。\\n{page}ここでは げんじゅうりょだんの\\nきほんの あそびかたを\\nせつめいします。",
-  "en": ""
+  "en": "Welcome to the Tutorial.\\n{page}Here we explain the basics of how\\nto play Genjuu Ryodan."
  }
 ]

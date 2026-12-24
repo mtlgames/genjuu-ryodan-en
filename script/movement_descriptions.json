@@ -5,7 +5,7 @@
    0
   ],
   "jp": "ドラゴンの足で歩くため\\n悪路を ほとんど苦にせず\\n溶岩の上でも ダメージを受けない。",
-  "en": ""
+  "en": "Walks on a dragon's feet: rough\\nground hardly slows it, and even\\nlava does it no harm."
  },
  {
   "id": "85BD3E",
@@ -13,7 +13,7 @@
    1
   ],
   "jp": "地上を歩いて 移動する。\\n水の上は歩けない。\\nあさせや荒れ地 氷などの悪路では\\n移動速度が きょくたんに落ちる。",
-  "en": ""
+  "en": "Moves over the ground on foot. It\\ncan't walk on water. Shallows,\\nbarrens, ice and other rough ground\\nslow it down badly."
  },
  {
   "id": "85BD86",
@@ -21,7 +21,7 @@
    2
   ],
   "jp": "悪路を ほとんど苦にせず\\n水の上も歩くことができる。",
-  "en": ""
+  "en": "Rough ground hardly slows it, and\\nit can even walk on water."
  },
  {
   "id": "85BDA7",
@@ -29,7 +29,7 @@
    3
   ],
   "jp": "馬に乗って 地上を高速で移動する。\\n悪路では 移動速度が落ちる。",
-  "en": ""
+  "en": "Rides a horse: fast on the ground,\\nbut slowed down by rough terrain."
  },
  {
   "id": "85BDD4",
@@ -37,7 +37,7 @@
    4
   ],
   "jp": "野生動物のように 地上を高速で移動。\\n悪路を ほとんど苦にしないため\\nマップによっては 騎馬移動よりも\\n高速に移動できる。",
-  "en": ""
+  "en": "Runs fast over the ground like a\\nwild animal. Rough terrain hardly\\nmatters to it, so on some maps it is\\nfaster than a rider on horseback."
  },
  {
   "id": "85BE23",
@@ -45,7 +45,7 @@
    5
   ],
   "jp": "車輪で地上を走る。\\n悪路では きょくたんに\\nスピードが落ちてしまう。",
-  "en": ""
+  "en": "Rolls over the ground on wheels.\\nRough terrain slows it down badly."
  },
  {
   "id": "85BE4E",
@@ -54,7 +54,7 @@
    7
   ],
   "jp": "水上での移動・戦闘を得意とする。\\n水や川以外の場所では\\nほとんど 一歩しか移動できず\\n防御力も下がる。",
-  "en": ""
+  "en": "At its best moving and fighting on\\nwater. Away from water and rivers\\nit can hardly move more than one\\nstep, and its defense drops."
  },
  {
   "id": "85BE96",
@@ -62,7 +62,7 @@
    8
   ],
   "jp": "空中に 浮かんだじょうたいで\\n地上近くを移動する。\\n悪路を苦にしないのは長所だが\\n地形効果を あまり受けないのが短所。",
-  "en": ""
+  "en": "Floats just above the ground. The\\ngood side: rough terrain doesn't\\nslow it down. The bad side: it gets\\nlittle terrain bonus."
  },
  {
   "id": "85BEE3",
@@ -70,7 +70,7 @@
    9
   ],
   "jp": "空を飛んで移動するため\\nあらゆる地形を 無視して移動できる。\\n城や魔法陣以外の場所では\\n地形効果の影響を まったく受けない。",
-  "en": ""
+  "en": "Flies through the air, so it can\\nignore any terrain. Except on\\ncastles and Magic Circles, it gets\\nno terrain bonus at all."
  },
  {
   "id": "85BF34",
@@ -78,7 +78,7 @@
    10
   ],
   "jp": "目的地に 瞬間移動するため\\n悪路をいっさい苦にしない。\\nまわりを 敵にかこまれても\\nなんなく抜け出すことができる。",
-  "en": ""
+  "en": "Moves to its goal in an instant, so\\nrough terrain never matters. Even\\nwhen surrounded by enemies, it\\nslips away with ease."
  },
  {
   "id": "85BF79",
@@ -86,7 +86,7 @@
    11
   ],
   "jp": "水上も地上も 歩くことができる。\\nただし地上では\\n悪路の影響をうけやすく\\n防御力が下がる。",
-  "en": ""
+  "en": "Can walk on water and on land. On\\nland, however, rough terrain\\naffects it badly and its defense\\ndrops."
  },
  {
   "id": "85BFB6",
@@ -94,7 +94,7 @@
    12
   ],
   "jp": "水上での移動・戦闘を得意とする。\\n水や川以外の場所では\\nほとんど 一歩しか移動できず\\n防御力も下がる。",
-  "en": ""
+  "en": "At its best moving and fighting on\\nwater. Away from water and rivers\\nit can hardly move more than one\\nstep, and its defense drops."
  },
  {
   "id": "85BFFE",
@@ -102,7 +102,7 @@
    13
   ],
   "jp": "地上を歩いて 移動する。\\n水の上は歩けないが あさせや荒れ地 \\n氷などの悪路は あるていど歩ける。",
-  "en": ""
+  "en": "Moves over the ground on foot. It\\ncan't walk on water, but copes\\nfairly well with shallows, barrens,\\nice and other rough ground."
  },
  {
   "id": "85C03C",
@@ -110,7 +110,7 @@
    14
   ],
   "jp": "ふくらませれば 飛行ユニットに\\n着陸すれば 歩行ユニットに\\n変形することができる。",
-  "en": ""
+  "en": "Inflated, it transforms into a flying\\nunit; landed, into a walking unit."
  },
  {
   "id": "85C06A",
@@ -118,6 +118,6 @@
    15
   ],
   "jp": "こぎだせば船移動に\\nかつげば歩行移動に\\n変形して移動タイプを\\n変えることができる。",
-  "en": ""
+  "en": "Launched, it moves like a ship;\\ncarried, it moves on foot. By\\ntransforming it can change its\\nmovement type."
  }
 ]

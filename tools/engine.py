@@ -27,9 +27,12 @@ POOL = [c for a, b in ((0x01, 0x32), (0x37, 0x3B), (0x46, 0x5E), (0x6C, 0x7F), (
                        (0xC6, 0xDE), (0xE2, 0xE7), (0xEA, 0xEB), (0xED, 0xEF)) for c in range(a, b + 1)]
 
 # --- cells of each field the engine draws outside the windows, measured with the marker build (docs/boxes.tsv)
-WIDTHS = {"TERRAIN_PANEL": 5, "UNIT_PANEL": 8, "SUMMON": 13, "UNIT_COLUMN": 8, "LIST_UNIT": 9, "LIST_STATE": 5, "SCENE": 8,
-          "STATS": 8, "STATS_NAME": 18, "STATS_SKILL": 12, "BEST": 6, "ARMY": 8, "RESULT": 8, "INFO": 7, "UNITS_SIDE": 8, "PROMPT": 15, "LABEL": 7}
-OTHER = {"X_LIST_STATE": 0, "PROMPT_AT": 0x5F72}
+WIDTHS = {"TERRAIN_PANEL": 6, "UNIT_PANEL": 10, "SUMMON": 13, "UNIT_COLUMN": 10, "LIST_UNIT": 10, "LIST_STATE": 5, "SCENE": 11,
+          "STATS": 9, "STATS_NAME": 18, "STATS_SKILL": 13, "BEST": 6, "ARMY": 8, "RESULT": 8, "INFO": 7, "UNITS_SIDE": 8, "PROMPT": 15, "LABEL": 7}
+OTHER = {"X_LIST_STATE": 6, "PROMPT_AT": 0x5F72}
+# Battle scene: the hearts (2x2 tiles) in the panel maps move one cell to the right on the left side and one to the left on
+# the right side, so that a name has 9 cells and may run into the heart's transparent edge. (map, column, new column)
+HEARTS = [(0xCF9AA0, 12, 13), (0xCF9AA0, 18, 17), (0xCF96A0, 18, 17)]
 
 # --- windows: {frame: (cells, windows drawn in it)}, borders included; at most 128 cells a window. A frame without a
 # cursor is centred again, one with a cursor grows to the right (the cursor's place is in the code).
@@ -66,7 +69,8 @@ POINTERS = {
     "SCENARIO_PTRS": "scenario", "MAP_PTRS": "map_names", "MUSIC_PTRS": "music_names", "ENDING_PTRS": "ending",
 }
 NAME_TYPES = ["COMMAND_PTRS", "ATTACK_PTRS", "STATUS_PTRS", "RANGE_PTRS", "RANGE_PTRS", "UNIT_PTRS_SHORT", "KINGDOMS"]
-LABELS = ["label_best_days", "label_days_world_map", "label_days_the_end", "label_name_entry", "label_skill"]
+LABELS = ["label_best_days", "label_days_world_map", "label_days_the_end", "label_name_entry", "label_skill",
+          "label_units_gained"]
 STORY = {NAMES[table] for table, _, _, font, _ in textrom.TABLES if font == "story"}
 
 
@@ -229,6 +233,13 @@ def apply(rom, texts):
         out[at:at + 2] = (sum(fonts["story"][0][c] for c in name) // 2 - 128 & 0xFFFF).to_bytes(2, "little")
     for i in range(6):  # the game copies a kingdom's name into RAM: a code the engine draws as the whole name
         out[off(0x8484AA) + i * 8:off(0x8484AA) + i * 8 + 8] = bytes([i + 1]).ljust(8, b"\0")
+    for panel, old, new in HEARTS:
+        for row in (2, 3):
+            at = off(panel) + 64 * row
+            heart = rom[at + 2 * old:at + 2 * old + 4]
+            assert heart == bytes([0x16 + 16 * (row - 2), 4, 0x17 + 16 * (row - 2), 4]), f"no heart in {panel:06X}"
+            out[at + 2 * old:at + 2 * old + 4] = bytes(4)
+            out[at + 2 * new:at + 2 * new + 4] = heart
     for i in FONT_TRANSFERS:
         at = off(0x8180ED) + i * 6
         assert out[at:at + 3] == b"\x00\xc0\xb5", f"transfer {i:02X} does not load the menu font"

@@ -5,7 +5,7 @@
    26
   ],
   "jp": "{usable}{namepad:004909}\\n{usable}{namepad:004A09}\\n{usable}{namepad:004B09}\\n{usable}{namepad:004C09}\\n{usable}{namepad:004D09}\\n{usable}{namepad:004E09}",
-  "en": ""
+  "en": "{usable}{namepad:004909}\\n{usable}{namepad:004A09}\\n{usable}{namepad:004B09}\\n{usable}{namepad:004C09}\\n{usable}{namepad:004D09}\\n{usable}{namepad:004E09}"
  },
  {
   "id": "85C78F",
@@ -13,7 +13,7 @@
    0
   ],
   "jp": "{usable}{namepad:004909}\\n{usable}{namepad:004A09}\\n{usable}{namepad:004B09}\\n{usable}{namepad:004C09}\\n{usable}{namepad:004D09}",
-  "en": ""
+  "en": "{usable}{namepad:004909}\\n{usable}{namepad:004A09}\\n{usable}{namepad:004B09}\\n{usable}{namepad:004C09}\\n{usable}{namepad:004D09}"
  },
  {
   "id": "85C7AD",
@@ -21,7 +21,7 @@
    8
   ],
   "jp": "{usable}{namepad:004909}\\n{usable}{namepad:004A09}\\n{usable}{namepad:004B09}\\n{usable}{namepad:004C09}",
-  "en": ""
+  "en": "{usable}{namepad:004909}\\n{usable}{namepad:004A09}\\n{usable}{namepad:004B09}\\n{usable}{namepad:004C09}"
  },
  {
   "id": "85C7C5",
@@ -29,7 +29,7 @@
    1
   ],
   "jp": "{namepad:01FA08} {glyph:FE08}／{glyph:FC08}\\n{namepad:01FB08} {glyph:FF08}／{glyph:FD08}",
-  "en": ""
+  "en": "{namepad:01FA08}{goto:09}{glyph:FE08}/{glyph:FC08}\\n{namepad:01FB08}{goto:09}{glyph:FF08}/{glyph:FD08}"
  },
  {
   "id": "85C7DF",
@@ -37,7 +37,7 @@
    2
   ],
   "jp": "{center:CB0A}\\n  {num:02DE0A}日目",
-  "en": ""
+  "en": "{center:CB0A}\\n{goto:04}Day {num:02DE0A}"
  },
  {
   "id": "85C7EC",
@@ -45,7 +45,7 @@
    11
   ],
   "jp": "{center:D30A}\\n  {num:02DE0A}日目",
-  "en": ""
+  "en": "{center:D30A}\\n{goto:04}Day {num:02DE0A}"
  },
  {
   "id": "85C7F9",
@@ -53,7 +53,7 @@
    3
   ],
   "jp": "おわります\\nよろしいですか？\\n{choice}は い  いいえ",
-  "en": ""
+  "en": "End your turn.\\nAre you sure?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85C812",
@@ -61,7 +61,7 @@
    4
   ],
   "jp": "ほきゅうする\\nオートにする",
-  "en": ""
+  "en": "Resupply now\\nSet to Auto"
  },
  {
   "id": "85C820",
@@ -69,7 +69,7 @@
    9
   ],
   "jp": "オートやめる",
-  "en": ""
+  "en": "Turn off Auto"
  },
  {
   "id": "85C827",
@@ -77,7 +77,7 @@
    10
   ],
   "jp": "ぜんほきゅう",
-  "en": ""
+  "en": "Resupply All"
  },
  {
   "id": "85C82E",
@@ -85,7 +85,7 @@
    5
   ],
   "jp": "{namepad:01FA08} {glyph:FE08}／{glyph:FC08}",
-  "en": ""
+  "en": "{namepad:01FA08}{goto:09}{glyph:FE08}/{glyph:FC08}"
  },
  {
   "id": "85C83B",
@@ -93,7 +93,7 @@
    6
   ],
   "jp": "ぜんめつ",
-  "en": ""
+  "en": "Wiped out"
  },
  {
   "id": "85C840",
@@ -101,7 +101,7 @@
    7
   ],
   "jp": "せんりょう",
-  "en": ""
+  "en": "Captured"
  },
  {
   "id": "85C846",
@@ -109,7 +109,7 @@
    29
   ],
   "jp": "マナリスがこわれました！",
-  "en": ""
+  "en": "The Manalith is broken!"
  },
  {
   "id": "85C853",
@@ -117,7 +117,7 @@
    12
   ],
   "jp": "ユニットすう{numpad:01FA08}／２０",
-  "en": "",
+  "en": "Units {numpad:01FA08}/20",
   "notes": "ユニットすう is one tiny label squeezed into 5 cells"
  },
  {
@@ -126,7 +126,7 @@
    13
   ],
   "jp": "マナがたりません！",
-  "en": ""
+  "en": "Not enough mana!"
  },
  {
   "id": "85C86A",
@@ -134,7 +134,7 @@
    14
   ],
   "jp": "ここでは召喚できません！",
-  "en": ""
+  "en": "You can't summon here!"
  },
  {
   "id": "85C877",
@@ -142,7 +142,7 @@
    15
   ],
   "jp": "これいじょう召喚できません！",
-  "en": ""
+  "en": "You can't summon any more!"
  },
  {
   "id": "85C886",
@@ -150,7 +150,7 @@
    16
   ],
   "jp": "補給ずみです！",
-  "en": ""
+  "en": "Fully supplied!"
  },
  {
   "id": "85C88E",
@@ -158,7 +158,7 @@
    17
   ],
   "jp": "行動ポイントが残っていません！",
-  "en": ""
+  "en": "It has no Action Points left!"
  },
  {
   "id": "85C89E",
@@ -166,7 +166,7 @@
    18
   ],
   "jp": "ユニットがいるので召喚できません！",
-  "en": ""
+  "en": "A unit is there: you can't summon!"
  },
  {
   "id": "85C8B0",
@@ -174,7 +174,7 @@
    19
   ],
   "jp": "１１いじょうの合流はできません！",
-  "en": ""
+  "en": "You can't merge into 11 or more!"
  },
  {
   "id": "85C8C1",
@@ -182,7 +182,7 @@
    20
   ],
   "jp": "合流しますか？\\n{choice}は い  いいえ",
-  "en": ""
+  "en": "Merge them?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85C8D3",
@@ -190,7 +190,7 @@
    21
   ],
   "jp": "これいじょう補給できません！",
-  "en": ""
+  "en": "You can't resupply any more!"
  },
  {
   "id": "85C8E2",
@@ -198,7 +198,7 @@
    22
   ],
   "jp": "眠っています！",
-  "en": ""
+  "en": "It's asleep!"
  },
  {
   "id": "85C8EA",
@@ -206,7 +206,7 @@
    23
   ],
   "jp": "魂を奪われています！",
-  "en": ""
+  "en": "Its soul is stolen!"
  },
  {
   "id": "85C8F5",
@@ -214,7 +214,7 @@
    24
   ],
   "jp": "石化しています！",
-  "en": ""
+  "en": "Turned to stone!"
  },
  {
   "id": "85C8FE",
@@ -222,7 +222,7 @@
    25
   ],
   "jp": "じょうたいチェック",
-  "en": ""
+  "en": "Status Check"
  },
  {
   "id": "85C908",
@@ -230,7 +230,7 @@
    27
   ],
   "jp": "合流",
-  "en": ""
+  "en": "Merge"
  },
  {
   "id": "85C90B",
@@ -238,7 +238,7 @@
    28
   ],
   "jp": "きろくしました！",
-  "en": ""
+  "en": "Game saved!"
  },
  {
   "id": "85C914",
@@ -246,7 +246,7 @@
    30
   ],
   "jp": "マナリスはしんきろうだった！",
-  "en": ""
+  "en": "The Manalith was a mirage!"
  },
  {
   "id": "85C923",
@@ -254,7 +254,7 @@
    31
   ],
   "jp": "亡者と化しています！",
-  "en": ""
+  "en": "It's now a Zombie!"
  },
  {
   "id": "85C92E",
@@ -262,7 +262,7 @@
    32
   ],
   "jp": "きろくします\\nよろしいですか？\\n{choice}は い  いいえ",
-  "en": ""
+  "en": "Save the game.\\nAre you sure?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85C948",
@@ -270,7 +270,7 @@
    33
   ],
   "jp": "ではきろくしません！",
-  "en": ""
+  "en": "Then I won't save!"
  },
  {
   "id": "85C953",
@@ -278,7 +278,7 @@
    34
   ],
   "jp": "召喚できるユニットが\\nいません！",
-  "en": ""
+  "en": "There are no units\\nto summon!"
  },
  {
   "id": "85C964",
@@ -286,7 +286,7 @@
    35
   ],
   "jp": "{name:05A00A}が\\nいっしょに たたかいたいと\\nいっています！",
-  "en": ""
+  "en": "{name:05A00A}\\nwants to fight\\nat your side!"
  },
  {
   "id": "85C980",
@@ -294,7 +294,7 @@
    36
   ],
   "jp": "{name:05A00A}たちが\\nいっしょに たたかいたいと\\nいっています！",
-  "en": ""
+  "en": "{name:05A00A} units\\nwant to fight\\nat your side!"
  },
  {
   "id": "85C99E",
@@ -302,7 +302,7 @@
    37
   ],
   "jp": "このユニットと\\nわかれますか？\\n{choice}は い  いいえ",
-  "en": ""
+  "en": "Part with\\nthis unit?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85C9B8",
@@ -310,7 +310,7 @@
    38
   ],
   "jp": "ここで\\nたたかいますか？\\n{choice}は い  いいえ",
-  "en": ""
+  "en": "Do you want to\\nfight here?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85C9CF",
@@ -318,7 +318,7 @@
    39
   ],
   "jp": "アースリングの えいゆう\\n{str:CB0A}王の でんせつを\\nたいけんする シナリオモードです。",
-  "en": ""
+  "en": "This is Story Mode, where you\\nlive the legend of King {str:CB0A},\\nhero of Earthling."
  },
  {
   "id": "85C9FA",
@@ -326,7 +326,7 @@
    40
   ],
   "jp": "ひみつ",
-  "en": ""
+  "en": "Secret"
  },
  {
   "id": "85C9FE",
@@ -334,7 +334,7 @@
    41
   ],
   "jp": "はじめてプレーするかたは\\nぜひ ごらんください。",
-  "en": ""
+  "en": "If this is your first time playing,\\nplease be sure to watch this."
  },
  {
   "id": "85CA17",
@@ -342,7 +342,7 @@
    42
   ],
   "jp": "{str:CB0A}王の でんせつには\\nでてこなかった エピソード。\\nれきしの うらばなしです。",
-  "en": ""
+  "en": "Episodes that aren't told in the\\nlegend of King {str:CB0A}: the other\\nside of history."
  },
  {
   "id": "85CA41",
@@ -350,7 +350,7 @@
    43
   ],
   "jp": "つづきから\\nマップ１からやりなおす",
-  "en": ""
+  "en": "Continue\\nStart over from Map 1"
  },
  {
   "id": "85CA53",
@@ -358,7 +358,7 @@
    44
   ],
   "jp": "マップ{numpad:81FA08}のつづきから\\nマップをえらびなおす\\nマップ１からやりなおす",
-  "en": ""
+  "en": "Continue from Map {numpad:81FA08}\\nChoose another map\\nStart over from Map 1"
  },
  {
   "id": "85CA78",
@@ -374,7 +374,7 @@
    46
   ],
   "jp": "つづきから\\nさいしょから",
-  "en": ""
+  "en": "Continue\\nStart from the beginning"
  },
  {
   "id": "85CA86",
@@ -382,7 +382,7 @@
    47
   ],
   "jp": "ぜんめつちゅう！",
-  "en": ""
+  "en": "Still wiped out!"
  },
  {
   "id": "85CA8F",
@@ -390,7 +390,7 @@
    48
   ],
   "jp": "そこでは\\n行動できません！",
-  "en": ""
+  "en": "It can't act\\nthere!"
  },
  {
   "id": "85CA9D",
@@ -398,7 +398,7 @@
    49
   ],
   "jp": "ひとりであそぶ\\nふたりであそぶ\\nかんせんする",
-  "en": ""
+  "en": "One player\\nTwo players\\nWatch"
  },
  {
   "id": "85CAB4",
@@ -406,7 +406,7 @@
    50
   ],
   "jp": "どちらのくにであそぶか\\nえらんでください",
-  "en": ""
+  "en": "Choose the kingdom\\nyou want to play."
  },
  {
   "id": "85CAC9",
@@ -414,7 +414,7 @@
    51
   ],
   "jp": "{name:06FA08}で\\nよろしいですか？\\n{choice}は い  いいえ",
-  "en": ""
+  "en": "{name:06FA08}.\\nIs that all right?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85CAE2",
@@ -422,7 +422,7 @@
    52
   ],
   "jp": "１プレイヤーが\\nプレーするくにを\\nえらんでください",
-  "en": ""
+  "en": "Player 1, choose\\nthe kingdom you\\nwant to play."
  },
  {
   "id": "85CAFC",
@@ -430,7 +430,7 @@
    53
   ],
   "jp": "このたたかいを\\nかんせんしますか\\n{choice}は い  いいえ",
-  "en": ""
+  "en": "Do you want to\\nwatch this battle?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85CB17",
@@ -438,7 +438,7 @@
    54
   ],
   "jp": "せんりょうちゅう",
-  "en": ""
+  "en": "Capturing"
  },
  {
   "id": "85CB20",
@@ -446,7 +446,7 @@
    55
   ],
   "jp": "マナこわしちゅう",
-  "en": ""
+  "en": "Shattering"
  },
  {
   "id": "85CB29",
@@ -454,7 +454,7 @@
    56
   ],
   "jp": "きろく{numpad:00FA08}をけして\\nいいですか？\\n{choice}は い  いいえ",
-  "en": ""
+  "en": "Erase Save {numpad:00FA08}.\\nIs that all right?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85CB46",
@@ -462,7 +462,7 @@
    57
   ],
   "jp": "ルールせつめいを\\nみますか？\\n{choice}は い  いいえ",
-  "en": ""
+  "en": "Do you want to\\nsee the Tutorial?\\n{choice}Yes{goto:05}No"
  },
  {
   "id": "85CB5F",
@@ -470,7 +470,7 @@
    58
   ],
   "jp": "げんじゅうりょだんモードで\\nクリアしたマップを いろいろな\\nあそびかたで プレーできます。",
-  "en": ""
+  "en": "Play the maps you have cleared in\\nGenjuu Ryodan mode in many\\ndifferent ways."
  },
  {
   "id": "85CB8D",
@@ -478,7 +478,7 @@
    59
   ],
   "jp": "じかんぎれ",
-  "en": ""
+  "en": "Time's up!"
  },
  {
   "id": "85CB93",
@@ -486,7 +486,7 @@
    60
   ],
   "jp": "いどうはんい\\nこうげきはんい\\nせいのうをみる",
-  "en": ""
+  "en": "Movement\\nAttack\\nStats"
  },
  {
   "id": "85CBAA",
@@ -494,7 +494,7 @@
    61
   ],
   "jp": "やっぱりやめておく\\nほんとうにマップ１からやりなおす",
-  "en": ""
+  "en": "No, leave it as it is\\nYes, start over from Map 1"
  },
  {
   "id": "85CBC5",
@@ -502,6 +502,6 @@
    62
   ],
   "jp": "対 空  遠 隔  行動回数  射 程\\n {glyph:FA08}    {glyph:FB08}     {glyph:FC08}   {namepad:03FD08}",
-  "en": ""
+  "en": "Anti-Air{goto:07}Ranged{goto:0D}Actions{goto:13}Range\\n{goto:02}{glyph:FA08}{goto:09}{glyph:FB08}{goto:0F}{glyph:FC08}{goto:13}{namepad:03FD08}"
  }
 ]

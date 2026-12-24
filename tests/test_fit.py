@@ -22,7 +22,7 @@ def errors(group, en, jp="あ"):
 
 def test_long_lines_and_extra_lines_are_named():
     assert not errors("status", "Asleep")
-    assert "status has 40" in errors("status", "Fast asleep")[0]
+    assert "status has 38" in errors("status", "Fast asleep")[0]
     assert not errors("window_03", "End turn?")
     assert "4 lines" in errors("window_03", "a\\nb\\nc\\nd")[0]
 

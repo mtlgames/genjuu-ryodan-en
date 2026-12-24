@@ -41,8 +41,9 @@ def rows():
         if path.stem in DERIVED:
             continue
         for entry in json.loads(path.read_text("utf-8")):
-            if path.stem != "windows":
-                yield f"{path.stem}/{entry['id']}", path.stem, entry
+            if path.stem != "windows":  # the priests of the buildings only appear in the scene of a capture
+                group = "units_priests" if path.stem == "units" and entry["slots"][0] >= 0x4C else path.stem
+                yield f"{path.stem}/{entry['id']}", group, entry
                 continue
             for slot in entry["slots"]:
                 yield f"windows/{entry['id']}", f"window_{slot:02X}", entry
@@ -62,11 +63,13 @@ def window_pixels(rom):
 
 class Ruler:
     def __init__(self, budgets):
-        widest = {}
+        widest = dict.fromkeys((engine.POINTERS[t] for t in engine.NAME_TYPES), 0)
         for _, group, entry in rows():
+            if group not in widest:
+                continue
             text = entry["en"] or None
             size = self.name(text) if text else budgets.get(group, (0,))[0]
-            widest[group] = max(widest.get(group, 0), size if entry["jp"] else 0)
+            widest[group] = max(widest[group], size if entry["jp"] else 0)
         self.names = [widest[engine.POINTERS[t]] for t in engine.NAME_TYPES]
         letter = max(engine.ADVANCE["menu"].values())
         self.player = {"menu": max(6 * letter, self.names[6]), "story": max(6 * 8, engine.width("Earthling", "story"))}
@@ -104,8 +107,8 @@ class Ruler:
             yield (len(line) * 8 if group == "units_stats_screen" else self.line(line, font)), line  # its letters are tiles
 
 
-def check(budgets, found=rows):
-    ruler, errors = Ruler(budgets), []
+def check(budgets, found=rows, ruler=None):
+    ruler, errors = ruler or Ruler(budgets), []
     for id_, group, entry in found():
         if group not in budgets or not entry["en"]:
             continue  # boxes.py names a group without a row

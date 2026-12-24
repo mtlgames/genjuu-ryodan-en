@@ -1,7 +1,7 @@
 # group	wrap	pixels x lines (x0 = any)	shot (marker build)	note. Checked by tools/fit.py; wrap px = proportional font
 attack_effects	px	192x2	work/qa/shots/attack_effects.png	stats screen, above the attack's values (window_3E)
-attack_ranges	px	24x1	work/qa/shots/attack_ranges.png	stats screen; three glyphs, not text
-attacks	px	64x1	work/qa/shots/attacks.png	battle scene and stats screen 8 cells; battle test 10
+attack_ranges	px	32x1	work/qa/shots/attack_ranges.png	stats screen, under "Range"
+attacks	px	73x1	work/qa/shots/attacks.png	stats screen 9 cells, and the last column of a letter is blank; battle scene 11, battle test 10
 commands	px	56x1	work/qa/shots/commands.png	unit command window (window_00, _08, _1A)
 ending	px	248x0	work/qa/shots/ending.png	story font, centred, scrolls
 kingdoms	px	56x1	work/qa/shots/kingdoms.png	map info 7 cells; results 8
@@ -16,12 +16,14 @@ movement_types	px	64x1	work/qa/shots/movement_types.png	stats screen
 music_names	px	248x1	work/qa/shots/music_names.png	story font, centred
 openings	px	248x0	work/qa/shots/openings.png	story font, centred, scrolls
 scenario	px	248x0	work/qa/shots/scenario.png	story font, centred, scrolls
-skills	px	96x1	work/qa/shots/skills.png	stats screen
-status	px	40x1	work/qa/shots/status.png	last column of the unit list
-terrain	px	40x1	work/qa/shots/terrain.png	panel of the battle map; battle test 12 cells
+skills	px	104x1	work/qa/shots/skills.png	stats screen
+status	px	38x1	work/qa/shots/status.png	last column of the unit list
+terrain	px	46x1	work/qa/shots/terrain.png	panel of the battle map, inside its frame; battle test 12 cells
 tutorial	px	192x4	work/qa/shots/tutorial.png	4 lines on screen, {page} waits for a button
 unit_descriptions	px	192x5	work/qa/shots/unit_descriptions.png	stats screen, description box
-units	px	64x1	work/qa/shots/units.png	map panel, cards, battle scene 8 cells; lists 9, summon list 13
+label_units_gained	px	80x1	work/qa/shots/label_units_gained.png	map info before a battle, over the units that joined there
+units_priests	px	88x1	work/qa/shots/units_priests.png	battle scene of a capture, 11 cells
+units	px	77x1	work/qa/shots/units.png	map panel, cards, unit list 10 cells; battle scene 9 and the edge of the heart; battle test 9
 units_stats_screen	px	144x1	work/qa/shots/units_stats_screen.png	18 letters of 8 pixels, up to the price
 window_00	px	56x5	work/qa/shots/window_00.png	
 window_01	px	96x2	work/qa/shots/window_01.png	

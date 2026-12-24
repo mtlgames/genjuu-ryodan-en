@@ -24,6 +24,7 @@ NAMES = {
     0x84859F: "units", 0x8484AA: "kingdoms", 0x84846E: "skills", 0x84882F: "units_stats_screen", 0x848A8F: "terrain",
     0x81EF88: "label_best_days", 0x81EF96: "label_days_world_map", 0x82D74D: "label_days_the_end",
     0xCFA7B4: "label_name_entry", 0xCFA7F4: "label_name_entry_bottom", 0x81DAA7: "label_skill",
+    0x80ECBE: "label_units_gained",
 }
 CONTROLS = {
     "menu": {0xF0: "hi", 0xF1: "page", 0xF5: "str", 0xF6: "name", 0xF7: "choice", 0xF8: "normal", 0xF9: "usable",
