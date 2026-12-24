@@ -27,9 +27,10 @@ SMALL = {k: v.split("/") for k, v in {
     "t": ".#./.#./###/.#./.#./..#", "u": "/.../#..#/#..#/#..#/.###", "y": "/.../#..#/#..#/#..#/.###/...#/###.",
     ":": "././#/././#", " ": "..",
 }.items()}
-# "Mana" in the 16 pixels of the original マナ
+# "Mana" in the 16 pixels of the original マナ, and "Magic" for the status bar
 TINY = {k: v.split("/") for k, v in {
     "M": "#..#/####/####/#..#/#..#/#..#", "a": "//.##/#.#/#.#/.##", "n": "//##./#.#/#.#/#.#",
+    "g": "//.##/#.#/#.#/.##/..#/##.", "i": "#//#/#/#/#", "c": "//.##/#../#../.##",
 }.items()}
 # marks on a unit, 8x8: no English word fits (D4 allows no "SL"), so a picture: z z, a heart, a boulder
 ICONS = {k: v.split("/") for k, v in {
@@ -180,9 +181,9 @@ CAPTION = {"copies": (0xCCE000, 0xCF8620), "keep": 14}
 SETTING = {"ink": (15,), "paper": 13, "x": 0}
 BUTTON = {"ink": (3, 4), "font": "story", "bold": 2, "track": -1, "paper": "diagonal", "page": 1}
 COMMAND = {"ink": (7,)}
-HUD = {"ink": (15, 4), "font": "small", "y": 0, "paper": "row", "plain": (1, 0x2010), "look": 0x3000,
+HUD = {"ink": (15, 4), "font": "tiny", "y": 0, "paper": "row", "plain": (1, 0x2010), "look": 0x3000,
        "copies": (0xCFA0E0,)}  # the map with the unit panel
-INFO = {"ink": (3,), "font": "small", "x": 1}
+INFO = {"ink": (3,), "font": "small", "x": 4, "y": 5}  # clear of the flag: no room for the colons of the Japanese
 RING = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)]
 WOOD = {"paper": 2, "face": (0xC, 0xC, 0xD, 0xE, 0xF), "rim": (0xA, ((1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (2, 2)))}
 BOARD = {"block": "boards", **WOOD}
@@ -204,7 +205,7 @@ LABELS = {
     "slot_continue": label("army", 0xCD9800, 21, 5, 10, "Continue", **SLOT),
     "slot_copy": label("army", 0xCD9800, 21, 17, 10, "Copy Save", **SLOT),
     "slot_new": label("army", 0xCD9800, 25, 5, 10, "New Game", **SLOT),
-    "slot_erase": label("army", 0xCD9800, 25, 17, 10, "Erase Save", **SLOT),
+    "slot_erase": label("army", 0xCD9800, 25, 17, 10, "Erase Save", x=9, **SLOT),  # clear of the cursor
     # controls, settings, "save and stop"
     "controls": label("settings", 0xCCE800, 2, 10, 12, "Controls", 3, ink=(1,), font="story", bold=2, y=4,
                       copies=(0xCCE000, 0xCF8620)),
@@ -223,10 +224,10 @@ LABELS = {
     "set_hex": label("settings", 0xCCE000, 13, 10, 8, "Hex Grid", **SETTING),
     "set_music": label("settings", 0xCCE000, 15, 10, 8, "Music", **SETTING),
     "set_speed": label("settings", 0xCCE000, 17, 10, 8, "Speed", **SETTING),
-    "stop_1": label("settings", 0xCF8620, 11, 11, 11, "Save and", x=0, ink=(15,), paper=13),
-    "stop_2": label("settings", 0xCF8620, 13, 11, 11, "quit?",x=0, ink=(15,), paper=13),
-    "stop_yes": label("settings", 0xCF8620, 16, 10, 4, "Yes", ink=(15,), paper=13),
-    "stop_no": label("settings", 0xCF8620, 16, 17, 4, "No", ink=(15,), paper=13),
+    "stop_1": label("settings", 0xCF8620, 11, 11, 11, "Save the game", x=0, ink=(15,), paper=13),
+    "stop_2": label("settings", 0xCF8620, 13, 11, 11, "and quit?", x=0, ink=(15,), paper=13),
+    "stop_yes": label("settings", 0xCF8620, 16, 10, 4, "Yes", x=11, ink=(15,), paper=13),
+    "stop_no": label("settings", 0xCF8620, 16, 17, 4, "No", x=14, ink=(15,), paper=13),
     # battle map
     "summon": label("commands", 0xCFA2A0, 1, 2, 6, "Summon", **COMMAND),
     "resupply": label("commands", 0xCFA2A0, 1, 8, 6, "Resupply\nAll", font="small", y=2, pitch=8, **COMMAND),
@@ -234,11 +235,11 @@ LABELS = {
     "units": label("commands", 0xCFA2A0, 4, 2, 6, "Units", **COMMAND),
     "save": label("commands", 0xCFA2A0, 4, 8, 6, "Save", **COMMAND),
     "end": label("commands", 0xCFA2A0, 4, 14, 6, "End", **COMMAND),
-    # close to the numbers: the frame with the name of the unit under the cursor hides what is further left
-    "mana": label("battle", 0xCFA4E0, 4, 23, 4, "Mana", 1, x=-2, thin=(1,), **HUD),
-    "magic": label("battle", 0xCFA4E0, 5, 23, 4, "Magic", 1, x=-1, thin=(1,), **HUD),
+    # between a number of five digits and the frame with the name of the unit under the cursor, which hides what is further left
+    "mana": label("battle", 0xCFA4E0, 4, 23, 4, "Mana", 1, x=8, **HUD),
+    "magic": label("battle", 0xCFA4E0, 5, 23, 4, "Magic", 1, x=8, **HUD),
     # 1日 = "Day 1"; the second map is the one with the unit panel
-    "day": label("commands", 0xCFA2A0, 2, 26, 2, "Day", 1, ink=(15,), font="small", x=0, y=0, look=0x2800, copies=(0xCF9EA0,)),
+    "day": label("commands", 0xCFA2A0, 2, 26, 2, "Day", 1, ink=(15,), font="small", x=2, y=0, look=0x2800, copies=(0xCF9EA0,)),
     "day_after": label("commands", 0xCFA2A0, 2, 30, 1, "", 1, ink=(15,), copies=(0xCF9EA0,)),
     **{block: {"block": block, "tiles": tiles(0, 2, 2), "text": "Mana", "font": "tiny", "ink": ink, "x": 0, "y": 9}
        for block, ink in (("price", (1,)), ("price_list", (3,)))},
@@ -248,11 +249,10 @@ LABELS = {
        for block, first in (("battle", 0x162), ("units", 0x0A)) for i, text in enumerate(ICONS)},
     # map info
     "info_left": label("info", 0xCCC000, 4, 14, 4, "Left", ink=(3,)),
-    **{f"info_{name}{side}": label("info", 0xCCC000, row, column, width, text, height, y=y, **INFO)
-       for side, column in enumerate((4, 23))
-       for name, row, width, text, height, y in (("units", 4, 5, "Units:", 2, 5), ("stones", 6, 5, "Manaliths:", 2, 5))},
+    **{f"info_{name}{side}": label("info", 0xCCC000, row, column, 5, text, thin=thin, **INFO)
+       for side, column in enumerate((4, 23)) for name, row, text, thin in (("units", 4, "Units", ()), ("stones", 6, "Manaliths", (2,)))},
     **{f"info_{name}{side}": label("info", 0xCCC000, row, column, 4, text, 1, y=0, font="small", ink=(3,), x=2)
-       for side, column in enumerate((2, 21)) for name, row, text in (("mana", 8, "Mana:"), ("magic", 9, "Magic:"))},
+       for side, column in enumerate((2, 21)) for name, row, text in (("mana", 8, "Mana"), ("magic", 9, "Magic"))},
     **{f"set_{i}": label("settings", 0xCCE000, row, 18, 4, text, **{**SETTING, "thin": thin})
        for i, (row, text, thin) in enumerate(((11, "ON", ()), (13, "ON", ()), (15, "Stereo", (0, 5)), (17, "Fast", ())))},
     # the values the settings screen writes itself: 4 cells of the upper row, the lower one is $10 tiles further on
@@ -270,9 +270,9 @@ LABELS = {
     "draw_rest": {"tiles": [[0x42, 0x43]], "text": "", **BROWN, **RESULT},
     "lose": {"tiles": tiles(0x34, 4, 2), "text": "Lose", "font": "menu", "bold": 1, **BROWN, **RESULT},
     # title: the kana between the kanji of the logo; mode select
-    "title": {"block": "title", "tiles": tiles(0, 14, 2), "text": "Genjuu Ryodan", "font": 16, "paper": 0, "face": (1, 1, 2),
+    "title": {"block": "title", "tiles": tiles(0, 14, 2), "text": "Genjuu Ryodan", "font": 16, "x": 0, "paper": 0, "face": (1, 1, 2),
               "rim": (3, ((1, 0),))},
-    "board_story_1": {"tiles": tiles(0x1A0, 12, 5), "text": "Genjuu", "font": 28, "y": 10, **BOARD},
+    "board_story_1": {"tiles": tiles(0x1A0, 12, 5), "text": "Genjuu", "font": 28, "x": 6, "y": 11, **BOARD},  # clear of the cursor
     "board_story_2": {"tiles": [[*range(0x10C + r, 0x110 + r), *range(0x15C + r, 0x160 + r), *range(0x1AC + r, 0x1B0 + r)]
                                 for r in range(0, 0x50, 0x10)], "text": "Ryodan", "font": 28, "y": 1, "x": 1, **BOARD},
     "board_story_rest": {"tiles": [[*range(0x1F0, 0x1FD)]], "text": "", **BOARD},

@@ -49,6 +49,23 @@ build (`build.py --marker`) through `view.py --all`, the scenes of `scenes.tsv` 
 - Stats screen: a split makes the rows of the unit's name read their tiles from VRAM $3000 (the font at $C2:B960), the rest from
   $1000 (menu font). The name is drawn in pool cells with the story letters (code + $100: that font and its widths follow the
   menu's) and copied to tiles 01-12 and 21-32 of $3000 while the screen is blanked. Tile 0 there fills every empty cell.
+- Save slots ($81:A3xx-A5A8): the name is read straight from the save (`[$14]`, bank $70), and 日目 and クリア are tile numbers in
+  the code, not strings; `slot_name`, `slot_day` and `slot_cleared` draw them (texts: `SLOT_LABELS` in `engine.py`).
+- `~` in the English = one empty pixel, to place a text. The build centres the one-line messages of the `CENTRED` frames with it.
+- A cell has one colour, so `{hi}` and `{normal}` start a new cell; a space right after them only fills the rest of the old one
+  up to 4 pixels (`colour`). So write `the{hi} Fight{normal} command` and keep the comma or full stop inside the colour.
+- Yes and No: the widened prompts have buttons of 7 and 8 cells; five cursor lists ($81:B1B8 on, `CHOICES`) belong to them alone
+  (logged in every scene of the tour) and No's x moved with its button. The widened prompts (`PROMPTS`) are centred again; these
+  lists and cursor 07 ("Resupply now / Set to Auto") move with them.
+- A gap before or after a coloured word can be 7 pixels; a few `~` in the spaces before it (`tutorial`) spread it.
+- Tutorial: once a scroll ends (`$08EB` back to 1, $85:C228) the line that left is blanked: the box shows its last 2 pixel rows,
+  where only Latin descenders have ink (`tutorial_scrolled`).
+- The unit list draws its 20 rows at once. 20 different names and their states need more than the 200 cells of the pool, so a
+  row whose text an earlier row shows repeats that row's tilemap words (`list_copy`). Worst case then: 203 cells, with the 20
+  widest names of the game and all five states in one list (**computed**).
+- `!CLIP` and `!OVF` count cut names and cells taken while all were on screen; `tour.py` fails when either is not 0.
+- Every loop of the game that turns a code into a tile (`AND #$00F0`, `ASL`) was listed again in phase 8: all are hooked or
+  jumped over (the save slot's was the one missed).
 - A kingdom's name is one code (01-06) that the engine draws as the whole name, so it fits the game's 8-byte name fields.
 
 ## Story engine (`story.asm`; verified)

@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator is next; phase 7 (insert, fit, check) is done. Last build: all text and graphics text in English,
-  polish list done (2026-12-25).
+- **Phase:** 9. Release is next; phase 8 (QA in the emulator) is done: its check in `docs/status.json` exits 0 (2026-12-25), 322
+  sheets judged, none open. What was accepted and why: end of `docs/polish.md`, standing non-bugs in `docs/visual-qa-brief.md`.
 - **Done:** phase 0 (setup): wiring, Mesen (MesenCE qa-3) and asar 1.91, smoke route to the save-slot menu. Doctor passes, the guard
   blocks the in-session canary, and Enter = Start works in the Mesen window (keys in `tools/emu-config/`).
 - **Done:** phase 1 (recon): no earlier patch found; encoding, control codes, pointer and name tables, free-space candidates in
@@ -30,13 +30,20 @@ Updated at the end of every session. Keep it to what the next session needs; his
   text lint and the width gate. New: `tests/test_insert.py` (writes only inside `tools/allowed.txt` and the hooks, pointer slots,
   branches into hooks, readers of moved strings). The phase review's findings are fixed or waived in `docs/polish.md`
   ("USI" in the capture bubbles was the Important one).
+- **Done:** phase 8 (QA in the emulator): `tools/tour.py` shows every scene and string as sheets (161 groups, none with Japanese
+  left), the original beside them (`--jp`); every sheet has a verdict of the review agent (`vqa.py`, D8), `textcover.py` counts every
+  string as shown, the stress saves and full lists (`sav_`, `full_`) are in the tour. Found and fixed: Japanese font in the save
+  slots, unit lists of 20, prompts off-centre, the Mana label under numbers of five digits, attack names against their numbers.
+- **Next QA round (after any change):** `tour.py [NAME..]`; `qa_gate.py init work/qa/manifest.tsv work/qa/tour --glob "*sheet*.png"
+  --build build/genjuu-ryodan_en.sfc`; `qa_gate.py todo work/qa/manifest.tsv work/qa/verdicts --size 21 --out-dir work/qa/chunks`;
+  `vqa.py claude:claude-opus-5-6:high CHUNK.. --verdicts work/qa/verdicts --jp work/qa/tour_jp --jobs 8`; `qa_gate.py check`. Unchanged
+  sheets keep their verdicts.
 - **Changing a text:** write JP/EN pairs through `tools/batches.py fix`, then `batches.py lint`, `fit.py`, build. `{goto:nn}` puts the
   pen on cell nn. `label_name_entry_bottom` stays empty.
-- **Next:** phase 8: tour the scenes, contact sheets, visual-QA verdicts by the review agent (D8), stress saves, `textcover.py`.
-- **For phase 8:** the `demo_battle` scene is a capture. Still to play: a battle between two pads.
+- **Next:** phase 9: `tools/release.py --version X.Y` (patch, readme, zip), verified; publishing stays with the user.
 - **Speed:** a text takes longer to draw than in Japanese; with the oversized markers the demo battle runs about 4% longer.
-- **Not covered by the debug tool:** the scenario stubs of maps 33-35 (the game never draws them), battles between two pads.
-- **Still guesses:** the free WRAM of the engine (seeded and toured, not proven for battles between two pads), the code that reads the ending string at $82:D979, the meaning of the map
+- **Not covered by the debug tool:** the scenario stubs of maps 33-35 (the game never draws them).
+- **Still guesses:** the free WRAM of the engine (seeded and toured, `pads_battle` too), the code that reads the ending string at $82:D979, the meaning of the map
   flag bits.
 - **Open bugs:** none.
 - **Waiting on the user:** nothing that blocks. To name in the final report: the leftover test map stays Japanese (D10, not asked).

@@ -38,7 +38,7 @@ local MODE_BOX = 0x5AEA  -- WRAM cell of the text under the mode boards: those r
 
 -- Entries of the name tables, ten to a view: { type of code FD, count } (docs/re/text.md); type 4 is unused by the game
 -- and is pointed at the tables that have no type.
-local NAMES = { { 0, 13 }, { 1, 118 }, { 2, 6 }, { 3, 44 }, { 5, 82 }, { 6, 6 }, { 4, 90, "TERRAIN" }, { 4, 12, "SKILL" } }
+local NAMES = { { 0, 13 }, { 1, 118 }, { 2, 6 }, { 3, 12 }, { 5, 82 }, { 6, 6 }, { 4, 90, "TERRAIN" }, { 4, 12, "SKILL" } }
 local function name_view(id)
   for _, t in ipairs(NAMES) do
     local views = (t[2] + 9) // 10
@@ -66,7 +66,7 @@ local KINDS = {
     local text, index = {}, SCRATCH + 80
     for i = 0, math.min(9, t[2] - first - 1) do
       rom(index + i, first + i)
-      if i % 2 == 1 then text[#text + 1] = 0xF3; text[#text + 1] = 12 end  -- second column
+      if i % 2 == 1 then text[#text + 1] = 0xF3; text[#text + 1] = 11 end  -- second column
       for _, b in ipairs({ 0xFD, t[1], index + i & 0xFF, index + i >> 8 & 0xFF }) do text[#text + 1] = b end
       if i % 2 == 1 then text[#text + 1] = 0xFF end
     end

@@ -26,7 +26,7 @@ OUT = ROOT / "work" / "qa" / "viewer"
 MODE_BOX = 0x5AEA
 # kind: number of ids, ids per emulator run
 KINDS = {"window": (62, 8), "mode": (62, 62), "tutorial": (26, 4), "unit": (76, 19), "effect": (35, 18), "move": (16, 16),
-         "map": (37, 10), "music": (31, 16), "story": (38, 2), "name": (41, 21)}
+         "map": (37, 10), "music": (31, 16), "story": (38, 2), "name": (38, 19)}
 
 
 def ids(kind, first, last):

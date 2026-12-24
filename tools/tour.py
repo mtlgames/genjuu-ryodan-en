@@ -37,7 +37,7 @@ FILMS = {"demo_battle": (400, 120), "ending": (900, 100), "ending_text": (100, 2
          "win": (700, 60), "lose": (300, 30), "computers": (3100, 60), "pads_battle": (3200, 60)}
 FILMS |= {f"capture_{k}": (1000, 80) for k in ("soldier", "warrior", "mermaid", "elf", "orc", "corps", "birdman", "fishman", "ghost",
                                                 "skeleton")}
-SMALL = {"battle_maps": 6, "map_cards": 6}  # groups of scenes with little text: tiles on a sheet, actual size
+SMALL = "battle_maps", "map_cards"  # groups: one scene per map
 PAIRED = "window", "mode"  # viewer kinds that the original shows with one shot per id too
 
 
@@ -131,7 +131,8 @@ def emulate(rom, out, scene, address, value, frames, jp):
 def shots(out, scene):
     if scene not in FILMS:
         return [out / "final.png"]
-    return [p for p in sorted(out.glob("f0*.png")) if int(p.stem[1:]) >= FILMS[scene][0]]
+    film = [p for p in sorted(out.glob("f0*.png")) if int(p.stem[1:]) >= FILMS[scene][0]]
+    return [p for p in film if Image.open(p).convert("RGB").getbbox()] or film  # a black shot is a fade
 
 
 def sheet(out, tiles, *layout):
@@ -160,8 +161,9 @@ def tour_scene(group, rows, jp, rom, tiles, notes):
         pictures += shots(out, row[0])
     if not jp:
         shutil.copy(ROOT / "build" / "strings.tsv", runs)
-    layout = ["--div", "1", "--cols", "3", "--max", str(SMALL[group])] if group in SMALL else \
-        ["--changed", "0.02", "--div", "1", "--cols", "3", "--max", "6"] if group in FILMS else ["--zoom", "2", "--cols", "1"]
+    layout = ["--zoom", "2", "--cols", "1", "--max", "3"]  # vqa.py puts the original beside it: wider sheets get shrunk
+    if group in FILMS:
+        layout += ["--changed", "0.02"]
     if pictures:
         sheet(QA / ("tour_jp" if jp else "tour") / group, pictures, *layout)
     return code

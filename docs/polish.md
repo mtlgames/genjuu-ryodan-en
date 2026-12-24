@@ -52,3 +52,6 @@ Suggested lines are not measured: run `fit.py` after each. A changed text re-ope
 - [x] `85CB5F` - "in many ways" could belong to "cleared" - waived: taste, it is the caption of the Free Play board, where only the right reading makes sense
 - [x] `tests/test_insert.py`, no write log - waived: the build overwrites its own writes on purpose; the reason stands in the test
 - [x] `tests/test_insert.py`, only the starts of the tables were searched for readers - fixed: every moved string
+- [x] `bubble_*`, JOIN on two lines, "JO" / "IN" - waived: the bubble holds one 16-pixel kanji, four letters in a row do not fit
+- [x] `title`, "Genjuu Ryodan" a few pixels right of the centre - waived: its sprites start there in the original, their place was not found
+- [x] terrain panel, "Manalith" from edge to edge - waived: 45 px in a panel of 46, the name of the thing the game is about

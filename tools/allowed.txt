@@ -7,6 +7,7 @@
 8180ED-818392  transfer table: sources of the menu font and of the result block
 81973B-8197B2  first column of each window frame
 81B006-81B0FB  cursors of the frames at the right edge
+81B1B8-81B1E3  cursors of the prompts that were centred again: x
 82A0F3-82C67B  story strings: wiped, then English
 82D5A6-82D5BE  The End: source of the font
 8484AA-8484D9  kingdom names

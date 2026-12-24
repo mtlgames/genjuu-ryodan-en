@@ -85,6 +85,7 @@ def test_nothing_is_written_elsewhere(rom, new, hooks):
 def test_every_slot_names_its_text(rom, new):
     layout = dict(re.findall(r"^!(\w+) = \$(\w+)$", (engine.GEN / "layout.asm").read_text("utf-8"), re.M))
     texts, bank = script.english(rom, False), engine.TABLES_AT & 0xFF0000
+    texts["windows"] = engine.centre(rom, texts["windows"])
     tables = {name: texts[source] for name, source in engine.POINTERS.items()} | {"LABEL_PTRS": engine.label_strings(texts)}
     for name, strings in tables.items():
         assert strings, name

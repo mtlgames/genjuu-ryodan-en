@@ -33,6 +33,8 @@ def test_variables_count_as_their_widest_value():
     assert ruler.line("{num:02DE0A}") == 3 * digit
     assert ruler.line("Yes{goto:05}No") == 40 + engine.width("No")
     assert ruler.line("{hi}ab{normal}") == engine.width("ab")
+    cell = -(-engine.width("ab") // 8) * 8  # a colour starts in a new cell, and the space after it fills what is left
+    assert ruler.line("ab{hi} ab{normal}") == cell + max(0, 4 - (cell - engine.width("ab"))) + engine.width("ab")
     assert ruler.line("{namepad:05FA08}") > 0
 
 

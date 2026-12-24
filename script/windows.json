@@ -53,7 +53,7 @@
    3
   ],
   "jp": "おわります\\nよろしいですか？\\n{choice}は い  いいえ",
-  "en": "Ending your turn.\\nAre you sure?\\n{choice}Yes{goto:05}No"
+  "en": "Ending your turn.\\nAre you sure?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85C812",
@@ -69,7 +69,7 @@
    9
   ],
   "jp": "オートやめる",
-  "en": "Turn off Auto"
+  "en": "~~~Turn off Auto"
  },
  {
   "id": "85C827",
@@ -93,7 +93,7 @@
    6
   ],
   "jp": "ぜんめつ",
-  "en": "  Wiped out"
+  "en": "Wiped out"
  },
  {
   "id": "85C840",
@@ -101,7 +101,7 @@
    7
   ],
   "jp": "せんりょう",
-  "en": "  Captured"
+  "en": "Captured"
  },
  {
   "id": "85C846",
@@ -182,7 +182,7 @@
    20
   ],
   "jp": "合流しますか？\\n{choice}は い  いいえ",
-  "en": "Merge them?\\n{choice}Yes{goto:05}No"
+  "en": "Merge them?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85C8D3",
@@ -230,7 +230,7 @@
    27
   ],
   "jp": "合流",
-  "en": " Merged"
+  "en": "Merged"
  },
  {
   "id": "85C90B",
@@ -262,7 +262,7 @@
    32
   ],
   "jp": "きろくします\\nよろしいですか？\\n{choice}は い  いいえ",
-  "en": "Saving the game.\\nAre you sure?\\n{choice}Yes{goto:05}No"
+  "en": "Saving the game.\\nAre you sure?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85C948",
@@ -302,7 +302,7 @@
    37
   ],
   "jp": "このユニットと\\nわかれますか？\\n{choice}は い  いいえ",
-  "en": "Part with\\nthis unit?\\n{choice}Yes{goto:05}No"
+  "en": "Part with\\nthis unit?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85C9B8",
@@ -310,7 +310,7 @@
    38
   ],
   "jp": "ここで\\nたたかいますか？\\n{choice}は い  いいえ",
-  "en": "Do you want to\\nfight here?\\n{choice}Yes{goto:05}No"
+  "en": "Do you want to\\nfight here?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85C9CF",
@@ -390,7 +390,7 @@
    48
   ],
   "jp": "そこでは\\n行動できません！",
-  "en": "It can't act\\nthere!"
+  "en": "It can't\\nact there!"
  },
  {
   "id": "85CA9D",
@@ -414,7 +414,7 @@
    51
   ],
   "jp": "{name:06FA08}で\\nよろしいですか？\\n{choice}は い  いいえ",
-  "en": "{name:06FA08}.\\nIs that all right?\\n{choice}Yes{goto:05}No"
+  "en": "{name:06FA08}.\\nIs that all right?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85CAE2",
@@ -430,7 +430,7 @@
    53
   ],
   "jp": "このたたかいを\\nかんせんしますか\\n{choice}は い  いいえ",
-  "en": "Do you want to\\nwatch this battle?\\n{choice}Yes{goto:05}No"
+  "en": "Do you want to\\nwatch this battle?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85CB17",
@@ -438,7 +438,7 @@
    54
   ],
   "jp": "せんりょうちゅう",
-  "en": "Capturing"
+  "en": "~~~~~~~Capturing"
  },
  {
   "id": "85CB20",
@@ -446,7 +446,7 @@
    55
   ],
   "jp": "マナこわしちゅう",
-  "en": "Shattering"
+  "en": "~~~~Shattering"
  },
  {
   "id": "85CB29",
@@ -454,7 +454,7 @@
    56
   ],
   "jp": "きろく{numpad:00FA08}をけして\\nいいですか？\\n{choice}は い  いいえ",
-  "en": "Erasing Save {numpad:00FA08}.\\nIs that all right?\\n{choice}Yes{goto:05}No"
+  "en": "Erasing Save {numpad:00FA08}.\\nIs that all right?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85CB46",
@@ -462,7 +462,7 @@
    57
   ],
   "jp": "ルールせつめいを\\nみますか？\\n{choice}は い  いいえ",
-  "en": "Do you want to\\nsee the Tutorial?\\n{choice}Yes{goto:05}No"
+  "en": "Do you want to\\nsee the Tutorial?\\n{choice}{goto:01}~~Yes{goto:09}~No"
  },
  {
   "id": "85CB5F",
@@ -478,7 +478,7 @@
    59
   ],
   "jp": "じかんぎれ",
-  "en": " Time's up!"
+  "en": "Time's up!"
  },
  {
   "id": "85CB93",
@@ -502,6 +502,6 @@
    62
   ],
   "jp": "対 空  遠 隔  行動回数  射 程\\n {glyph:FA08}    {glyph:FB08}     {glyph:FC08}   {namepad:03FD08}",
-  "en": "Anti-Air{goto:07}Ranged{goto:0D}Actions{goto:13}Range\\n{goto:02}{glyph:FA08}{goto:09}{glyph:FB08}{goto:0F}{glyph:FC08}{goto:13}{namepad:03FD08}"
+  "en": "Anti-Air{goto:07}Ranged{goto:0D}Actions{goto:13}Range\\n{goto:02}{glyph:FA08}{goto:09}{glyph:FB08}{goto:0F}{glyph:FC08}{goto:13}~~~~~{namepad:03FD08}"
  }
 ]

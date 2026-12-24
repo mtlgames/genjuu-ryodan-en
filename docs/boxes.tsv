@@ -37,7 +37,7 @@ window_08	px	56x4	work/qa/shots/window_08.png
 window_09	px	88x1	work/qa/shots/window_09.png	
 window_0A	px	88x1	work/qa/shots/window_0A.png	
 window_0B	px	96x2	work/qa/shots/window_0B.png	
-window_0C	px	96x1	work/qa/shots/window_0C.png	
+window_0C	px	64x1	work/qa/shots/window_0C.png	
 window_0D	px	112x1	work/qa/shots/window_0D.png	
 window_0E	px	144x1	work/qa/shots/window_0E.png	
 window_0F	px	160x1	work/qa/shots/window_0F.png	
@@ -53,7 +53,7 @@ window_18	px	112x1	work/qa/shots/window_18.png
 window_19	px	112x1	work/qa/shots/window_19.png	
 window_1A	px	48x6	work/qa/shots/window_1A.png	
 window_1B	px	56x1	work/qa/shots/window_1B.png	
-window_1C	px	96x1	work/qa/shots/window_1C.png	
+window_1C	px	72x1	work/qa/shots/window_1C.png	
 window_1D	px	144x1	work/qa/shots/window_1D.png	
 window_1E	px	168x1	work/qa/shots/window_1E.png	
 window_1F	px	120x1	work/qa/shots/window_1F.png	

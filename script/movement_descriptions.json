@@ -86,7 +86,7 @@
    11
   ],
   "jp": "水上も地上も 歩くことができる。\\nただし地上では\\n悪路の影響をうけやすく\\n防御力が下がる。",
-  "en": "Can walk on water and on land. On\\nland, however, rough terrain\\naffects it badly and its defense\\ndrops."
+  "en": "Can walk on water and on land. On\\nland, however, rough terrain\\naffects it badly and lowers\\nits defense."
  },
  {
   "id": "85BFB6",

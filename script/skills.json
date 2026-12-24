@@ -29,7 +29,7 @@
    3
   ],
   "jp": "占領 変形",
-  "en": "Capture, Transform"
+  "en": "Capture/Transform"
  },
  {
   "id": "848482",
@@ -45,7 +45,7 @@
    5
   ],
   "jp": "占領 変形",
-  "en": "Capture, Transform"
+  "en": "Capture/Transform"
  },
  {
   "id": "84848C",
@@ -61,7 +61,7 @@
    7
   ],
   "jp": "占領 変形",
-  "en": "Capture, Transform"
+  "en": "Capture/Transform"
  },
  {
   "id": "848496",
@@ -93,6 +93,6 @@
    11
   ],
   "jp": "占領 変形",
-  "en": "Capture, Transform"
+  "en": "Capture/Transform"
  }
 ]

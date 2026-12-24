@@ -30,7 +30,7 @@
    4
   ],
   "jp": "いちばん安あがりに召喚できる\\n高速地上ユニット。\\n重要地点にさきまわりしたり\\n味方のピンチにかけつけたりといった\\nスピードをいかした任務が得意。",
-  "en": "The cheapest fast ground unit to\\nsummon. Best at jobs that need\\nspeed, such as racing to a key\\npoint or rushing to help friends in\\ntrouble."
+  "en": "The cheapest fast ground unit to\\nsummon. Best at jobs that need\\nspeed, such as racing to a key\\npoint or rushing to aid friends."
  },
  {
   "id": "859B80",
@@ -63,7 +63,7 @@
    9
   ],
   "jp": "強力な遠隔攻撃呪文をもつユニット。\\n防御力が低いため接近戦にはむかない。\\n魔法は 弓矢や投げ槍とちがって\\n地上ユニットにも飛行ユニットにも\\nほぼ同等の威力を発揮できるのが強み。",
-  "en": "Has strong ranged attack spells.\\nLow defense makes it no good up\\nclose. Unlike arrows and javelins,\\nmagic is about as strong against\\nground units as against flyers."
+  "en": "Has strong ranged attack spells.\\nLow defense makes them no good\\nup close. Unlike arrows and\\njavelins, magic is about as strong\\nagainst ground units as flyers."
  },
  {
   "id": "859D1C",
@@ -169,7 +169,7 @@
    22
   ],
   "jp": "ゆれるまなざしで敵を眠らせ\\nフェアロビクスで 味方ユニットの\\nステータス異常を回復するという\\nステータス変化のスペシャリスト。\\n浮遊移動なので地形の影響をうけない。",
-  "en": "Experts in status changes: their\\nSwaying Gaze puts enemies to\\nsleep, their Fairobics cure friendly\\nunits' ailments. They float over\\nany terrain."
+  "en": "Experts in status changes: their\\nDazing Gaze puts enemies to\\nsleep, their Fairobics cure friendly\\nunits' ailments. They float over\\nany terrain."
  },
  {
   "id": "85A231",
@@ -462,7 +462,7 @@
    59
   ],
   "jp": "もっとも安あがりに召喚できる\\n飛行ユニット。\\n攻撃力も防御力も低いが\\nコストの安さと移動力はあなどれない。",
-  "en": "The cheapest flying unit to\\nsummon. Its attack and defense are\\nlow, but at that price, and with\\nthat movement, don't take it\\nlightly."
+  "en": "The cheapest flying unit to\\nsummon. Its attack and defense\\nare low, but at that price, and with\\nthat movement, don't take\\nit lightly."
  },
  {
   "id": "85AFAF",
@@ -470,7 +470,7 @@
    60
   ],
   "jp": "冥府魔道をさまよう いにしえの賢者。\\n黒い雨は長射程の強力な攻撃魔法。\\nダークオーラはステータス回復。\\nダゴンの堕賢者とほぼ同じ能力をもつ。",
-  "en": "An ancient sage lost in the\\nunderworld. Black Rain is a strong\\nlong-range spell, Dark Aura cures\\nailments. Much like Dagon's Fallen\\nSage."
+  "en": "An ancient sage lost in the\\nunderworld. Black Rain is a strong\\nlong-range spell, Dark Aura cures\\nailments. Much like Dagon's\\nFallen Sage."
  },
  {
   "id": "85B00A",
@@ -487,7 +487,7 @@
    62
   ],
   "jp": "長い射程をほこるロングボウと\\nワープ移動の能力とをあわせもつ\\n強力な遠隔・対空ユニット。\\n移動力 行動回数においては\\nエルフヒーローをしのぐ。",
-  "en": "A strong ranged anti-air unit that\\ncombines a far-reaching Longbow\\nwith the power to Warp. It has more\\nmovement and Actions than the Elf\\nHero."
+  "en": "A strong ranged anti-air unit that\\ncombines a far-reaching Longbow\\nwith the power to Warp. It has more\\nmovement and Actions than\\nthe Elf Hero."
  },
  {
   "id": "85B0BE",
@@ -503,7 +503,7 @@
    64
   ],
   "jp": "この世に破滅をもたらすという\\n伝説のドラゴン。\\nとてつもない攻撃力と守備力をもち\\nなおかつ 味方１ユニットを食って\\n全回復することができる。",
-  "en": "The dragon of legend, said to bring\\nruin upon this world. Its attack and\\ndefense are monstrous, and it can\\ndevour one friendly unit to recover\\ncompletely."
+  "en": "The dragon of legend, said to bring\\nruin upon this world. Its attack and\\ndefense are monstrous, and it can\\ndevour one friendly unit\\nto recover completely."
  },
  {
   "id": "85B180",

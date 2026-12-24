@@ -19,5 +19,11 @@ One line each: the reference file it belongs in, then the fact.
 - platform-snes.md §Engine patching: tile 0 (or the map's fill tile) of a font area fills every empty cell: never draw into it.
 - pipeline.md §Recon: short labels can be ready-made tilemap words in the code banks; scan for font tile numbers with one
   attribute as well as for character codes.
+- emulator-qa.md §Screen tour: Japanese left on the screen can be found in the shots themselves: match the upper and lower half of
+  every letter of the original font (64-bit ink masks) at every pixel, one colour at a time (numpy, 0.15 s a shot; `japanese()` in
+  `tools/tour.py`). No tilemap needed, so mid-frame splits don't matter; 0 false alarms on 154 scenes, 91 of 113 original
+  scenes found. It would have caught the save-slot name five phases earlier.
+- emulator-qa.md §Stress saves: boot the load screen with a real save early: warps with an empty save never draw a used slot.
+- platform-snes.md §Engine patching: after hooking the letter loops, list every "code to tile" loop of the ROM again and tick each one off.
 - pipeline.md §Extract: `tbl.py` escapes a kanji the font has twice (one-byte and two-byte) as `[XX][YY]`, which hides Japanese
   from the lint: list the code the game's text uses first, and test that no `[XX]` is left in the script.

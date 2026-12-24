@@ -13,7 +13,7 @@
    1
   ],
   "jp": "最初の戦いに勝利した\\n{player}王は\\n名もない小島に葬られた\\n父のなきがらの前で\\nベロボルグに奪われた領土を\\n奪回することを誓った。\\n \\n \\nかくてアースリング軍は\\n宿敵ベロボルグに奪われた故郷\\nアースリング城をめざし\\n無謀としかいいようのない\\n決死の戦いへと\\n旅だったのである。\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "King {player}\\nhad won his first battle.\\nBefore the remains of his father,\\nburied on that small\\nand nameless isle,\\nhe swore to take back the lands\\nthat Beloborg had stolen.\\n \\n \\nAnd so the army of Earthling\\nset out for Earthling Castle,\\nthe home their sworn enemy\\nBeloborg had taken from them,\\non a desperate campaign\\nthat could only be called\\nreckless.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "King {player}\\nhad won his first battle.\\nBefore the remains of his father,\\nburied on that small\\nand nameless isle,\\nhe swore to take back the lands\\nthat Beloborg had stolen.\\n \\n \\nAnd so the army of Earthling\\nset out for Earthling Castle,\\nthe home their sworn enemy\\nBeloborg had taken from them,\\non a desperate campaign\\nthat could only\\nbe called reckless.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82A2D1",
@@ -133,7 +133,7 @@
    16
   ],
   "jp": "溶岩台地を抜けるとそこは\\nいちめんに温泉がわきだす\\n火山峡谷であった。\\n \\n温泉につかっていると\\n空を飛ばないユニットは\\nライフが回復してしまう。\\nそれが味方だけならいいが\\n敵のユニットもまた‥‥\\n \\nはたしてこの谷は\\n極楽なのか\\nそれとも地獄なのか‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "Beyond the lava plateau\\nlay a volcanic gorge\\nwhere hot springs welled up\\non every side.\\n \\nAny unit that does not fly\\nrecovers its Life\\nwhile it bathes\\nin a hot spring.\\nThis would be welcome\\nif it healed only allies,\\nbut enemy units, too...\\n \\nWas this valley paradise?\\nOr was it hell...?\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "Beyond the lava plateau\\nlay a volcanic gorge\\nwhere hot springs welled up\\non every side.\\n \\nAny unit that does not fly\\nrecovers its Life\\nwhile it bathes\\nin a hot spring.\\nThis would be welcome\\nif it healed only allies,\\nbut it heals enemies, too...\\n \\nWas this valley paradise?\\nOr was it hell...?\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B023",
@@ -157,7 +157,7 @@
    19
   ],
   "jp": "黄泉砂漠での放浪は\\n{player}王に\\n探索のたびの終わりを\\n決意させる結果となった。\\n \\n竜王との会見をあきらめ\\nベロボルグへの抜け道に\\n進路をとる‥‥\\n \\nだがそのとき\\n恐るべきドラゴンの咆哮が\\n大地をふるわせた。\\n \\n歩いた場所をことごとく\\n灼けただれた溶岩に変える\\nマグマドラゴン。\\n \\n偉大な竜王の末裔たちは\\nベロボルグに領地を荒らされ\\n人間に対する怒りと憎しみを\\n燃えたぎらせていた‥‥\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "After his wanderings\\nin the Yomi Desert,\\nKing {player} decided\\nthat it was time\\nto end his search.\\n \\nHe gave up on meeting\\nthe Dragon King\\nand set his course\\nfor a hidden path to Beloborg...\\n \\nBut at that moment\\nthe roar of a dreadful dragon\\nshook the earth.\\n \\nThe Magma Dragon,\\nwhich turns all ground\\nit walks on\\ninto searing lava.\\n \\nThe heirs\\nof the great Dragon King\\nhad seen their lands\\nravaged by Beloborg,\\nand they burned with anger\\nand hatred for humankind...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "After his wanderings\\nin the Yomi Desert,\\nKing {player} decided\\nthat it was time\\nto end his search.\\n \\nHe gave up on meeting\\nthe Dragon King\\nand set his course\\nfor a hidden path to Beloborg...\\n \\nBut at that moment\\nthe roar of a dreadful dragon\\nshook the earth.\\n \\nIt was the Magma Dragon,\\nwhich turns all ground\\nit walks on\\ninto searing lava.\\n \\nThe heirs\\nof the great Dragon King\\nhad seen their lands\\nravaged by Beloborg,\\nand they burned with anger\\nand hatred for humankind...\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82B2C1",
@@ -221,7 +221,7 @@
    27
   ],
   "jp": "ガルガムン軍の最大の弱点は\\nマナリスを\\n占領できないことにある。\\n \\nそう見破った\\n{player}王は\\n勝利を予感しながら\\n死者の国の奥地へと\\n進んでいった。\\n \\nだが広大な戦場では\\nマナの供給源である\\nいけにえ隊を倒すまでに\\n時間がかかってしまう。\\n \\n迷い込めば 二度と\\nこの世へは還れぬという\\n氷の森‥‥\\nそこには新たな絶望が\\n{player}王を\\n待ちかまえているのだった。\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The greatest weakness\\nof the army of Gargamun\\nis that it cannot capture\\nManaliths.\\n \\nHaving discerned this,\\nKing {player}\\nfelt that victory was near\\nas he marched on\\ninto the depths\\nof the land of the dead.\\n \\nBut on this vast battlefield\\nit would take time\\nto defeat the Sacrifices,\\nthe enemy's source of mana.\\n \\nA forest of ice\\nfrom which, they say,\\nnone who go astray\\never return to this world...\\nThere a new despair\\nlay in wait\\nfor King {player}.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The greatest weakness\\nof the army of Gargamun\\nis that it cannot\\ncapture Manaliths.\\n \\nHaving discerned this,\\nKing {player}\\nfelt that victory was near\\nas he marched on\\ninto the depths\\nof the land of the dead.\\n \\nBut on this vast battlefield\\nit would take time\\nto defeat the Sacrifices,\\nthe enemy's source of mana.\\n \\nA forest of ice\\nfrom which, they say,\\nnone who go astray\\never return to this world...\\nThere a new despair\\nlay in wait\\nfor King {player}.\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82BA12",
@@ -261,7 +261,7 @@
    32
   ],
   "jp": "運命の時は来た。\\n \\nついに\\n生者の王と\\n死者の王とが\\n世界の命運を賭けて\\n剣をまじえる日が来たのだ。\\n \\n死は\\n生命あるもの\\nすべての上に君臨する\\n絶対の力である。\\nそのすべての死の上に\\n王として君臨する者\\nそれが死皇帝であった。\\n \\nだが死にうち勝つことが\\n不可能ならば\\nそもそもここに\\nたどりつくことなど\\nできなかったはずだ。\\n \\nすでに奇跡は\\nはじまっている。\\n{player}王は\\n雄叫びをあげるかのごとく\\n叫んだ。\\n \\n生命あるものたちよ！\\nこの奇跡を\\n完結せよ！\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n ",
-  "en": "The hour of destiny had come.\\n \\nThe day had come at last\\nwhen the king of the living\\nand the king of the dead\\nwould cross swords\\nfor the fate of the world.\\n \\nDeath is the absolute power\\nthat reigns\\nover all living things.\\nAnd the one who reigned as king\\nover all those deaths\\nwas the Death Emperor.\\n \\nBut if it were impossible\\nto triumph over death,\\nthey could never even\\nhave come this far.\\n \\nThe miracle\\nhas already begun.\\nKing {player} shouted,\\nas if raising a battle cry:\\n \\nO all you living things!\\nMake this miracle\\ncomplete!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
+  "en": "The hour of destiny had come.\\n \\nThe day had come at last\\nwhen the king of the living\\nand the king of the dead\\nwould cross swords\\nfor the fate of the world.\\n \\nDeath is the absolute power\\nthat reigns\\nover all living things.\\nAnd the one who reigned as king\\nover all those deaths\\nwas the Death Emperor.\\n \\nBut if it were impossible\\nto triumph over death,\\nthey could never even\\nhave come this far.\\n \\nThe miracle\\nhas already begun.\\nKing {player} shouted,\\nas if raising a battle cry:\\n \\nO all you living things!\\nMake this\\nmiracle complete!\\n \\n \\n \\n \\n \\n \\n \\n \\n \\n \\n "
  },
  {
   "id": "82BF6A",

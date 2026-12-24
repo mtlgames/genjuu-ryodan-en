@@ -18,7 +18,7 @@ GEN = ROOT / "build" / "gen"
 # --- codes. Digits must stay 60-69 (the engine and the game make them by OR #$60), 01-06 are the kingdoms.
 CODES = {chr(c): c for c in range(0x20, 0x60) if not chr(c).isdigit()}
 CODES |= {str(i): 0x60 + i for i in range(10)} | {chr(ord("a") + i): 0x70 + i for i in range(26)}
-CODES |= {c: 0x8A + i for i, c in enumerate("“”’…—–")}
+CODES |= {c: 0x8A + i for i, c in enumerate("“”’…—–")} | {"~": 0x91}  # ~ = one empty pixel, to place a text
 SPACE_WIDTH = {"menu": 4, "story": 5}
 FIGURE_SPACE = 0x6B  # as wide as a digit: pads numbers
 
@@ -36,25 +36,30 @@ OTHER = {"X_LIST_STATE": 6, "PROMPT_AT": 0x5F72}
 # the right side, so that a name has 9 cells and may run into the heart's transparent edge. (map, column, new column)
 HEARTS = [(0xCF9AA0, 12, 13), (0xCF9AA0, 18, 17), (0xCF96A0, 18, 17)]
 
-# --- windows: {frame: (cells, windows drawn in it)}, borders included; at most 128 cells a window. A frame without a
-# cursor is centred again, one with a cursor grows to the right (the cursor's place is in the code).
-FRAMES = {
-    0x0C: (14, (0x02, 0x04, 0x0B)), 0x14: (14, (0x0C,)), 0x1C: (15, (0x14,)),
+# --- windows: {frame: (cells, windows drawn in it)}, borders included; at most 128 cells a window. The frames in the middle of
+# the screen are centred again, the others grow to the right.
+PROMPTS = {  # their cursors (CURSORS) move with them
+    0x0C: (14, (0x02, 0x04, 0x0B)), 0x1C: (15, (0x14,)),
     0x0D: (15, (0x03, 0x35)), 0x2A: (15, (0x25,)), 0x2B: (15, (0x20, 0x39)), 0x31: (15, (0x26, 0x33)),
     0x32: (15, (0x34,)), 0x34: (15, (0x38,)),
 }
+FRAMES = {0x14: (10, (0x0C,)), **PROMPTS}
 CENTRED = {
     0x0E: (12, (0x06,)), 0x0F: (14, (0x09, 0x0A)), 0x15: (16, (0x0D,)), 0x16: (20, (0x0E, 0x1D)), 0x17: (22, (0x0F,)),
     0x18: (15, (0x10,)), 0x19: (24, (0x11,)), 0x1A: (26, (0x12,)), 0x1B: (26, (0x13,)), 0x1D: (23, (0x15, 0x1E)),
     0x1E: (16, (0x18, 0x2F)), 0x1F: (14, (0x16,)), 0x20: (17, (0x17, 0x1F)), 0x21: (16, (0x19,)), 0x22: (10, (0x1B,)),
-    0x23: (12, (0x07, 0x3B)), 0x28: (14, (0x1C,)), 0x2C: (14, (0x1C,)), 0x2D: (17, (0x21,)), 0x2E: (18, (0x22,)),
+    0x23: (12, (0x07, 0x3B)), 0x28: (11, (0x1C,)), 0x2C: (11, (0x1C,)),0x2D: (17, (0x21,)), 0x2E: (18, (0x22,)),
     0x2F: (15, (0x30,)), 0x29: (16, (0x23, 0x24)),
 }
+MENU_LINES = 0x09, 0x0A  # a cursor stands before these: not centred
 FRAMES |= CENTRED
 FRAMES |= {f: (10, (0x00, 0x08)) for f in (*range(0x00, 0x04), *range(0x10, 0x14))} | {f: (9, (0x1A,)) for f in range(0x24, 0x28)}
 FRAMES |= {f: (14, (0x3C,)) for f in range(0x38, 0x3C)}  # in each corner of the map
 RIGHT = {0x39: 0x2D, 0x3B: 0x2F}  # frames at the right edge, now from column $11, and their cursor: its x list was all $A0,
 RIGHT_CURSOR = 0xB2DC, 0xB152     # shared with other menus; there is one of $80
+CHOICES = 0x06, 0x21, 0x26, 0x27, 0x29  # cursors of Yes and No (two x each, used by nothing else): No moved with its button
+CHOICE_SHIFT = 2  # cells: 7 + 8 instead of 5 + 5
+CURSORS = {0x07: 0x0C, **dict.fromkeys(CHOICES, 0x0D)}  # cursor: a frame it stands in ($07 = "Resupply now / Set to Auto")
 FRAME_COUNT = 0x3C  # 35-37 are empty
 START = {0x0C: 1}  # windows whose text starts in another cell than the Japanese
 
@@ -127,6 +132,7 @@ def font_tables(rom):
             widths[code] = SPACE_WIDTH[name] if char == " " else width
             rows[code * 16:code * 16 + 16] = data
         out[name] = widths, rows
+        widths[CODES["~"]] = 1
     widths, rows = out["menu"]
     widths[FIGURE_SPACE] = widths[CODES["0"]]
     for code in (0x6A, 0xE0, 0xE1, *range(0xF0, 0x100)):  # glyphs the windows take from RAM ({glyph:})
@@ -187,17 +193,26 @@ def windows(rom, out):
             continue
         rows = [words(0x810000 | row) for row in words(0x810000 | word(0x81982B + 2 * f))]
         cells = FRAMES.get(f, (len(rows[0]),))[0]
-        rows = [row[:-1] + [row[-2]] * (cells - len(row)) + row[-1:] for row in rows]
+        buttons = [row for row in rows if row[4:6] in ([0x2318, 0x2320], [0x23BD, 0x2321])]
+        rows = [row[:4] + [row[3]] * (cells // 2 - 5) + row[4:9] + [row[8]] * (cells - cells // 2 - 5) + row[9:] if row in buttons else
+                row[:-1] + [row[-2]] * (cells - len(row)) + row[-1:] for row in rows]
+        assert not buttons or cells // 2 - 5 == CHOICE_SHIFT
         if cells * len(rows) > 128:
             raise ValueError(f"frame {f:02X}: {cells} x {len(rows)} cells, the game's list holds 128")
         tops.append(put(pack([put(pack(row)) for row in rows])))
-        if f in CENTRED:
+        if f in CENTRED or f in PROMPTS:
             out[off(0x81973B) + 2 * f] = (32 - cells) // 2
         if f in RIGHT:
             out[off(0x81973B) + 2 * f] = 0x11
             at, (old, new) = 0x81B006 + 4 * RIGHT[f], RIGHT_CURSOR
             assert word(at) == old and word(0x810000 | new) == 0x80
             out[off(at):off(at) + 2] = new.to_bytes(2, "little")
+    for i, f in CURSORS.items():
+        at = 0x810000 | word(0x81B006 + 4 * i)
+        assert word(at + 2) == word(at) + 40 * (i in CHOICES) and word(0x81B008 + 4 * i) == (at & 0xFFFF) + 4, f"cursor {i:02X}"
+        moved = 8 * (out[off(0x81973B) + 2 * f] - rom[off(0x81973B) + 2 * f])
+        for n in (0, 1):
+            out[off(at) + 2 * n:off(at) + 2 * n + 2] = (word(at + 2 * n) + moved + 8 * CHOICE_SHIFT * (n and i in CHOICES)).to_bytes(2, "little")
     data[:FRAME_COUNT * 2] = pack(tops)[:-2]
     if FRAMES_AT + len(data) > FRAMES_END:
         raise ValueError(f"the window frames take {len(data)} bytes")
@@ -214,6 +229,22 @@ def windows(rom, out):
             row, column = divmod(word(at + 2) - 0x2F12, rom[off(at) + 5])
             out[off(at) + 2:off(at) + 4] = (0x2F12 + row * cells * 4 + START.get(i, column // 4) * 4).to_bytes(2, "little")
             out[off(at) + 5] = cells * 4
+
+
+def centre(rom, texts):
+    """The window texts, with pixels before the one-line messages that stand alone in a frame."""
+    out = bytearray(rom)
+    windows(rom, out)
+    texts = list(texts)
+    for cells, ids in CENTRED.values():
+        for i in ids:
+            if i in MENU_LINES or max(texts[i]) >= 0xF0:  # several lines, values
+                continue
+            at = off(0x85C5F1) + 6 * i
+            column = (int.from_bytes(out[at + 2:at + 4], "little") - 0x2F12) % (cells * 4) // 4
+            pad = cells * 4 - 8 * column - sum(ADVANCE["menu"][c] for c in texts[i]) // 2
+            texts[i] = bytes([CODES["~"]]) * pad + texts[i]
+    return texts
 
 
 def label_strings(texts):
@@ -235,6 +266,7 @@ def apply(rom, texts):
     table("STORY_WIDTHS", fonts["story"][0])
     table("POOL", bytes(c in POOL for c in range(256)))
     table("TILES", b"".join(((c >> 4) * 32 + (c & 15)).to_bytes(2, "little") for c in range(256)))
+    texts = texts | {"windows": centre(rom, texts["windows"])}
     for name, source in [*POINTERS.items(), ("LABEL_PTRS", None)]:
         strings = texts[source] if source else label_strings(texts)
         table(name, b"".join(space.put(s + b"\0").to_bytes(3, "little") for s in strings))
@@ -284,4 +316,4 @@ def apply(rom, texts):
 ADVANCE = {}
 for _name in ("menu", "story"):
     ADVANCE[_name] = {CODES[c]: (w if _name == "menu" else trim(r)[0]) for c, (w, r) in glyphs(_name).items()}
-    ADVANCE[_name][0x20] = SPACE_WIDTH[_name]
+    ADVANCE[_name] |= {0x20: SPACE_WIDTH[_name], CODES["~"]: 1}

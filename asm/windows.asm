@@ -164,9 +164,29 @@ c_high:
     BRA colour
 c_normal:
     LDA #$0400
+; A cell has one colour, so the new one starts in a new cell: a space that follows is as wide as what is left of it.
 colour:
     JSR attribute
-    JMP break
+    LDA.w !PX
+    BEQ +
+    LDA #$0008
+    SEC
+    SBC.w !PX
++   STA.w !T1
+    JSR break
+    LDA [!P]
+    AND #$00FF
+    CMP #$0020
+    BNE .rts
+    INC.b !P
+    LDA.w !WIDTHS+$20
+    AND #$00FF
+    SEC
+    SBC.w !T1
+    BCC .rts
+    STA.w !PX
+.rts
+    RTS
 
 attribute:
     STA $08F0
@@ -428,8 +448,30 @@ tutorial_step:                  ; carry set at the end
     SEC
     RTL
 
+tutorial_scrolled:              ; M8: blank the line that left, the last rows of its letters stand in the box
+    LDA #$01
+    STA $08EB                   ; displaced
+    PHP
+    REP #$30
+    LDA $0017
+    SEC
+    SBC #$0200
+    TAX
+    LDY #$0040
+    LDA #$0000
+-   STA.l $7E0000,x
+    INX
+    INX
+    DEY
+    BNE -
+    PLP
+    RTL
+
 ; ============================================================ hooks
 pushpc
+org $85C228
+    JSL tutorial_scrolled
+    NOP
 org $85C289
     JML window
 org $85C22E

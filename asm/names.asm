@@ -411,10 +411,12 @@ stats_name:
     STA.w !STEP
     STZ.w !NC
     JSR break
+    LDA #$0002                  ; the cursor's tip reaches into the first cell
+    STA.w !PX
 -   LDA [!P]
     AND #$00FF
     BEQ +
-    ORA #$0100                  ; the story font and its widths follow those of the menu font
+    ORA #$0100                 ; the story font and its widths follow those of the menu font
     JSR put_code
     INC.b !P
     BRA -
@@ -589,7 +591,7 @@ entry_name:                     ; M8
     STA.w !DEST
     LDA #$0003
     %setup(!LABEL_PTRS, !W_PROMPT, $0000)
-    LDA #$0000
+    LDA #$0002
     JSR field
     %ret_m8()
 

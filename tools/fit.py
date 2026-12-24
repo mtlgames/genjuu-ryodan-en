@@ -81,9 +81,16 @@ class Ruler:
     def line(self, text, font="menu"):
         """Pixels from the start of the line to the end of its last letter; a variable counts as its widest value."""
         advance, x, end = engine.ADVANCE[font], 0, 0
+        gap = None  # empty pixels a change of colour just left: a space right after it only fills them up (`colour`)
         for token in TOKEN.finditer(text):
             code, arg = token.group(1), token.group(2) or ""
-            if code == "goto":
+            if token.group() == " " and gap is not None:
+                x += max(0, advance[0x20] - gap)
+            elif code in ("hi", "normal"):
+                gap = -x % 8
+                x += gap
+                continue
+            elif code == "goto":
                 x = int(arg, 16) * 8
             elif code in ("name", "namepad"):
                 x += self.names[int(arg[:2], 16)]
@@ -97,7 +104,7 @@ class Ruler:
                 x += 8
             elif not code:
                 x += advance[engine.CODES[token.group()]]
-            end = max(end, x)
+            gap, end = None, max(end, x)
         return end
 
     def lines(self, group, text):

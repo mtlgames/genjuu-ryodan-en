@@ -176,7 +176,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 死者の言葉/ししゃのことば | Death Words/words of the dead | | attack name first | |
 | マナボルト | Mana Bolt | | | |
 | ファイアブレス | Fire Breath | | | |
-| マグマブレス | Magma Breath | | | |
+| マグマブレス | Lava Breath | | 69 px in the stats screen | |
 | デスフォッグ | Death Fog | | | |
 | ホーリーランス | Holy Lance | | | |
 | ホーリーナイフ | Holy Knife/Holy Knives | | | |
@@ -187,7 +187,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 黒い炎/くろいほのお | Black Flame | | | |
 | 黒い雨/くろいあめ | Black Rain | | | |
 | 黒陽炎/くろかげろう | Black Haze | | a heat haze | |
-| ゆれるまなざし | Swaying Gaze | | | |
+| ゆれるまなざし | Dazing Gaze | | puts to sleep; 69 px | |
 | 忍者歩行/にんじゃほこう | Ninja Walk | | movement type | |
 | アニメ | Animation | | setting | |
 | シナリオモード | Story Mode | | | |
